@@ -57,6 +57,7 @@
         date: `${y}-01-01`,
         name: 'Año Nuevo',
         shortName: 'Año Nuevo',
+        icon: '🎆',
         type: 'official',
         legalNote: 'LFT Art. 74 fracc. I — Descanso obligatorio (pago triple si se labora).'
       },
@@ -64,6 +65,7 @@
         date: nthWeekdayOfMonth(y, 1, 1, 1), // 1er lunes de febrero
         name: 'Día de la Constitución Mexicana',
         shortName: 'Constitución',
+        icon: '📜',
         type: 'official',
         legalNote: 'LFT Art. 74 fracc. II — 1er lunes de feb en conmemoración del 5 de feb.'
       },
@@ -71,6 +73,7 @@
         date: nthWeekdayOfMonth(y, 2, 1, 3), // 3er lunes de marzo
         name: 'Natalicio de Benito Juárez',
         shortName: 'B. Juárez',
+        icon: '⚖️',
         type: 'official',
         legalNote: 'LFT Art. 74 fracc. III — 3er lunes de mar en conmemoración del 21 de mar.'
       },
@@ -78,6 +81,7 @@
         date: `${y}-05-01`,
         name: 'Día del Trabajo',
         shortName: 'Día Trabajo',
+        icon: '🛠️',
         type: 'official',
         legalNote: 'LFT Art. 74 fracc. IV — Descanso obligatorio (pago triple si se labora).'
       },
@@ -85,6 +89,7 @@
         date: `${y}-09-16`,
         name: 'Día de la Independencia',
         shortName: 'Independencia',
+        icon: '🔔',
         type: 'official',
         legalNote: 'LFT Art. 74 fracc. V — Descanso obligatorio (pago triple si se labora).'
       }
@@ -96,6 +101,7 @@
         date: `${y}-10-01`,
         name: 'Transmisión del Poder Ejecutivo Federal',
         shortName: 'Cambio Poder',
+        icon: '🏛️',
         type: 'official',
         legalNote: 'LFT Art. 74 fracc. VII — Cada 6 años el 1 de octubre.'
       });
@@ -106,6 +112,7 @@
         date: nthWeekdayOfMonth(y, 10, 1, 3), // 3er lunes de noviembre
         name: 'Día de la Revolución Mexicana',
         shortName: 'Revolución',
+        icon: '🚂',
         type: 'official',
         legalNote: 'LFT Art. 74 fracc. VI — 3er lunes de nov en conmemoración del 20 de nov.'
       },
@@ -113,6 +120,7 @@
         date: `${y}-12-25`,
         name: 'Navidad',
         shortName: 'Navidad',
+        icon: '🎄',
         type: 'official',
         legalNote: 'LFT Art. 74 fracc. VIII — Descanso obligatorio (pago triple si se labora).'
       }
@@ -133,6 +141,7 @@
         date: utcMsToKey(easterMs - 3 * DAY),
         name: 'Jueves Santo',
         shortName: 'Jue. Santo',
+        icon: '✝️',
         type: 'commemorative',
         legalNote: 'Día tradicional/conmemorativo (no obligatorio por LFT salvo contrato).'
       },
@@ -140,6 +149,7 @@
         date: utcMsToKey(easterMs - 2 * DAY),
         name: 'Viernes Santo',
         shortName: 'Vie. Santo',
+        icon: '✝️',
         type: 'commemorative',
         legalNote: 'Día tradicional/conmemorativo (no obligatorio por LFT salvo contrato).'
       },
@@ -147,6 +157,7 @@
         date: `${y}-05-05`,
         name: 'Batalla de Puebla',
         shortName: '5 de Mayo',
+        icon: '⚔️',
         type: 'commemorative',
         legalNote: 'Fecha cívica conmemorativa.'
       },
@@ -154,6 +165,7 @@
         date: `${y}-05-10`,
         name: 'Día de las Madres',
         shortName: 'Día Madres',
+        icon: '💐',
         type: 'commemorative',
         legalNote: 'Fecha conmemorativa tradicional en México.'
       },
@@ -161,6 +173,7 @@
         date: `${y}-11-02`,
         name: 'Día de Muertos',
         shortName: 'Día Muertos',
+        icon: '💀',
         type: 'commemorative',
         legalNote: 'Tradición nacional (no obligatorio por LFT salvo contrato).'
       },
@@ -168,6 +181,7 @@
         date: `${y}-12-12`,
         name: 'Día de la Virgen de Guadalupe',
         shortName: '12 de Dic.',
+        icon: '🌹',
         type: 'commemorative',
         legalNote: 'Fecha conmemorativa / bancaria.'
       }

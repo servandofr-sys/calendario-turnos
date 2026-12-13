@@ -77,23 +77,23 @@
           </div>
         </div>
 
-        <!-- KPIs del mes -->
+        <!-- KPIs del turno actual -->
         <div class="kpi-strip">
           <div class="kpi-chip">
-            <div class="kpi-val copper" id="kpi-work">0d · 0h</div>
-            <div class="kpi-lbl">Trabajados</div>
+            <div class="kpi-val copper" id="kpi-work">0 de 4 días</div>
+            <div class="kpi-lbl" id="kpi-work-lbl">Días trabajados del turno</div>
+          </div>
+          <div class="kpi-chip" id="kpi-shift-card">
+            <div class="kpi-val" id="kpi-daynight">☀ Turno Día</div>
+            <div class="kpi-lbl" id="kpi-shift-lbl">Turno actual</div>
           </div>
           <div class="kpi-chip">
-            <div class="kpi-val accent" id="kpi-daynight">0☀ / 0☾</div>
-            <div class="kpi-lbl">Día / Nocturno</div>
+            <div class="kpi-val green" id="kpi-rest">Sábado y Domingo</div>
+            <div class="kpi-lbl" id="kpi-rest-lbl">Próximo descanso</div>
           </div>
           <div class="kpi-chip">
-            <div class="kpi-val green" id="kpi-rest">0d</div>
-            <div class="kpi-lbl">Descansos</div>
-          </div>
-          <div class="kpi-chip">
-            <div class="kpi-val mx" id="kpi-mx">0 ofic.</div>
-            <div class="kpi-lbl">Festivos MX</div>
+            <div class="kpi-val mx" id="kpi-mx">12 y 25</div>
+            <div class="kpi-lbl">Festivos</div>
           </div>
         </div>
 
@@ -244,9 +244,10 @@
             <span>Limpiar marcas manuales anteriores de este grupo al guardar</span>
           </label>
 
-          <button type="button" class="btn-full copper" id="btn-save-routine" style="margin-top:12px;">
-            ✅ Guardar rol y ver calendario
-          </button>
+          <div class="btn-row" style="margin-top:12px;">
+            <button type="button" class="btn-full" id="btn-restore-official-rol">↺ Restaurar rol oficial del grupo</button>
+            <button type="button" class="btn-full copper" id="btn-save-routine">✅ Guardar rol y ver calendario</button>
+          </div>
         </div>
       </section>
 

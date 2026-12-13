@@ -60,16 +60,69 @@
     return seq;
   }
 
+  const WEEKDAYS_FULL_ES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  const WEEKDAYS_SHORT_ES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+
+  /**
+   * Roles reales vigentes (Rol 4x2 alternando Día/Nocturno) para Grupos A, B y C.
+   * Referencia: Domingo 13 de diciembre de 2026.
+   */
+  const OFFICIAL_GROUP_ROUTINES = {
+    A: {
+      preset: '4x2',
+      workDays: 4,
+      restDays: 2,
+      startDate: '2026-12-15', // 13 y 14 dic descanso; 15-18 dic Día; 19-20 desc; 21-24 Noche; 25-26 desc
+      startOffset: 0,
+      groupMode: 'fixed',
+      assignedGroup: 'A',
+      periodMode: 'alternate_cycle',
+      startPeriod: 'day'
+    },
+    B: {
+      preset: '4x2',
+      workDays: 4,
+      restDays: 2,
+      startDate: '2026-12-13', // 13-16 dic Noche; 17-18 desc; 19-22 Día; 23-24 desc
+      startOffset: 0,
+      groupMode: 'fixed',
+      assignedGroup: 'B',
+      periodMode: 'alternate_cycle',
+      startPeriod: 'night'
+    },
+    C: {
+      preset: '4x2',
+      workDays: 4,
+      restDays: 2,
+      startDate: '2026-12-11', // 11-14 dic Día (13 dic = 3er día); 15-16 desc; 17-20 Noche; 21-22 desc
+      startOffset: 0,
+      groupMode: 'fixed',
+      assignedGroup: 'C',
+      periodMode: 'alternate_cycle',
+      startPeriod: 'day'
+    }
+  };
+
+  function getOfficialGroupRoutine(groupLetter) {
+    const g = GROUPS.includes(groupLetter) ? groupLetter : 'A';
+    return createDefaultRoutine(OFFICIAL_GROUP_ROUTINES[g]);
+  }
+
+  function utcDayToDateKey(utcDay) {
+    const dt = new Date(utcDay * MS_PER_DAY);
+    return toDateKey(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+  }
+
   function createDefaultRoutine(overrides) {
     const base = {
       preset: '4x2',
       workDays: 4,
       restDays: 2,
-      startDate: getTodayKey(),
+      startDate: '2026-12-15',
       startOffset: 0,
       groupMode: 'fixed',
       assignedGroup: 'A',
-      periodMode: 'alternate_cycle', // 'alternate_cycle' | 'day_only' | 'night_only' | 'split_cycle' | 'custom_sequence'
+      periodMode: 'alternate_cycle',
       startPeriod: 'day',
       dayCountInCycle: 2,
       customSequence: buildDefaultCustomSequence(4, 2, 'A', 'alternate_cycle')
@@ -90,41 +143,13 @@
   }
 
   function createInitialState() {
-    const today = getTodayKey();
     return {
-      version: 2,
+      version: 3,
       activeProfileId: 'group-A',
       profiles: [
-        createDefaultProfile('group-A', 'Grupo A', {
-          preset: '4x2',
-          workDays: 4,
-          restDays: 2,
-          startDate: today,
-          startOffset: 0,
-          assignedGroup: 'A',
-          periodMode: 'alternate_cycle',
-          startPeriod: 'day'
-        }),
-        createDefaultProfile('group-B', 'Grupo B', {
-          preset: '4x2',
-          workDays: 4,
-          restDays: 2,
-          startDate: today,
-          startOffset: 2,
-          assignedGroup: 'B',
-          periodMode: 'alternate_cycle',
-          startPeriod: 'night'
-        }),
-        createDefaultProfile('group-C', 'Grupo C', {
-          preset: '4x2',
-          workDays: 4,
-          restDays: 2,
-          startDate: today,
-          startOffset: 4,
-          assignedGroup: 'C',
-          periodMode: 'alternate_cycle',
-          startPeriod: 'day'
-        })
+        createDefaultProfile('group-A', 'Grupo A', OFFICIAL_GROUP_ROUTINES.A),
+        createDefaultProfile('group-B', 'Grupo B', OFFICIAL_GROUP_ROUTINES.B),
+        createDefaultProfile('group-C', 'Grupo C', OFFICIAL_GROUP_ROUTINES.C)
       ],
       settings: {
         weekStartsOn: 1, // 1 = Lunes, 0 = Domingo
@@ -342,12 +367,114 @@
     return stats;
   }
 
+  /**
+   * Calcula progreso de días trabajados en el bloque de turno actual y el turno vigente/próximo.
+   */
+  function getCurrentShiftProgress(profile, refDateKey) {
+    const key = refDateKey || getTodayKey();
+    const refDay = dateKeyToUtcDay(key);
+    const st = getDayStatus(profile, key);
+    const isWorking = st.type === 'work' || st.type === 'extra';
+    const fallbackTotal = sanitizeRoutine(profile.routine).workDays;
+
+    if (isWorking) {
+      let backCount = 0;
+      for (let i = 1; i <= 31; i++) {
+        const s = getDayStatus(profile, utcDayToDateKey(refDay - i));
+        if (s.type === 'work' || s.type === 'extra') backCount++;
+        else break;
+      }
+      let fwdCount = 0;
+      for (let i = 1; i <= 31; i++) {
+        const s = getDayStatus(profile, utcDayToDateKey(refDay + i));
+        if (s.type === 'work' || s.type === 'extra') fwdCount++;
+        else break;
+      }
+      return {
+        isWorking: true,
+        workedInCurrentBlock: backCount + 1,
+        blockTotal: Math.max(1, backCount + 1 + fwdCount),
+        currentPeriod: st.period === 'night' ? 'night' : 'day',
+        nextPeriod: st.period === 'night' ? 'night' : 'day'
+      };
+    }
+
+    let nextPeriod = null;
+    for (let i = 1; i <= 31; i++) {
+      const s = getDayStatus(profile, utcDayToDateKey(refDay + i));
+      if (s.type === 'work' || s.type === 'extra') {
+        nextPeriod = s.period === 'night' ? 'night' : 'day';
+        break;
+      }
+    }
+
+    return {
+      isWorking: false,
+      workedInCurrentBlock: 0,
+      blockTotal: fallbackTotal,
+      currentPeriod: null,
+      nextPeriod
+    };
+  }
+
+  /**
+   * Devuelve los próximos `maxDays` días de descanso contiguos (saltando el bloque actual si hoy ya es descanso).
+   */
+  function getNextRestDays(profile, refDateKey, maxDays) {
+    const limit = maxDays || 2;
+    const key = refDateKey || getTodayKey();
+    const refDay = dateKeyToUtcDay(key);
+    let cursor = refDay;
+
+    // Si hoy ya es descanso, avanzar hasta salir del descanso actual para mostrar el PRÓXIMO descanso
+    if (getDayStatus(profile, key).type === 'rest') {
+      for (let i = 0; i < 31; i++) {
+        if (getDayStatus(profile, utcDayToDateKey(cursor)).type === 'rest') {
+          cursor++;
+        } else {
+          break;
+        }
+      }
+    }
+
+    // Buscar el inicio del siguiente descanso
+    let foundStart = -1;
+    for (let i = 0; i < 45; i++) {
+      const checkDay = cursor + i;
+      if (getDayStatus(profile, utcDayToDateKey(checkDay)).type === 'rest') {
+        foundStart = checkDay;
+        break;
+      }
+    }
+
+    if (foundStart === -1) return [];
+
+    const out = [];
+    for (let i = 0; i < limit; i++) {
+      const d = foundStart + i;
+      const dKey = utcDayToDateKey(d);
+      if (getDayStatus(profile, dKey).type !== 'rest') break;
+      const dt = new Date(d * MS_PER_DAY);
+      const dow = dt.getUTCDay();
+      out.push({
+        dateKey: dKey,
+        dayNum: dt.getUTCDate(),
+        weekdayFull: WEEKDAYS_FULL_ES[dow],
+        weekdayShort: WEEKDAYS_SHORT_ES[dow]
+      });
+    }
+    return out;
+  }
+
   global.ShiftEngine = {
     GROUPS,
     PRESETS,
+    OFFICIAL_GROUP_ROUTINES,
+    getOfficialGroupRoutine,
     toDateKey,
     getTodayKey,
     dateKeyToUtcDay,
+    utcDayToDateKey,
     buildDefaultCustomSequence,
     createDefaultRoutine,
     createDefaultProfile,
@@ -358,6 +485,8 @@
     formatShiftShort,
     formatScheduleLabel,
     formatRoutineSummary,
-    computeMonthStats
+    computeMonthStats,
+    getCurrentShiftProgress,
+    getNextRestDays
   };
 })(window);

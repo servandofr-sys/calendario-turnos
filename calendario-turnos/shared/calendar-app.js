@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'turnos_mx_state_v2';
+  const STORAGE_KEY = 'turnos_mx_state_v3';
   const MONTHS_ES = [
     'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
     'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
@@ -256,15 +256,51 @@
     const titleEl = $('cal-month-title');
     if (titleEl) titleEl.textContent = `${MONTHS_ES[viewMonth]} ${viewYear}`;
 
-    // Estadísticas del mes
-    const stats = ShiftEngine.computeMonthStats(viewYear, viewMonth, prof, includeComm);
-    const totalWorked = stats.workDays + stats.extraDays;
-    $('kpi-work').textContent = `${totalWorked}d · ${stats.totalHours}h`;
-    $('kpi-daynight').textContent = `${stats.dayShifts}☀ / ${stats.nightShifts}☾`;
-    $('kpi-rest').textContent = `${stats.restDays}d`;
-    $('kpi-mx').textContent = stats.workedOfficialHolidays > 0
-      ? `${stats.officialHolidays} (${stats.workedOfficialHolidays} lab.)`
-      : `${stats.officialHolidays} ofic.`;
+    // Indicadores superiores (4 tarjetas claras)
+    const todayKey = ShiftEngine.getTodayKey();
+    const prog = ShiftEngine.getCurrentShiftProgress(prof, todayKey);
+    $('kpi-work').textContent = `${prog.workedInCurrentBlock} de ${prog.blockTotal} días`;
+    if ($('kpi-work-lbl')) {
+      $('kpi-work-lbl').textContent = prog.isWorking ? 'Días trabajados del turno' : 'En descanso (turno actual)';
+    }
+
+    const shiftCard = $('kpi-shift-card');
+    if (shiftCard) {
+      shiftCard.classList.remove('kpi-shift-day', 'kpi-shift-night', 'kpi-shift-rest');
+      if (prog.isWorking && prog.currentPeriod === 'day') {
+        shiftCard.classList.add('kpi-shift-day');
+        $('kpi-daynight').textContent = '☀ Turno Día';
+        if ($('kpi-shift-lbl')) $('kpi-shift-lbl').textContent = 'Turno actual';
+      } else if (prog.isWorking && prog.currentPeriod === 'night') {
+        shiftCard.classList.add('kpi-shift-night');
+        $('kpi-daynight').textContent = '☾ Turno Nocturno';
+        if ($('kpi-shift-lbl')) $('kpi-shift-lbl').textContent = 'Turno actual';
+      } else {
+        shiftCard.classList.add('kpi-shift-rest');
+        $('kpi-daynight').textContent = 'Descanso';
+        if ($('kpi-shift-lbl')) {
+          $('kpi-shift-lbl').textContent = prog.nextPeriod === 'night'
+            ? 'Siguiente: Turno Nocturno'
+            : (prog.nextPeriod === 'day' ? 'Siguiente: Turno Día' : 'Turno actual');
+        }
+      }
+    }
+
+    const nextRest = ShiftEngine.getNextRestDays(prof, todayKey, 2);
+    if (nextRest.length >= 2) {
+      $('kpi-rest').textContent = `${nextRest[0].weekdayFull} y ${nextRest[1].weekdayFull}`;
+      if ($('kpi-rest-lbl')) {
+        $('kpi-rest-lbl').textContent = `Próximo descanso (${nextRest[0].dayNum} y ${nextRest[1].dayNum})`;
+      }
+    } else if (nextRest.length === 1) {
+      $('kpi-rest').textContent = nextRest[0].weekdayFull;
+      if ($('kpi-rest-lbl')) {
+        $('kpi-rest-lbl').textContent = `Próximo descanso (día ${nextRest[0].dayNum})`;
+      }
+    } else {
+      $('kpi-rest').textContent = 'Sin descansos';
+      if ($('kpi-rest-lbl')) $('kpi-rest-lbl').textContent = 'Próximo descanso';
+    }
 
     // Cabecera de días de semana
     const weekdaysEl = $('cal-weekdays');
@@ -280,12 +316,12 @@
     const daysInMonth = new Date(Date.UTC(viewYear, viewMonth + 1, 0)).getUTCDate();
     const totalCells = leadingDays + daysInMonth > 35 ? 42 : 35;
 
-    const todayKey = ShiftEngine.getTodayKey();
     const startUtcDay = ShiftEngine.dateKeyToUtcDay(ShiftEngine.toDateKey(viewYear, viewMonth, 1)) - leadingDays;
 
     const gridEl = $('cal-grid');
     gridEl.innerHTML = '';
 
+    const monthHolidayDays = [];
     const upcomingMonthHolidays = [];
     const currentYM = todayKey.slice(0, 7);
     const viewYM = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
@@ -303,6 +339,7 @@
       const hol = HolidaysMX.getHolidayForDate(dateKey, includeComm);
 
       if (!isOutside && hol) {
+        monthHolidayDays.push(cd);
         if (viewYM > currentYM || (viewYM === currentYM && dateKey >= todayKey)) {
           upcomingMonthHolidays.push({ hol, st, dateKey });
         }
@@ -321,17 +358,16 @@
       cell.setAttribute('aria-label', `${dateKey} ${ShiftEngine.formatShiftShort(st)}`);
 
       const markersHtml = [];
-      if (hol) {
-        markersHtml.push(
-          `<span class="mx-tag${hol.type === 'commemorative' ? ' commem' : ''}" title="${escapeHtml(hol.name)}">${hol.type === 'official' ? 'MX' : '★'}</span>`
-        );
-      }
       if (st.isOverride) {
         markersHtml.push('<span class="dot-override" title="Editado manualmente"></span>');
       }
       if (st.note) {
         markersHtml.push('<span class="dot-note" title="Tiene nota"></span>');
       }
+
+      const festHtml = hol
+        ? `<span class="fest-tag${hol.type === 'commemorative' ? ' commem' : ''}" title="${escapeHtml(hol.name)}">${hol.icon || '🎉'} Fest</span>`
+        : '';
 
       const badgeText = ShiftEngine.formatShiftShort(st);
       const badgeCls = getBadgeClass(st);
@@ -341,13 +377,23 @@
           <span class="cell-day-num">${cd}</span>
           <span class="cell-markers">${markersHtml.join('')}</span>
         </div>
-        <div class="cell-badge-wrap">
+        <div class="cell-badge-wrap" style="gap:2px;">
+          ${festHtml}
           <span class="shift-badge ${badgeCls}">${badgeText}</span>
         </div>
       `;
 
       cell.addEventListener('click', () => onDayClick(dateKey));
       gridEl.appendChild(cell);
+    }
+
+    // Días festivos del mes en tarjeta superior ("5 y 10", "12 y 25", etc.)
+    if (monthHolidayDays.length === 0) {
+      $('kpi-mx').textContent = 'Ninguno';
+    } else if (monthHolidayDays.length === 1) {
+      $('kpi-mx').textContent = `Día ${monthHolidayDays[0]}`;
+    } else {
+      $('kpi-mx').textContent = `${monthHolidayDays.slice(0, -1).join(', ')} y ${monthHolidayDays[monthHolidayDays.length - 1]}`;
     }
 
     // Próximos días festivos del mes
@@ -362,7 +408,7 @@
           return `
             <div class="holiday-row" data-date="${dateKey}">
               <div class="holiday-row-left">
-                <div class="holiday-name">${escapeHtml(hol.name)}</div>
+                <div class="holiday-name">${hol.icon || '🎉'} ${escapeHtml(hol.name)}</div>
                 <div class="holiday-date">${formatFullDateES(dateKey)}${workedOfficial ? ' · ⚠️ Laboras en festivo oficial (pago triple LFT)' : ''}</div>
               </div>
               <div class="holiday-tags">
@@ -420,7 +466,7 @@
       const extraTriple = hol.type === 'official' && (st.type === 'work' || st.type === 'extra')
         ? '<div style="margin-top:4px;font-weight:700;">⚠️ Tienes turno asignado en festivo oficial (Art. 75 LFT: salario triple).</div>'
         : '';
-      holBox.innerHTML = `<strong>🇲🇽 ${escapeHtml(hol.name)}</strong><div style="font-size:11px;margin-top:2px;">${escapeHtml(hol.legalNote)}</div>${extraTriple}`;
+      holBox.innerHTML = `<strong>${hol.icon || '🎉'} ${escapeHtml(hol.name)}</strong><div style="font-size:11px;margin-top:2px;">${escapeHtml(hol.legalNote)}</div>${extraTriple}`;
     } else {
       holBox.classList.add('hidden');
       holBox.innerHTML = '';
@@ -639,7 +685,7 @@
       return `
         <div class="holiday-row" data-date="${hol.date}">
           <div class="holiday-row-left">
-            <div class="holiday-name">${escapeHtml(hol.name)}</div>
+            <div class="holiday-name">${hol.icon || '🎉'} ${escapeHtml(hol.name)}</div>
             <div class="holiday-date">${formatFullDateES(hol.date)}</div>
             <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">${escapeHtml(hol.legalNote)}${workedOfficial ? ' · <strong style="color:#fca5a5;">Laboras este día</strong>' : ''}</div>
           </div>
@@ -837,7 +883,7 @@
         ctx.fillStyle = hol.type === 'official' ? '#f87171' : '#fbbf24';
         ctx.font = 'bold 14px Segoe UI, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText(hol.type === 'official' ? 'MX' : '★', x + cellW - 10, y + 28);
+        ctx.fillText(`${hol.icon || '🎉'} Fest`, x + cellW - 10, y + 28);
         ctx.textAlign = 'left';
       }
 
@@ -1160,6 +1206,17 @@
     });
 
     $('btn-save-routine').addEventListener('click', applyDraftToProfile);
+    $('btn-restore-official-rol')?.addEventListener('click', () => {
+      const prof = getActiveProfile();
+      const grp = prof.routine.assignedGroup || 'A';
+      prof.routine = ShiftEngine.getOfficialGroupRoutine(grp);
+      prof.overrides = {};
+      saveState();
+      loadDraftFromProfile();
+      renderRoutineView();
+      renderHeader();
+      showToast(`Rol oficial restaurado para Grupo ${grp}`);
+    });
 
     // Tab 3: Festivos
     $('btn-hol-prev-yr').addEventListener('click', () => { holidayYear--; renderHolidaysView(); });
@@ -1228,6 +1285,9 @@
 
   function initServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
+    if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
+      return;
+    }
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
       return;
     }

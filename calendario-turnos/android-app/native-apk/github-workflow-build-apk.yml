@@ -2,6 +2,9 @@ name: Compilar APK Android (Turnos Mx)
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'calendario-turnos/**'
 
 jobs:
   build-android-apk:
@@ -44,5 +47,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CIRCUITMINE-Turnos-Android-APK
+          name: Turnos-Mx-Android-APK
           path: calendario-turnos/android-app/native-apk/android/app/build/outputs/apk/debug/app-debug.apk
