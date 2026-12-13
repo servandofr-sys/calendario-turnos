@@ -5,15 +5,12 @@
   const GROUPS = ['A', 'B', 'C'];
 
   const PRESETS = {
-    '5x2': { label: '5×2', workDays: 5, restDays: 2, desc: '5 días laborando × 2 descanso' },
-    '4x3': { label: '4×3', workDays: 4, restDays: 3, desc: '4 días laborando × 3 descanso' },
     '4x2': { label: '4×2', workDays: 4, restDays: 2, desc: '4 días laborando × 2 descanso' },
+    '4x3': { label: '4×3', workDays: 4, restDays: 3, desc: '4 días laborando × 3 descanso' },
+    '5x2': { label: '5×2', workDays: 5, restDays: 2, desc: '5 días laborando × 2 descanso' },
     '7x7': { label: '7×7', workDays: 7, restDays: 7, desc: '7 días laborando × 7 descanso' },
     '14x7': { label: '14×7', workDays: 14, restDays: 7, desc: '14 días laborando × 7 descanso' },
-    '14x14': { label: '14×14', workDays: 14, restDays: 14, desc: '14 días laborando × 14 descanso' },
-    '10x4': { label: '10×4', workDays: 10, restDays: 4, desc: '10 días laborando × 4 descanso' },
-    '6x1': { label: '6×1', workDays: 6, restDays: 1, desc: '6 días laborando × 1 descanso' },
-    custom: { label: 'Personalizada', workDays: 4, restDays: 3, desc: 'Define los días manualmente' }
+    custom: { label: 'Otro', workDays: 4, restDays: 2, desc: 'Define los días manualmente' }
   };
 
   function pad2(n) {
@@ -48,7 +45,7 @@
   function buildDefaultCustomSequence(workDays, restDays, group, periodMode) {
     const seq = [];
     const w = Math.max(1, Number(workDays) || 4);
-    const r = Math.max(0, Number(restDays) || 3);
+    const r = Math.max(0, Number(restDays) || 2);
     const g = GROUPS.includes(group) ? group : 'A';
     const half = Math.ceil(w / 2);
     for (let i = 0; i < w; i++) {
@@ -65,27 +62,27 @@
 
   function createDefaultRoutine(overrides) {
     const base = {
-      preset: '4x3',
+      preset: '4x2',
       workDays: 4,
-      restDays: 3,
+      restDays: 2,
       startDate: getTodayKey(),
       startOffset: 0,
-      groupMode: 'fixed', // 'fixed' | 'rotate_abc'
-      assignedGroup: 'A', // 'A' | 'B' | 'C'
-      periodMode: 'split_cycle', // 'day_only' | 'night_only' | 'alternate_cycle' | 'split_cycle' | 'custom_sequence'
-      startPeriod: 'day', // usado en alternate_cycle
-      dayCountInCycle: 2, // usado en split_cycle
-      customSequence: buildDefaultCustomSequence(4, 3, 'A', 'split_cycle')
+      groupMode: 'fixed',
+      assignedGroup: 'A',
+      periodMode: 'alternate_cycle', // 'alternate_cycle' | 'day_only' | 'night_only' | 'split_cycle' | 'custom_sequence'
+      startPeriod: 'day',
+      dayCountInCycle: 2,
+      customSequence: buildDefaultCustomSequence(4, 2, 'A', 'alternate_cycle')
     };
     return Object.assign(base, overrides || {});
   }
 
   function createDefaultProfile(id, name, routineOverrides) {
     return {
-      id: id || 'profile-1',
-      name: name || 'Mi Rol Principal',
-      unitName: 'Unidad de Trabajo',
-      workerName: 'Operador / Técnico',
+      id: id || 'group-A',
+      name: name || 'Grupo A',
+      unitName: 'Mi Unidad de Trabajo',
+      workerName: name || 'Grupo A',
       routine: createDefaultRoutine(routineOverrides),
       overrides: {},
       notes: {}
@@ -95,43 +92,43 @@
   function createInitialState() {
     const today = getTodayKey();
     return {
-      version: 1,
-      activeProfileId: 'profile-a',
+      version: 2,
+      activeProfileId: 'group-A',
       profiles: [
-        createDefaultProfile('profile-a', 'Mi Rol — Turno A (4×3)', {
-          preset: '4x3',
+        createDefaultProfile('group-A', 'Grupo A', {
+          preset: '4x2',
           workDays: 4,
-          restDays: 3,
+          restDays: 2,
           startDate: today,
+          startOffset: 0,
           assignedGroup: 'A',
-          periodMode: 'split_cycle',
-          dayCountInCycle: 2
+          periodMode: 'alternate_cycle',
+          startPeriod: 'day'
         }),
-        createDefaultProfile('profile-b', 'Turno B (4×3)', {
-          preset: '4x3',
+        createDefaultProfile('group-B', 'Grupo B', {
+          preset: '4x2',
           workDays: 4,
-          restDays: 3,
+          restDays: 2,
           startDate: today,
           startOffset: 2,
           assignedGroup: 'B',
-          periodMode: 'split_cycle',
-          dayCountInCycle: 2
+          periodMode: 'alternate_cycle',
+          startPeriod: 'night'
         }),
-        createDefaultProfile('profile-c', 'Turno C (4×3)', {
-          preset: '4x3',
+        createDefaultProfile('group-C', 'Grupo C', {
+          preset: '4x2',
           workDays: 4,
-          restDays: 3,
+          restDays: 2,
           startDate: today,
           startOffset: 4,
           assignedGroup: 'C',
-          periodMode: 'split_cycle',
-          dayCountInCycle: 2
+          periodMode: 'alternate_cycle',
+          startPeriod: 'day'
         })
       ],
       settings: {
         weekStartsOn: 1, // 1 = Lunes, 0 = Domingo
-        includeCommemorative: true,
-        showScheduleHours: true
+        includeCommemorative: true
       }
     };
   }
@@ -145,7 +142,7 @@
     r.assignedGroup = GROUPS.includes(r.assignedGroup) ? r.assignedGroup : 'A';
     r.groupMode = r.groupMode === 'rotate_abc' ? 'rotate_abc' : 'fixed';
     const validModes = ['day_only', 'night_only', 'alternate_cycle', 'split_cycle', 'custom_sequence'];
-    if (!validModes.includes(r.periodMode)) r.periodMode = 'split_cycle';
+    if (!validModes.includes(r.periodMode)) r.periodMode = 'alternate_cycle';
     r.startPeriod = r.startPeriod === 'night' ? 'night' : 'day';
     r.dayCountInCycle = Math.min(r.workDays, Math.max(0, Math.round(Number(r.dayCountInCycle ?? Math.ceil(r.workDays / 2)))));
     if (!Array.isArray(r.customSequence) || r.customSequence.length === 0) {
@@ -155,7 +152,7 @@
   }
 
   /**
-   * Calcula el estado base de la rutina para una fecha YYYY-MM-DD (sin overrides).
+   * Calcula el estado base del rol para una fecha YYYY-MM-DD (sin overrides).
    */
   function computeRoutineDay(routineInput, dateKey) {
     const r = sanitizeRoutine(routineInput);
@@ -199,7 +196,6 @@
       };
     }
 
-    // Día laboral
     let group = r.assignedGroup;
     if (r.groupMode === 'rotate_abc') {
       const startGrpIdx = GROUPS.indexOf(r.assignedGroup);
@@ -229,9 +225,6 @@
     };
   }
 
-  /**
-   * Obtiene el estado final de un día combinando rutina + override manual + nota.
-   */
   function getDayStatus(profile, dateKey) {
     const base = computeRoutineDay(profile.routine, dateKey);
     const ov = profile.overrides && profile.overrides[dateKey];
@@ -245,7 +238,7 @@
     const isWorked = type === 'work' || type === 'extra';
     return {
       type,
-      group: isWorked ? (GROUPS.includes(ov.group) ? ov.group : (base.group || 'A')) : null,
+      group: isWorked ? (GROUPS.includes(ov.group) ? ov.group : (base.group || profile.routine.assignedGroup || 'A')) : null,
       period: isWorked ? (ov.period === 'night' ? 'night' : 'day') : null,
       hours: isWorked ? 12 : 0,
       source: 'manual',
@@ -259,10 +252,10 @@
   function formatShiftShort(status) {
     if (!status) return '—';
     if (status.type === 'work') {
-      return `${status.group || 'A'} ${status.period === 'night' ? '☾' : '☀'}`;
+      return status.period === 'night' ? '☾ NOC' : '☀ DÍA';
     }
     if (status.type === 'extra') {
-      return `EXT ${status.group || ''}${status.period === 'night' ? '☾' : '☀'}`;
+      return status.period === 'night' ? 'EXT ☾' : 'EXT ☀';
     }
     if (status.type === 'rest') return 'DESC';
     if (status.type === 'vacation') return 'VAC';
@@ -273,7 +266,7 @@
   function formatScheduleLabel(status) {
     if (!status) return '';
     if (status.type === 'work' || status.type === 'extra') {
-      return status.period === 'night' ? '19:00–07:00' : '07:00–19:00';
+      return status.period === 'night' ? 'Turno Nocturno (7pm–7am)' : 'Turno de Día (7am–7pm)';
     }
     if (status.type === 'rest') return 'Descanso';
     if (status.type === 'vacation') return 'Vacaciones';
@@ -281,28 +274,19 @@
     return '';
   }
 
-  function formatScheduleCompact(status) {
-    if (!status) return '';
-    if (status.type === 'work' || status.type === 'extra') {
-      return status.period === 'night' ? '7p–7a' : '7a–7p';
-    }
-    return '';
-  }
-
   function formatRoutineSummary(routine) {
     const r = sanitizeRoutine(routine);
-    const presetLabel = r.preset === 'custom' ? `${r.workDays}×${r.restDays}` : (PRESETS[r.preset]?.label || `${r.workDays}×${r.restDays}`);
+    const rolLabel = r.preset === 'custom' ? `${r.workDays}×${r.restDays}` : (PRESETS[r.preset]?.label || `${r.workDays}×${r.restDays}`);
     if (r.periodMode === 'custom_sequence') {
-      return `Secuencia (${r.customSequence.length}d)`;
+      return `Rol ${rolLabel} · Grupo ${r.assignedGroup} · Secuencia`;
     }
-    const grpText = r.groupMode === 'rotate_abc' ? 'Rotación A→B→C' : `Turno ${r.assignedGroup}`;
     const perMap = {
-      day_only: '7a–7p',
-      night_only: '7p–7a',
-      alternate_cycle: 'Alterna 7a/7p',
+      day_only: 'Siempre Día',
+      night_only: 'Siempre Nocturno',
+      alternate_cycle: 'Alterna Día/Noc',
       split_cycle: `${r.dayCountInCycle}☀ / ${Math.max(0, r.workDays - r.dayCountInCycle)}☾`
     };
-    return `${presetLabel} · ${grpText} · ${perMap[r.periodMode] || ''}`;
+    return `Rol ${rolLabel} · Grupo ${r.assignedGroup} · ${perMap[r.periodMode] || ''}`;
   }
 
   function computeMonthStats(year, monthIndex, profile, includeCommemorative) {
@@ -318,9 +302,6 @@
       totalHours: 0,
       dayShifts: 0,
       nightShifts: 0,
-      groupA: 0,
-      groupB: 0,
-      groupC: 0,
       restDays: 0,
       vacations: 0,
       permits: 0,
@@ -345,9 +326,6 @@
         stats.totalHours += st.hours;
         if (st.period === 'night') stats.nightShifts++;
         else stats.dayShifts++;
-        if (st.group === 'A') stats.groupA++;
-        else if (st.group === 'B') stats.groupB++;
-        else if (st.group === 'C') stats.groupC++;
 
         if (hol && hol.type === 'official') {
           stats.workedOfficialHolidays++;
@@ -379,7 +357,6 @@
     getDayStatus,
     formatShiftShort,
     formatScheduleLabel,
-    formatScheduleCompact,
     formatRoutineSummary,
     computeMonthStats
   };

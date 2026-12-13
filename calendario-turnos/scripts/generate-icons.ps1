@@ -106,7 +106,7 @@ function Draw-AppIcon([int]$Size, [bool]$Maskable, [string]$DestPath) {
   $hdrFontSize = [Math]::Max(8.0, $cardW * 0.095)
   $hdrFont = New-Object System.Drawing.Font("Segoe UI", $hdrFontSize, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
   $hdrTextBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 23, 28, 36))
-  $g.DrawString("CIRCUITMINE", $hdrFont, $hdrTextBrush, (New-Object System.Drawing.RectangleF($cardX, ($cardY + ($hdrH * 0.12)), $cardW, ($hdrH * 0.88))), $sf)
+  $g.DrawString("TURNOS MX", $hdrFont, $hdrTextBrush, (New-Object System.Drawing.RectangleF($cardX, ($cardY + ($hdrH * 0.12)), $cardW, ($hdrH * 0.88))), $sf)
 
   # Three shift tiles: A (Cyan), B (Copper), C (Green)
   $innerPad = $cardW * 0.08

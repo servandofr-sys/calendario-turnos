@@ -1,4 +1,4 @@
-name: Compilar APK Android (CIRCUITMINE Turnos MX)
+name: Compilar APK Android (Turnos Mx)
 
 on:
   workflow_dispatch:

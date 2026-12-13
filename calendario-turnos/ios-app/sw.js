@@ -1,4 +1,4 @@
-const CACHE_NAME = 'circuitmine-turnos-ios-v1';
+const CACHE_NAME = 'turnos-mx-ios-v2';
 const ASSETS = [
   './',
   './index.html',

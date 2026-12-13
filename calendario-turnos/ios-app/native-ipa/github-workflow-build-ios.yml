@@ -1,4 +1,4 @@
-name: Preparar Proyecto iOS Xcode (CIRCUITMINE Turnos MX)
+name: Preparar Proyecto iOS Xcode (Turnos Mx)
 
 on:
   workflow_dispatch:

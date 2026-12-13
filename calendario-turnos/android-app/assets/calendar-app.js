@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'circuitmine_calendario_turnos_v1';
+  const STORAGE_KEY = 'turnos_mx_state_v2';
   const MONTHS_ES = [
     'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
     'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
@@ -14,27 +14,20 @@
   const WEEKDAYS_SUN = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
   const PAINT_TOOLS = [
-    { id: 'A-day',   label: 'A ☀', cls: 'A',        payload: { type: 'work', group: 'A', period: 'day' }, desc: 'Turno A Día (7a-7p)' },
-    { id: 'A-night', label: 'A ☾', cls: 'A',        payload: { type: 'work', group: 'A', period: 'night' }, desc: 'Turno A Noche (7p-7a)' },
-    { id: 'B-day',   label: 'B ☀', cls: 'B',        payload: { type: 'work', group: 'B', period: 'day' }, desc: 'Turno B Día (7a-7p)' },
-    { id: 'B-night', label: 'B ☾', cls: 'B',        payload: { type: 'work', group: 'B', period: 'night' }, desc: 'Turno B Noche (7p-7a)' },
-    { id: 'C-day',   label: 'C ☀', cls: 'C',        payload: { type: 'work', group: 'C', period: 'day' }, desc: 'Turno C Día (7a-7p)' },
-    { id: 'C-night', label: 'C ☾', cls: 'C',        payload: { type: 'work', group: 'C', period: 'night' }, desc: 'Turno C Noche (7p-7a)' },
-    { id: 'rest',    label: 'DESC', cls: 'rest',    payload: { type: 'rest', group: null, period: null }, desc: 'Descanso' },
-    { id: 'vac',     label: 'VAC',  cls: 'vacation',payload: { type: 'vacation', group: null, period: null }, desc: 'Vacaciones' },
-    { id: 'perm',    label: 'PERM', cls: 'permit',  payload: { type: 'permit', group: null, period: null }, desc: 'Permiso' },
-    { id: 'ext-a',   label: 'EXT',  cls: 'extra',   payload: { type: 'extra', group: 'A', period: 'day' }, desc: 'Tiempo Extra' },
-    { id: 'clear',   label: '↺ Rutina', cls: '',    payload: null, desc: 'Volver a rutina automática' }
+    { id: 'day',     label: '☀ DÍA',   cls: 'day',      payload: { type: 'work', period: 'day' },    desc: 'Turno de Día (7am-7pm)' },
+    { id: 'night',   label: '☾ NOC',   cls: 'night',    payload: { type: 'work', period: 'night' },  desc: 'Turno Nocturno (7pm-7am)' },
+    { id: 'rest',    label: 'DESC',    cls: 'rest',     payload: { type: 'rest', period: null },     desc: 'Descanso' },
+    { id: 'vac',     label: 'VAC',     cls: 'vacation', payload: { type: 'vacation', period: null }, desc: 'Vacaciones' },
+    { id: 'perm',    label: 'PERM',    cls: 'permit',   payload: { type: 'permit', period: null },   desc: 'Permiso' },
+    { id: 'ext-day', label: 'EXT ☀',   cls: 'extra',    payload: { type: 'extra', period: 'day' },   desc: 'Tiempo Extra Día' },
+    { id: 'ext-noc', label: 'EXT ☾',   cls: 'extra',    payload: { type: 'extra', period: 'night' }, desc: 'Tiempo Extra Nocturno' },
+    { id: 'clear',   label: '↺ Rol',   cls: '',         payload: null,                               desc: 'Volver al rol automático' }
   ];
 
   const SEQ_CYCLE_OPTIONS = [
-    { type: 'work', group: 'A', period: 'day', label: 'A ☀' },
-    { type: 'work', group: 'A', period: 'night', label: 'A ☾' },
-    { type: 'work', group: 'B', period: 'day', label: 'B ☀' },
-    { type: 'work', group: 'B', period: 'night', label: 'B ☾' },
-    { type: 'work', group: 'C', period: 'day', label: 'C ☀' },
-    { type: 'work', group: 'C', period: 'night', label: 'C ☾' },
-    { type: 'rest', group: null, period: null, label: 'DESC' }
+    { type: 'work', period: 'day',   label: '☀ DÍA' },
+    { type: 'work', period: 'night', label: '☾ NOC' },
+    { type: 'rest', period: null,    label: 'DESC' }
   ];
 
   let state = null;
@@ -43,7 +36,7 @@
   let holidayYear = new Date().getFullYear();
   let activeTab = 'calendar';
   let quickPaintEnabled = false;
-  let activePaintToolId = 'A-day';
+  let activePaintToolId = 'day';
   let editingDateKey = null;
   let draftRoutine = null;
   let deferredInstallPrompt = null;
@@ -77,7 +70,7 @@
             p.notes = p.notes || {};
           });
           parsed.settings = Object.assign(
-            { weekStartsOn: 1, includeCommemorative: true, showScheduleHours: true },
+            { weekStartsOn: 1, includeCommemorative: true },
             parsed.settings || {}
           );
           if (!parsed.profiles.some((p) => p.id === parsed.activeProfileId)) {
@@ -104,6 +97,39 @@
     return state.profiles.find((p) => p.id === state.activeProfileId) || state.profiles[0];
   }
 
+  function selectGroup(groupLetter) {
+    const targetId = `group-${groupLetter}`;
+    let prof = state.profiles.find((p) => p.id === targetId || p.routine?.assignedGroup === groupLetter);
+    if (!prof) {
+      prof = ShiftEngine.createDefaultProfile(targetId, `Grupo ${groupLetter}`, {
+        assignedGroup: groupLetter
+      });
+      state.profiles.push(prof);
+    }
+    state.activeProfileId = prof.id;
+    saveState();
+    if (activeTab === 'routine') {
+      loadDraftFromProfile();
+      renderRoutineView();
+    } else {
+      renderCalendarView();
+    }
+  }
+
+  function applyQuickRol(presetKey) {
+    const preset = ShiftEngine.PRESETS[presetKey];
+    if (!preset) return;
+    const prof = getActiveProfile();
+    prof.routine.preset = presetKey;
+    prof.routine.workDays = preset.workDays;
+    prof.routine.restDays = preset.restDays;
+    prof.routine.dayCountInCycle = Math.ceil(preset.workDays / 2);
+    prof.routine = ShiftEngine.sanitizeRoutine(prof.routine);
+    saveState();
+    renderCalendarView();
+    showToast(`Rol ${preset.label} aplicado a ${prof.name}`);
+  }
+
   function showToast(msg) {
     const el = $('app-toast');
     if (!el) return;
@@ -126,8 +152,8 @@
     const prof = getActiveProfile();
     const unitEl = $('header-unit-name');
     const subEl = $('header-sub-info');
-    if (unitEl) unitEl.textContent = prof.unitName || 'Unidad de Trabajo';
-    if (subEl) subEl.textContent = `${prof.workerName || prof.name} · ${ShiftEngine.formatRoutineSummary(prof.routine)}`;
+    if (unitEl) unitEl.textContent = prof.unitName || 'Mi Unidad de Trabajo';
+    if (subEl) subEl.textContent = ShiftEngine.formatRoutineSummary(prof.routine);
   }
 
   function switchTab(tabName) {
@@ -153,16 +179,21 @@
 
   /* ==================== TAB 1: CALENDARIO ==================== */
 
-  function renderProfileSelect() {
-    const sel = $('cal-profile-select');
-    if (!sel) return;
-    sel.innerHTML = '';
-    state.profiles.forEach((p) => {
-      const opt = document.createElement('option');
-      opt.value = p.id;
-      opt.textContent = p.name;
-      if (p.id === state.activeProfileId) opt.selected = true;
-      sel.appendChild(opt);
+  function renderRolAndGroupBar() {
+    const prof = getActiveProfile();
+    const currentPreset = prof.routine.preset;
+    const currentGroup = prof.routine.assignedGroup || 'A';
+
+    document.querySelectorAll('[data-quick-rol]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.quickRol === currentPreset);
+    });
+
+    document.querySelectorAll('[data-quick-group]').forEach((btn) => {
+      const g = btn.dataset.quickGroup;
+      btn.classList.remove('active-A', 'active-B', 'active-C');
+      if (g === currentGroup) {
+        btn.classList.add(`active-${g}`);
+      }
     });
   }
 
@@ -182,7 +213,7 @@
       btn.type = 'button';
       btn.className = 'paint-chip' + (activePaintToolId === tool.id ? ' selected' : '');
       if (tool.cls) {
-        btn.innerHTML = `<span class="shift-badge ${tool.cls}" style="padding:1px 6px;border-radius:4px;">${tool.label}</span>`;
+        btn.innerHTML = `<span class="shift-badge ${tool.cls}" style="padding:2px 7px;border-radius:5px;">${tool.label}</span>`;
       } else {
         btn.textContent = tool.label;
       }
@@ -196,7 +227,7 @@
   }
 
   function getBadgeClass(st) {
-    if (st.type === 'work') return st.group || 'A';
+    if (st.type === 'work') return st.period === 'night' ? 'night' : 'day';
     if (st.type === 'rest') return 'rest';
     if (st.type === 'vacation') return 'vacation';
     if (st.type === 'permit') return 'permit';
@@ -205,7 +236,7 @@
   }
 
   function getCellStateClass(st) {
-    if (st.type === 'work') return `state-work-${st.group || 'A'}`;
+    if (st.type === 'work') return st.period === 'night' ? 'state-night' : 'state-day';
     if (st.type === 'rest') return 'state-rest';
     if (st.type === 'vacation') return 'state-vacation';
     if (st.type === 'permit') return 'state-permit';
@@ -215,19 +246,15 @@
 
   function renderCalendarView() {
     renderHeader();
-    renderProfileSelect();
+    renderRolAndGroupBar();
     renderQuickPaintBar();
 
     const prof = getActiveProfile();
     const includeComm = !!state.settings.includeCommemorative;
     const weekStartsOn = Number(state.settings.weekStartsOn) === 0 ? 0 : 1;
-    const showHours = !!state.settings.showScheduleHours;
 
-    // Título mes/año & resumen rutina
     const titleEl = $('cal-month-title');
     if (titleEl) titleEl.textContent = `${MONTHS_ES[viewMonth]} ${viewYear}`;
-    const pillEl = $('cal-routine-pill');
-    if (pillEl) pillEl.textContent = ShiftEngine.formatRoutineSummary(prof.routine);
 
     // Estadísticas del mes
     const stats = ShiftEngine.computeMonthStats(viewYear, viewMonth, prof, includeComm);
@@ -247,9 +274,8 @@
       return `<div class="cal-weekday${isWk ? ' weekend' : ''}">${lbl}</div>`;
     }).join('');
 
-    // Grid de días (siempre 35 o 42 celdas)
     const firstUtc = new Date(Date.UTC(viewYear, viewMonth, 1));
-    const firstDow = firstUtc.getUTCDay(); // 0=Dom..6=Sáb
+    const firstDow = firstUtc.getUTCDay();
     const leadingDays = weekStartsOn === 1 ? (firstDow + 6) % 7 : firstDow;
     const daysInMonth = new Date(Date.UTC(viewYear, viewMonth + 1, 0)).getUTCDate();
     const totalCells = leadingDays + daysInMonth > 35 ? 42 : 35;
@@ -260,7 +286,9 @@
     const gridEl = $('cal-grid');
     gridEl.innerHTML = '';
 
-    const monthHolidays = [];
+    const upcomingMonthHolidays = [];
+    const currentYM = todayKey.slice(0, 7);
+    const viewYM = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
 
     for (let i = 0; i < totalCells; i++) {
       const cellDate = new Date((startUtcDay + i) * 86400000);
@@ -275,7 +303,9 @@
       const hol = HolidaysMX.getHolidayForDate(dateKey, includeComm);
 
       if (!isOutside && hol) {
-        monthHolidays.push({ hol, st, dateKey });
+        if (viewYM > currentYM || (viewYM === currentYM && dateKey >= todayKey)) {
+          upcomingMonthHolidays.push({ hol, st, dateKey });
+        }
       }
 
       const cell = document.createElement('button');
@@ -283,9 +313,6 @@
       const classes = ['cal-cell', getCellStateClass(st)];
       if (isOutside) classes.push('outside');
       if (isToday) classes.push('is-today');
-      if (st.type === 'work' || st.type === 'extra') {
-        classes.push(st.period === 'night' ? 'period-night' : 'period-day');
-      }
       if (hol) {
         classes.push(hol.type === 'official' ? 'has-holiday-official' : 'has-holiday-commem');
       }
@@ -308,8 +335,6 @@
 
       const badgeText = ShiftEngine.formatShiftShort(st);
       const badgeCls = getBadgeClass(st);
-      const compactHr = showHours ? ShiftEngine.formatScheduleCompact(st) : '';
-      const hrCls = st.period === 'night' ? 'night' : 'day';
 
       cell.innerHTML = `
         <div class="cell-top">
@@ -318,7 +343,6 @@
         </div>
         <div class="cell-badge-wrap">
           <span class="shift-badge ${badgeCls}">${badgeText}</span>
-          ${compactHr ? `<span class="cell-hours ${hrCls}">${compactHr}</span>` : ''}
         </div>
       `;
 
@@ -326,13 +350,13 @@
       gridEl.appendChild(cell);
     }
 
-    // Festivos MX en este mes
+    // Próximos días festivos del mes
     const holBox = $('month-holidays-list');
     if (holBox) {
-      if (monthHolidays.length === 0) {
-        holBox.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">No hay días festivos registrados en ${MONTHS_ES[viewMonth]}.</div>`;
+      if (upcomingMonthHolidays.length === 0) {
+        holBox.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">No hay próximos días festivos en ${MONTHS_ES[viewMonth]}.</div>`;
       } else {
-        holBox.innerHTML = monthHolidays.map(({ hol, st, dateKey }) => {
+        holBox.innerHTML = upcomingMonthHolidays.map(({ hol, st, dateKey }) => {
           const badgeCls = getBadgeClass(st);
           const workedOfficial = hol.type === 'official' && (st.type === 'work' || st.type === 'extra');
           return `
@@ -343,7 +367,7 @@
               </div>
               <div class="holiday-tags">
                 <span class="tag-pill ${hol.type === 'official' ? 'official' : 'commem'}">${hol.type === 'official' ? 'OFICIAL' : 'CONMEM.'}</span>
-                <span class="shift-badge ${badgeCls}" style="width:auto;padding:3px 7px;">${ShiftEngine.formatShiftShort(st)}</span>
+                <span class="shift-badge ${badgeCls}" style="width:auto;padding:3px 8px;">${ShiftEngine.formatShiftShort(st)}</span>
               </div>
             </div>
           `;
@@ -363,9 +387,9 @@
       if (!tool) return;
       if (!tool.payload) {
         delete prof.overrides[dateKey];
-        showToast(`${dateKey}: restaurado a rutina`);
+        showToast(`${dateKey}: restaurado al rol`);
       } else {
-        prof.overrides[dateKey] = Object.assign({}, tool.payload);
+        prof.overrides[dateKey] = Object.assign({}, tool.payload, { group: prof.routine.assignedGroup || 'A' });
         showToast(`${dateKey}: ${tool.desc}`);
       }
       saveState();
@@ -386,8 +410,8 @@
 
     $('sheet-day-title').textContent = formatFullDateES(dateKey);
     $('sheet-day-sub').textContent = st.isOverride
-      ? `Editado manualmente · Rutina base: ${ShiftEngine.formatShiftShort(base)}`
-      : `Según rutina automática (${ShiftEngine.formatRoutineSummary(prof.routine)})`;
+      ? `Editado manualmente · Rol base: ${ShiftEngine.formatShiftShort(base)}`
+      : `${prof.name} · ${ShiftEngine.formatRoutineSummary(prof.routine)}`;
 
     const holBox = $('sheet-day-holiday');
     if (hol) {
@@ -404,16 +428,13 @@
 
     const optsContainer = $('sheet-shift-options');
     const options = [
-      { id: 'A-day',   title: 'Turno A · Día ☀',   sub: '07:00 – 19:00', cls: 'A', payload: { type: 'work', group: 'A', period: 'day' } },
-      { id: 'A-night', title: 'Turno A · Noche ☾', sub: '19:00 – 07:00', cls: 'A', payload: { type: 'work', group: 'A', period: 'night' } },
-      { id: 'B-day',   title: 'Turno B · Día ☀',   sub: '07:00 – 19:00', cls: 'B', payload: { type: 'work', group: 'B', period: 'day' } },
-      { id: 'B-night', title: 'Turno B · Noche ☾', sub: '19:00 – 07:00', cls: 'B', payload: { type: 'work', group: 'B', period: 'night' } },
-      { id: 'C-day',   title: 'Turno C · Día ☀',   sub: '07:00 – 19:00', cls: 'C', payload: { type: 'work', group: 'C', period: 'day' } },
-      { id: 'C-night', title: 'Turno C · Noche ☾', sub: '19:00 – 07:00', cls: 'C', payload: { type: 'work', group: 'C', period: 'night' } },
-      { id: 'rest',    title: 'Descanso',          sub: 'Día libre',     cls: 'rest', payload: { type: 'rest', group: null, period: null } },
-      { id: 'vac',     title: 'Vacaciones',        sub: 'Ausencia pagada', cls: 'vacation', payload: { type: 'vacation', group: null, period: null } },
-      { id: 'perm',    title: 'Permiso / Falta',   sub: 'Permiso especial', cls: 'permit', payload: { type: 'permit', group: null, period: null } },
-      { id: 'ext',     title: 'Tiempo Extra',      sub: 'Turno adicional 12h', cls: 'extra', payload: { type: 'extra', group: st.group || prof.routine.assignedGroup || 'A', period: st.period || 'day' } }
+      { id: 'day',     title: 'Turno de Día ☀',   sub: '07:00 – 19:00', cls: 'day',      payload: { type: 'work', period: 'day' } },
+      { id: 'night',   title: 'Turno Nocturno ☾', sub: '19:00 – 07:00', cls: 'night',    payload: { type: 'work', period: 'night' } },
+      { id: 'rest',    title: 'Descanso',         sub: 'Día libre',     cls: 'rest',     payload: { type: 'rest', period: null } },
+      { id: 'vac',     title: 'Vacaciones',       sub: 'Ausencia pagada', cls: 'vacation', payload: { type: 'vacation', period: null } },
+      { id: 'perm',    title: 'Permiso / Falta',  sub: 'Permiso especial', cls: 'permit', payload: { type: 'permit', period: null } },
+      { id: 'ext-day', title: 'Tiempo Extra ☀',   sub: 'Extra de Día',  cls: 'extra',    payload: { type: 'extra', period: 'day' } },
+      { id: 'ext-noc', title: 'Tiempo Extra ☾',   sub: 'Extra Nocturno', cls: 'extra',   payload: { type: 'extra', period: 'night' } }
     ];
 
     optsContainer.innerHTML = '';
@@ -422,7 +443,6 @@
       btn.type = 'button';
       const isSelected =
         st.type === opt.payload.type &&
-        (opt.payload.group === null || st.group === opt.payload.group) &&
         (opt.payload.period === null || st.period === opt.payload.period);
       btn.className = `sheet-opt-btn${isSelected ? ' selected' : ''}`;
       btn.innerHTML = `
@@ -430,10 +450,10 @@
           <div>${opt.title}</div>
           <div class="sheet-opt-sub">${opt.sub}</div>
         </div>
-        <span class="shift-badge ${opt.cls}" style="width:auto;padding:3px 7px;">${ShiftEngine.formatShiftShort(opt.payload)}</span>
+        <span class="shift-badge ${opt.cls}" style="width:auto;padding:4px 8px;">${ShiftEngine.formatShiftShort(opt.payload)}</span>
       `;
       btn.addEventListener('click', () => {
-        prof.overrides[dateKey] = Object.assign({}, opt.payload);
+        prof.overrides[dateKey] = Object.assign({}, opt.payload, { group: prof.routine.assignedGroup || 'A' });
         saveState();
         openDaySheet(dateKey);
         renderCalendarView();
@@ -452,60 +472,58 @@
     editingDateKey = null;
   }
 
-  /* ==================== TAB 2: RUTINA ==================== */
+  /* ==================== TAB 2: MI ROL ==================== */
 
   function loadDraftFromProfile() {
     const prof = getActiveProfile();
     draftRoutine = JSON.parse(JSON.stringify(ShiftEngine.sanitizeRoutine(prof.routine)));
     $('inp-unit-name').value = prof.unitName || '';
     $('inp-worker-name').value = prof.workerName || '';
-    $('inp-profile-name').value = prof.name || '';
   }
 
   function renderRoutineView() {
     if (!draftRoutine) loadDraftFromProfile();
 
-    // Selector de perfiles
-    const sel = $('routine-profile-select');
-    if (sel) {
-      sel.innerHTML = '';
-      state.profiles.forEach((p) => {
-        const opt = document.createElement('option');
-        opt.value = p.id;
-        opt.textContent = p.name;
-        if (p.id === state.activeProfileId) opt.selected = true;
-        sel.appendChild(opt);
+    // Selector principal de Rol (4x2 | 4x3)
+    document.querySelectorAll('[data-rol-btn]').forEach((btn) => {
+      btn.classList.toggle('active', draftRoutine.preset === btn.dataset.rolBtn);
+    });
+
+    // Selector de Grupo (Grupo A | Grupo B | Grupo C)
+    document.querySelectorAll('[data-group-btn]').forEach((btn) => {
+      const g = btn.dataset.groupBtn;
+      btn.classList.toggle('active', draftRoutine.assignedGroup === g);
+    });
+
+    // Presets adicionales dentro de <details>
+    const presetsWrap = $('routine-presets');
+    if (presetsWrap) {
+      presetsWrap.innerHTML = '';
+      Object.keys(ShiftEngine.PRESETS).forEach((key) => {
+        const p = ShiftEngine.PRESETS[key];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `preset-chip${draftRoutine.preset === key ? ' active' : ''}`;
+        btn.textContent = p.label;
+        btn.title = p.desc;
+        btn.addEventListener('click', () => {
+          draftRoutine.preset = key;
+          if (key !== 'custom') {
+            draftRoutine.workDays = p.workDays;
+            draftRoutine.restDays = p.restDays;
+            draftRoutine.dayCountInCycle = Math.ceil(p.workDays / 2);
+            draftRoutine.startOffset = 0;
+          }
+          renderRoutineView();
+        });
+        presetsWrap.appendChild(btn);
       });
     }
-
-    // Presets
-    const presetsWrap = $('routine-presets');
-    presetsWrap.innerHTML = '';
-    Object.keys(ShiftEngine.PRESETS).forEach((key) => {
-      const p = ShiftEngine.PRESETS[key];
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `preset-chip${draftRoutine.preset === key ? ' active' : ''}`;
-      btn.textContent = p.label;
-      btn.title = p.desc;
-      btn.addEventListener('click', () => {
-        draftRoutine.preset = key;
-        if (key !== 'custom') {
-          draftRoutine.workDays = p.workDays;
-          draftRoutine.restDays = p.restDays;
-          draftRoutine.dayCountInCycle = Math.ceil(p.workDays / 2);
-          draftRoutine.startOffset = 0;
-        }
-        renderRoutineView();
-      });
-      presetsWrap.appendChild(btn);
-    });
 
     $('val-work-days').textContent = draftRoutine.workDays;
     $('val-rest-days').textContent = draftRoutine.restDays;
     $('inp-start-date').value = draftRoutine.startDate;
 
-    // Offset select (Día del ciclo en la fecha de inicio)
     const cycleLen = draftRoutine.periodMode === 'custom_sequence'
       ? Math.max(1, draftRoutine.customSequence.length)
       : Math.max(1, draftRoutine.workDays + draftRoutine.restDays);
@@ -519,22 +537,14 @@
         opt.textContent = `Día ${i + 1} (${ShiftEngine.formatShiftShort(step)})`;
       } else {
         opt.textContent = i < draftRoutine.workDays
-          ? `Día ${i + 1} del ciclo (Trabajo)`
-          : `Día ${i + 1} del ciclo (Descanso)`;
+          ? `Día ${i + 1} del rol (Trabajo)`
+          : `Día ${i + 1} del rol (Descanso)`;
       }
       if (draftRoutine.startOffset === i) opt.selected = true;
       offsetSel.appendChild(opt);
     }
 
-    // Turno A / B / C buttons
-    document.querySelectorAll('[data-group-btn]').forEach((btn) => {
-      const g = btn.dataset.groupBtn;
-      btn.classList.toggle('active', draftRoutine.assignedGroup === g);
-    });
-    $('sel-group-mode').value = draftRoutine.groupMode;
     $('sel-period-mode').value = draftRoutine.periodMode;
-
-    // Sub-controles dependientes de periodMode
     $('row-split-days').classList.toggle('hidden', draftRoutine.periodMode !== 'split_cycle');
     $('val-split-day-count').textContent = draftRoutine.dayCountInCycle;
     $('row-alt-start').classList.toggle('hidden', draftRoutine.periodMode !== 'alternate_cycle');
@@ -563,10 +573,10 @@
       `;
       btn.addEventListener('click', () => {
         const curIdx = SEQ_CYCLE_OPTIONS.findIndex(
-          (o) => o.type === step.type && o.group === step.group && o.period === step.period
+          (o) => o.type === step.type && o.period === step.period
         );
         const next = SEQ_CYCLE_OPTIONS[(curIdx + 1) % SEQ_CYCLE_OPTIONS.length];
-        draftRoutine.customSequence[idx] = { type: next.type, group: next.group, period: next.period };
+        draftRoutine.customSequence[idx] = { type: next.type, group: draftRoutine.assignedGroup, period: next.period };
         renderRoutineView();
       });
       grid.appendChild(btn);
@@ -577,8 +587,8 @@
     const strip = $('cycle-preview-strip');
     strip.innerHTML = '';
     const startUtc = ShiftEngine.dateKeyToUtcDay(draftRoutine.startDate);
-    const total = Math.max(14, (draftRoutine.workDays + draftRoutine.restDays) * 2);
-    const count = Math.min(28, total);
+    const total = Math.max(12, (draftRoutine.workDays + draftRoutine.restDays) * 2);
+    const count = Math.min(24, total);
 
     for (let i = 0; i < count; i++) {
       const dt = new Date((startUtc + i) * 86400000);
@@ -597,9 +607,8 @@
 
   function applyDraftToProfile() {
     const prof = getActiveProfile();
-    prof.unitName = $('inp-unit-name').value.trim() || 'Unidad de Trabajo';
-    prof.workerName = $('inp-worker-name').value.trim() || 'Operador';
-    prof.name = $('inp-profile-name').value.trim() || prof.name;
+    prof.unitName = $('inp-unit-name').value.trim() || 'Mi Unidad de Trabajo';
+    prof.workerName = $('inp-worker-name').value.trim() || prof.name;
     prof.routine = ShiftEngine.sanitizeRoutine(draftRoutine);
 
     if ($('chk-clear-overrides').checked) {
@@ -609,7 +618,7 @@
 
     saveState();
     renderHeader();
-    showToast('Rutina guardada y aplicada al calendario');
+    showToast('Rol guardado y aplicado al calendario');
     switchTab('calendar');
   }
 
@@ -656,7 +665,6 @@
 
   function renderShareView() {
     $('chk-set-commem').checked = !!state.settings.includeCommemorative;
-    $('chk-set-hours').checked = !!state.settings.showScheduleHours;
     $('sel-week-start').value = String(state.settings.weekStartsOn);
 
     const platform = getPlatform();
@@ -665,28 +673,27 @@
 
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     if (isStandalone) {
-      installBox.innerHTML = `<div style="font-size:12.5px;color:var(--shift-c-text);font-weight:700;">✅ Aplicación instalada en modo pantalla completa (${platform === 'ios' ? 'iOS' : 'Android'}). Funciona 100% sin internet.</div>`;
+      installBox.innerHTML = `<div style="font-size:12.5px;color:var(--shift-c-text);font-weight:700;">✅ Aplicación instalada en pantalla completa (${platform === 'ios' ? 'iOS' : 'Android'}). Funciona 100% sin internet.</div>`;
       return;
     }
 
     if (platform === 'ios') {
       installBox.innerHTML = `
         <div style="font-size:12.5px;line-height:1.5;">
-          <p style="margin-bottom:6px;"><strong>Instalar en iPhone / iPad (iOS):</strong></p>
+          <p style="margin-bottom:6px;"><strong>Instalar Turnos Mx en iPhone / iPad (iOS):</strong></p>
           <ol style="padding-left:18px;color:var(--text-muted);">
             <li>Abre esta app desde <strong>Safari</strong> (vía HTTPS o red local).</li>
-            <li>Toca el botón <strong>Compartir</strong> (cuadro con flecha arriba <code>□↑</code>).</li>
+            <li>Toca el botón <strong>Compartir</strong> (<code>□↑</code>).</li>
             <li>Selecciona <strong>"Agregar a pantalla de inicio"</strong> y confirma <strong>Agregar</strong>.</li>
           </ol>
         </div>
       `;
     } else {
-      const btnDisabled = deferredInstallPrompt ? '' : 'style="margin-top:8px;"';
       installBox.innerHTML = `
         <div style="font-size:12.5px;line-height:1.5;">
-          <p style="margin-bottom:6px;"><strong>Instalar en Android:</strong></p>
-          <p style="color:var(--text-muted);margin-bottom:8px;">En Chrome toca el menú <strong>⋮ → "Instalar aplicación"</strong> o "Agregar a pantalla principal". Si prefieres un archivo <code>.apk</code>, usa el flujo incluido en <code>native-apk/</code>.</p>
-          ${deferredInstallPrompt ? `<button type="button" class="btn-full cyan" id="btn-trigger-pwa-install" ${btnDisabled}>📲 Instalar App en Android ahora</button>` : ''}
+          <p style="margin-bottom:6px;"><strong>Instalar Turnos Mx en Android:</strong></p>
+          <p style="color:var(--text-muted);margin-bottom:8px;">En Chrome toca el menú <strong>⋮ → "Instalar aplicación"</strong> o instala el archivo <code>.apk</code> compilado en GitHub.</p>
+          ${deferredInstallPrompt ? '<button type="button" class="btn-full cyan" id="btn-trigger-pwa-install">📲 Instalar App en Android ahora</button>' : ''}
         </div>
       `;
       const btnInstall = $('btn-trigger-pwa-install');
@@ -714,11 +721,9 @@
     canvas.height = H;
     const ctx = canvas.getContext('2d');
 
-    // Fondo CIRCUITMINE
     ctx.fillStyle = '#1d232c';
     ctx.fillRect(0, 0, W, H);
 
-    // Header
     const grad = ctx.createLinearGradient(0, 0, W, 160);
     grad.addColorStop(0, '#2d3644');
     grad.addColorStop(1, '#1d242e');
@@ -729,7 +734,7 @@
 
     ctx.fillStyle = '#ebb693';
     ctx.font = 'bold 26px Segoe UI, sans-serif';
-    ctx.fillText('CIRCUITMINE · CALENDARIO DE TURNOS', 44, 52);
+    ctx.fillText('TURNOS MX · CALENDARIO DE TRABAJO', 44, 52);
 
     ctx.fillStyle = '#f1f5f9';
     ctx.font = 'bold 44px Segoe UI, sans-serif';
@@ -737,12 +742,11 @@
 
     ctx.fillStyle = '#a4b2c4';
     ctx.font = '600 22px Segoe UI, sans-serif';
-    ctx.fillText(`${prof.unitName} · ${prof.workerName} · ${ShiftEngine.formatRoutineSummary(prof.routine)}`, 44, 142);
+    ctx.fillText(`${prof.unitName} · ${ShiftEngine.formatRoutineSummary(prof.routine)}`, 44, 142);
 
-    // KPI bar
     const kpis = [
-      { l: 'TRABAJADOS', v: `${stats.workDays + stats.extraDays} días (${stats.totalHours}h)`, c: '#7dd3fc' },
-      { l: 'DÍA 7a–7p / NOCHE 7p–7a', v: `${stats.dayShifts} ☀  /  ${stats.nightShifts} ☾`, c: '#ebb693' },
+      { l: 'TRABAJADOS', v: `${stats.workDays + stats.extraDays} días (${stats.totalHours}h)`, c: '#f8d5b8' },
+      { l: 'DÍA ☀ / NOCTURNO ☾', v: `${stats.dayShifts} ☀  /  ${stats.nightShifts} ☾`, c: '#93e2ff' },
       { l: 'DESCANSOS', v: `${stats.restDays} días`, c: '#86efac' },
       { l: 'FESTIVOS MX OFIC.', v: `${stats.officialHolidays} (${stats.workedOfficialHolidays} lab.)`, c: '#fca5a5' }
     ];
@@ -765,7 +769,6 @@
       ctx.fillText(k.v, kx + 14, 250);
     });
 
-    // Días semana
     const wkLabels = weekStartsOn === 1 ? WEEKDAYS_MON : WEEKDAYS_SUN;
     const gridX = 44;
     const gridY = 300;
@@ -789,13 +792,12 @@
     const startUtcDay = ShiftEngine.dateKeyToUtcDay(ShiftEngine.toDateKey(viewYear, viewMonth, 1)) - leadingDays;
 
     const badgeStyles = {
-      A: { bg: 'rgba(46, 174, 230, 0.22)', border: '#2eaee6', text: '#7dd3fc' },
-      B: { bg: 'rgba(217, 138, 95, 0.24)', border: '#d98a5f', text: '#f3c6a5' },
-      C: { bg: 'rgba(34, 197, 94, 0.22)', border: '#22c55e', text: '#86efac' },
-      rest: { bg: 'rgba(52, 63, 78, 0.7)', border: '#434f61', text: '#cbd5e1' },
-      vacation: { bg: 'rgba(20, 184, 166, 0.22)', border: '#14b8a6', text: '#5eead4' },
-      permit: { bg: 'rgba(234, 179, 8, 0.20)', border: '#eab308', text: '#fde047' },
-      extra: { bg: 'rgba(168, 85, 247, 0.24)', border: '#a855f7', text: '#e9d5ff' }
+      day:      { cellBg: 'rgba(217, 138, 95, 0.22)', bg: 'rgba(217, 138, 95, 0.30)', border: '#d98a5f', text: '#f8d5b8' },
+      night:    { cellBg: 'rgba(46, 174, 230, 0.20)', bg: 'rgba(46, 174, 230, 0.26)', border: '#2eaee6', text: '#93e2ff' },
+      rest:     { cellBg: '#171c24', bg: 'rgba(52, 63, 78, 0.7)', border: '#434f61', text: '#cbd5e1' },
+      vacation: { cellBg: 'rgba(20, 184, 166, 0.16)', bg: 'rgba(20, 184, 166, 0.24)', border: '#14b8a6', text: '#5eead4' },
+      permit:   { cellBg: 'rgba(234, 179, 8, 0.16)', bg: 'rgba(234, 179, 8, 0.22)', border: '#eab308', text: '#fde047' },
+      extra:    { cellBg: 'rgba(168, 85, 247, 0.18)', bg: 'rgba(168, 85, 247, 0.24)', border: '#a855f7', text: '#e9d5ff' }
     };
 
     const monthHols = [];
@@ -814,10 +816,13 @@
       const hol = HolidaysMX.getHolidayForDate(key, includeComm);
       if (!outside && hol) monthHols.push({ hol, st, key });
 
+      const bKey = getBadgeClass(st);
+      const bs = badgeStyles[bKey] || badgeStyles.rest;
+
       ctx.save();
-      if (outside) ctx.globalAlpha = 0.35;
-      ctx.fillStyle = '#171c24';
-      ctx.strokeStyle = hol && hol.type === 'official' ? '#f87171' : '#434f61';
+      if (outside) ctx.globalAlpha = 0.30;
+      ctx.fillStyle = bs.cellBg;
+      ctx.strokeStyle = hol && hol.type === 'official' ? '#f87171' : bs.border;
       ctx.lineWidth = hol && hol.type === 'official' ? 2.5 : 1.5;
       ctx.beginPath();
       ctx.roundRect(x, y, cellW, cellH, 10);
@@ -825,43 +830,33 @@
       ctx.stroke();
 
       ctx.fillStyle = '#f1f5f9';
-      ctx.font = 'bold 22px Segoe UI, sans-serif';
-      ctx.fillText(String(cd), x + 10, y + 28);
+      ctx.font = 'bold 24px Segoe UI, sans-serif';
+      ctx.fillText(String(cd), x + 12, y + 32);
 
       if (hol) {
         ctx.fillStyle = hol.type === 'official' ? '#f87171' : '#fbbf24';
         ctx.font = 'bold 14px Segoe UI, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText(hol.type === 'official' ? 'MX' : '★', x + cellW - 10, y + 26);
+        ctx.fillText(hol.type === 'official' ? 'MX' : '★', x + cellW - 10, y + 28);
         ctx.textAlign = 'left';
       }
 
-      const bKey = getBadgeClass(st);
-      const bs = badgeStyles[bKey] || badgeStyles.rest;
       ctx.fillStyle = bs.bg;
       ctx.strokeStyle = bs.border;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.roundRect(x + 8, y + 46, cellW - 16, 40, 8);
+      ctx.roundRect(x + 8, y + 54, cellW - 16, 48, 9);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = bs.text;
-      ctx.font = 'bold 20px Segoe UI, sans-serif';
+      ctx.font = 'bold 22px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(ShiftEngine.formatShiftShort(st), x + cellW / 2, y + 73);
-
-      const hr = ShiftEngine.formatScheduleLabel(st);
-      if (hr) {
-        ctx.fillStyle = st.period === 'night' ? '#a5b4fc' : (st.period === 'day' ? '#fcd34d' : '#94a3b8');
-        ctx.font = '600 14px Segoe UI, sans-serif';
-        ctx.fillText(hr, x + cellW / 2, y + 108);
-      }
+      ctx.fillText(ShiftEngine.formatShiftShort(st), x + cellW / 2, y + 86);
       ctx.textAlign = 'left';
       ctx.restore();
     }
 
-    // Leyenda y festivos abajo
     const footY = gridY + 34 + rows * (cellH + cellGap) + 18;
     ctx.fillStyle = '#28303c';
     ctx.strokeStyle = '#434f61';
@@ -871,39 +866,35 @@
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = '#ebb693';
-    ctx.font = 'bold 19px Segoe UI, sans-serif';
-    ctx.fillText('TURNO A (Cian) · TURNO B (Cobre) · TURNO C (Verde)  |  ☀ Día 07:00–19:00 · ☾ Noche 19:00–07:00', 64, footY + 34);
-
     ctx.fillStyle = '#f1f5f9';
-    ctx.font = 'bold 18px Segoe UI, sans-serif';
-    ctx.fillText('Días Festivos México en este mes:', 64, footY + 72);
+    ctx.font = 'bold 20px Segoe UI, sans-serif';
+    ctx.fillText('Próximos días festivos México:', 64, footY + 42);
 
     if (monthHols.length === 0) {
       ctx.fillStyle = '#a4b2c4';
-      ctx.font = '17px Segoe UI, sans-serif';
-      ctx.fillText('Sin días festivos en este mes.', 64, footY + 104);
+      ctx.font = '18px Segoe UI, sans-serif';
+      ctx.fillText('Sin días festivos en este mes.', 64, footY + 78);
     } else {
-      monthHols.slice(0, 5).forEach(({ hol, st, key }, idx) => {
+      monthHols.slice(0, 6).forEach(({ hol, st, key }, idx) => {
         ctx.fillStyle = hol.type === 'official' ? '#fca5a5' : '#fde68a';
-        ctx.font = '600 17px Segoe UI, sans-serif';
+        ctx.font = '600 18px Segoe UI, sans-serif';
         ctx.fillText(
           `• ${key}: ${hol.name} (${hol.type === 'official' ? 'Oficial LFT' : 'Conmemorativo'}) — ${ShiftEngine.formatShiftShort(st)}`,
           64,
-          footY + 104 + idx * 28
+          footY + 78 + idx * 30
         );
       });
     }
 
     canvas.toBlob(async (blob) => {
       if (!blob) return;
-      const fileName = `Turnos_${MONTHS_ES[viewMonth]}_${viewYear}_${getPlatform()}.png`;
+      const fileName = `TurnosMx_${MONTHS_ES[viewMonth]}_${viewYear}_${getPlatform()}.png`;
       if (navigator.share && navigator.canShare) {
         const file = new File([blob], fileName, { type: 'image/png' });
         if (navigator.canShare({ files: [file] })) {
           try {
             await navigator.share({
-              title: `Calendario de Turnos ${MONTHS_ES[viewMonth]} ${viewYear}`,
+              title: `Turnos Mx — ${MONTHS_ES[viewMonth]} ${viewYear}`,
               text: `${prof.unitName} · ${ShiftEngine.formatRoutineSummary(prof.routine)}`,
               files: [file]
             });
@@ -930,7 +921,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Respaldo_CalendarioTurnos_${ShiftEngine.getTodayKey()}.json`;
+    a.download = `Respaldo_TurnosMx_${ShiftEngine.getTodayKey()}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1011,6 +1002,14 @@
     });
     $('cal-month-title').addEventListener('click', openMonthPicker);
 
+    // Selector rápido de Rol (4x2 | 4x3) y Grupo (A | B | C) en Calendario
+    document.querySelectorAll('[data-quick-rol]').forEach((btn) => {
+      btn.addEventListener('click', () => applyQuickRol(btn.dataset.quickRol));
+    });
+    document.querySelectorAll('[data-quick-group]').forEach((btn) => {
+      btn.addEventListener('click', () => selectGroup(btn.dataset.quickGroup));
+    });
+
     // Picker year
     $('btn-picker-prev-yr').addEventListener('click', () => {
       viewYear--;
@@ -1033,13 +1032,6 @@
     $('btn-close-paint').addEventListener('click', () => {
       quickPaintEnabled = false;
       renderQuickPaintBar();
-    });
-
-    // Profile switches
-    $('cal-profile-select').addEventListener('change', (e) => {
-      state.activeProfileId = e.target.value;
-      saveState();
-      renderCalendarView();
     });
 
     // Sheet Day Editor
@@ -1065,42 +1057,28 @@
       saveState();
       openDaySheet(editingDateKey);
       renderCalendarView();
-      showToast('Restaurado a rutina automática');
+      showToast('Restaurado al rol automático');
     });
 
-    // Tab 2: Rutina
-    $('routine-profile-select').addEventListener('change', (e) => {
-      state.activeProfileId = e.target.value;
-      saveState();
-      loadDraftFromProfile();
-      renderRoutineView();
+    // Tab 2: Mi Rol
+    document.querySelectorAll('[data-rol-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.rolBtn;
+        const p = ShiftEngine.PRESETS[key];
+        if (!p) return;
+        draftRoutine.preset = key;
+        draftRoutine.workDays = p.workDays;
+        draftRoutine.restDays = p.restDays;
+        draftRoutine.dayCountInCycle = Math.ceil(p.workDays / 2);
+        draftRoutine.startOffset = 0;
+        renderRoutineView();
+      });
     });
-    $('btn-new-profile').addEventListener('click', () => {
-      if (state.profiles.length >= 8) {
-        showToast('Máximo 8 perfiles guardados');
-        return;
-      }
-      const num = state.profiles.length + 1;
-      const id = 'profile-' + Date.now();
-      const prof = ShiftEngine.createDefaultProfile(id, `Cuadrilla / Perfil ${num}`);
-      state.profiles.push(prof);
-      state.activeProfileId = id;
-      saveState();
-      loadDraftFromProfile();
-      renderRoutineView();
-      showToast('Nuevo perfil creado');
-    });
-    $('btn-del-profile').addEventListener('click', () => {
-      if (state.profiles.length <= 1) {
-        showToast('Debe existir al menos un perfil');
-        return;
-      }
-      state.profiles = state.profiles.filter((p) => p.id !== state.activeProfileId);
-      state.activeProfileId = state.profiles[0].id;
-      saveState();
-      loadDraftFromProfile();
-      renderRoutineView();
-      showToast('Perfil eliminado');
+
+    document.querySelectorAll('[data-group-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectGroup(btn.dataset.groupBtn);
+      });
     });
 
     $('btn-work-minus').addEventListener('click', () => {
@@ -1136,16 +1114,6 @@
       renderRoutineView();
     });
 
-    document.querySelectorAll('[data-group-btn]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        draftRoutine.assignedGroup = btn.dataset.groupBtn;
-        renderRoutineView();
-      });
-    });
-    $('sel-group-mode').addEventListener('change', (e) => {
-      draftRoutine.groupMode = e.target.value;
-      renderRoutineView();
-    });
     $('sel-period-mode').addEventListener('change', (e) => {
       const nextMode = e.target.value;
       draftRoutine.periodMode = nextMode;
@@ -1154,7 +1122,7 @@
           draftRoutine.workDays,
           draftRoutine.restDays,
           draftRoutine.assignedGroup,
-          'split_cycle'
+          'alternate_cycle'
         );
       }
       renderRoutineView();
@@ -1186,7 +1154,7 @@
         draftRoutine.workDays,
         draftRoutine.restDays,
         draftRoutine.assignedGroup,
-        'split_cycle'
+        'alternate_cycle'
       );
       renderRoutineView();
     });
@@ -1215,11 +1183,6 @@
 
     $('chk-set-commem').addEventListener('change', (e) => {
       state.settings.includeCommemorative = e.target.checked;
-      saveState();
-      renderCalendarView();
-    });
-    $('chk-set-hours').addEventListener('change', (e) => {
-      state.settings.showScheduleHours = e.target.checked;
       saveState();
       renderCalendarView();
     });

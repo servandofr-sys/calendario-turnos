@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1d232c" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="description" content="Calendario de turnos A, B y C (7am-7pm / 7pm-7am), rutinas 5x2, 4x3, 4x2 y días festivos de México." />
-  <title>CIRCUITMINE Turnos MX — Android</title>
+  <meta name="description" content="Turnos Mx — Calendario de trabajo para roles 4x2 y 4x3, Grupos A, B y C, turno de Día y Nocturno, y días festivos de México." />
+  <title>Turnos Mx</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <link rel="stylesheet" href="./assets/theme-circuitmine.css" />
@@ -18,16 +18,15 @@
     <header class="app-header android-appbar">
       <div class="brand-cluster">
         <div class="brand-badge">
-          <img src="./assets/icons/icon-192.png" alt="CIRCUITMINE" class="brand-icon" />
-          <span class="brand-wordmark">CIRCUITMINE</span>
+          <img src="./assets/icons/icon-192.png" alt="Turnos Mx" class="brand-icon" />
+          <span class="brand-wordmark">Turnos Mx</span>
         </div>
         <div class="header-title-wrap">
-          <div class="header-unit" id="header-unit-name">Unidad de Trabajo</div>
-          <div class="header-sub" id="header-sub-info">Turnos A · B · C (7⇄7)</div>
+          <div class="header-unit" id="header-unit-name">Mi Unidad de Trabajo</div>
+          <div class="header-sub" id="header-sub-info">Rol 4×2 · Grupo A</div>
         </div>
       </div>
       <div class="header-actions">
-        <span class="platform-pill">Android</span>
         <button type="button" class="icon-btn primary android-ripple" id="btn-header-share" title="Compartir imagen del mes">📤</button>
       </div>
     </header>
@@ -37,7 +36,7 @@
       <!-- Banner de instalación Android -->
       <div class="install-banner hidden" id="android-install-banner">
         <div>
-          <strong>📲 Instalar en Android</strong>
+          <strong>📲 Instalar Turnos Mx</strong>
           <div style="font-size:11px;color:var(--text-muted);">Agrega la app con ícono en tu pantalla y úsala sin internet.</div>
         </div>
         <button type="button" class="icon-btn primary" id="btn-banner-install-android">Instalar</button>
@@ -57,21 +56,36 @@
               <button type="button" class="icon-btn android-ripple" id="btn-toggle-paint" title="Marcar turnos tocando días">✏️ Marcar</button>
             </div>
           </div>
-          <div class="cal-meta-row">
-            <span class="routine-summary-pill" id="cal-routine-pill">4×3 · Turno A</span>
-            <select id="cal-profile-select" class="profile-select" aria-label="Perfil activo"></select>
+
+          <!-- Rol (4x2 / 4x3) y Grupo (A / B / C) -->
+          <div class="cal-rol-group-bar">
+            <div class="inline-seg-group">
+              <span class="inline-seg-lbl">Rol:</span>
+              <div class="inline-seg">
+                <button type="button" class="inline-seg-btn" data-quick-rol="4x2">4×2</button>
+                <button type="button" class="inline-seg-btn" data-quick-rol="4x3">4×3</button>
+              </div>
+            </div>
+            <div class="inline-seg-group">
+              <span class="inline-seg-lbl">Grupo:</span>
+              <div class="inline-seg">
+                <button type="button" class="inline-seg-btn grp" data-quick-group="A">A</button>
+                <button type="button" class="inline-seg-btn grp" data-quick-group="B">B</button>
+                <button type="button" class="inline-seg-btn grp" data-quick-group="C">C</button>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- KPIs del mes -->
         <div class="kpi-strip">
           <div class="kpi-chip">
-            <div class="kpi-val accent" id="kpi-work">0d · 0h</div>
+            <div class="kpi-val copper" id="kpi-work">0d · 0h</div>
             <div class="kpi-lbl">Trabajados</div>
           </div>
           <div class="kpi-chip">
-            <div class="kpi-val copper" id="kpi-daynight">0☀ / 0☾</div>
-            <div class="kpi-lbl">7a–7p / 7p–7a</div>
+            <div class="kpi-val accent" id="kpi-daynight">0☀ / 0☾</div>
+            <div class="kpi-lbl">Día / Nocturno</div>
           </div>
           <div class="kpi-chip">
             <div class="kpi-val green" id="kpi-rest">0d</div>
@@ -86,7 +100,7 @@
         <!-- Barra rápida de pintado -->
         <div class="quick-paint-bar hidden" id="quick-paint-bar">
           <div class="quick-paint-head">
-            <span>✏️ Modo marcar rápido: selecciona un distintivo y toca cualquier día</span>
+            <span>✏️ Toca un distintivo y luego los días en el calendario</span>
             <button type="button" id="btn-close-paint" style="color:var(--text-main);font-weight:700;">Listo ✕</button>
           </div>
           <div class="quick-paint-scroll" id="quick-paint-chips"></div>
@@ -98,140 +112,118 @@
           <div class="cal-grid" id="cal-grid"></div>
         </div>
 
-        <!-- Leyenda rápida -->
-        <div class="legend-strip">
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--shift-a-color);"></span> Turno A</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--shift-b-color);"></span> Turno B</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--shift-c-color);"></span> Turno C</span>
-          <span class="legend-item">☀ Día (7a–7p)</span>
-          <span class="legend-item">☾ Noche (7p–7a)</span>
-          <span class="legend-item"><span class="mx-tag">MX</span> Festivo LFT</span>
-        </div>
-
-        <!-- Festivos del mes -->
+        <!-- Próximos días festivos del mes -->
         <div class="cm-card android-card">
           <div class="cm-card-title">
-            <span>🇲🇽 Días festivos México en este mes</span>
+            <span>🇲🇽 Próximos días festivos del mes</span>
           </div>
           <div class="holiday-list" id="month-holidays-list"></div>
         </div>
       </section>
 
-      <!-- TAB 2: RUTINA -->
+      <!-- TAB 2: MI ROL -->
       <section class="view-panel" id="view-routine" data-tab="routine">
         <div class="cm-card android-card">
-          <div class="cm-card-title">
-            <span>👤 Unidad y Perfil de Turno</span>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="icon-btn" id="btn-new-profile">+ Nuevo</button>
-              <button type="button" class="icon-btn" id="btn-del-profile" title="Eliminar perfil actual">🗑️</button>
+          <div class="cm-card-title"><span>📋 Seleccionar Rol y Grupo</span></div>
+
+          <div class="field-group" style="margin-bottom:10px;">
+            <span class="field-label">1. Rol de trabajo</span>
+            <div class="seg-row" style="grid-template-columns:1fr 1fr;">
+              <button type="button" class="seg-btn" data-rol-btn="4x2">Rol 4×2 (4 días × 2 desc.)</button>
+              <button type="button" class="seg-btn" data-rol-btn="4x3">Rol 4×3 (4 días × 3 desc.)</button>
             </div>
           </div>
+
+          <div class="field-group" style="margin-bottom:12px;">
+            <span class="field-label">2. Grupo de trabajo al que perteneces</span>
+            <div class="seg-row">
+              <button type="button" class="seg-btn grp-A" data-group-btn="A">Grupo A</button>
+              <button type="button" class="seg-btn grp-B" data-group-btn="B">Grupo B</button>
+              <button type="button" class="seg-btn grp-C" data-group-btn="C">Grupo C</button>
+            </div>
+          </div>
+
           <div class="form-grid">
             <div class="field-group">
-              <label class="field-label" for="routine-profile-select">Perfil activo (puedes tener A, B y C)</label>
-              <select id="routine-profile-select" class="cm-select"></select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="inp-profile-name">Nombre del perfil</label>
-              <input id="inp-profile-name" class="cm-input" type="text" placeholder="Ej. Mi Rol — Turno A" />
-            </div>
-            <div class="field-group">
               <label class="field-label" for="inp-unit-name">Unidad de trabajo / Área</label>
-              <input id="inp-unit-name" class="cm-input" type="text" placeholder="Ej. UHP Mina / Taller Eléctrico" />
+              <input id="inp-unit-name" class="cm-input" type="text" placeholder="Ej. UHP Mina / Despacho" />
             </div>
             <div class="field-group">
-              <label class="field-label" for="inp-worker-name">Nombre o cuadrilla</label>
+              <label class="field-label" for="inp-worker-name">Tu nombre o referencia</label>
               <input id="inp-worker-name" class="cm-input" type="text" placeholder="Ej. Servando Félix" />
             </div>
           </div>
         </div>
 
         <div class="cm-card android-card">
-          <div class="cm-card-title"><span>⚙️ Rutina de Trabajo (Días laborados × Descanso)</span></div>
-          <div class="preset-chips" id="routine-presets"></div>
+          <div class="cm-card-title"><span>🔄 Turnos (Día ☀ / Nocturno ☾) y Fecha de Inicio</span></div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="sel-period-mode">Alternancia de Turno (Día / Nocturno)</label>
+              <select id="sel-period-mode" class="cm-select">
+                <option value="alternate_cycle">Alternar cada rol (1 rol Día ☀ / 1 Nocturno ☾)</option>
+                <option value="day_only">Siempre Turno de Día (7am – 7pm ☀)</option>
+                <option value="night_only">Siempre Turno Nocturno (7pm – 7am ☾)</option>
+                <option value="split_cycle">Mixto dentro del rol (Día y Nocturno)</option>
+                <option value="custom_sequence">Secuencia libre día por día</option>
+              </select>
+            </div>
 
-          <div class="form-grid" style="margin-top:12px;">
-            <div class="field-group">
-              <span class="field-label">Días trabajando</span>
+            <div class="field-group hidden" id="row-alt-start">
+              <label class="field-label" for="sel-start-period">El primer rol inicia en:</label>
+              <select id="sel-start-period" class="cm-select">
+                <option value="day">Turno de Día ☀</option>
+                <option value="night">Turno Nocturno ☾</option>
+              </select>
+            </div>
+
+            <div class="field-group hidden" id="row-split-days">
+              <span class="field-label">Días de Turno Día (☀) al iniciar rol</span>
               <div class="stepper-row">
-                <button type="button" class="stepper-btn" id="btn-work-minus">−</button>
-                <span class="stepper-val" id="val-work-days">4</span>
-                <button type="button" class="stepper-btn" id="btn-work-plus">+</button>
+                <button type="button" class="stepper-btn" id="btn-split-minus">−</button>
+                <span class="stepper-val" id="val-split-day-count">2</span>
+                <button type="button" class="stepper-btn" id="btn-split-plus">+</button>
+                <span style="font-size:11px;color:var(--text-muted);">el resto Nocturno ☾</span>
               </div>
             </div>
-            <div class="field-group">
-              <span class="field-label">Días de descanso</span>
-              <div class="stepper-row">
-                <button type="button" class="stepper-btn" id="btn-rest-minus">−</button>
-                <span class="stepper-val" id="val-rest-days">3</span>
-                <button type="button" class="stepper-btn" id="btn-rest-plus">+</button>
-              </div>
-            </div>
+
             <div class="field-group">
               <label class="field-label" for="inp-start-date">Fecha referencia de inicio</label>
               <input id="inp-start-date" class="cm-input" type="date" />
             </div>
             <div class="field-group">
-              <label class="field-label" for="sel-start-offset">En esa fecha estoy en:</label>
+              <label class="field-label" for="sel-start-offset">En esa fecha estás en:</label>
               <select id="sel-start-offset" class="cm-select"></select>
             </div>
           </div>
-        </div>
 
-        <div class="cm-card android-card">
-          <div class="cm-card-title"><span>🔄 Turnos A, B, C y Horario 7 a 7</span></div>
-          <div class="field-group" style="margin-bottom:10px;">
-            <span class="field-label">Turno asignado (A, B o C)</span>
-            <div class="seg-row">
-              <button type="button" class="seg-btn grp-A" data-group-btn="A">Turno A (Cian)</button>
-              <button type="button" class="seg-btn grp-B" data-group-btn="B">Turno B (Cobre)</button>
-              <button type="button" class="seg-btn grp-C" data-group-btn="C">Turno C (Verde)</button>
-            </div>
-          </div>
-
-          <div class="form-grid">
-            <div class="field-group">
-              <label class="field-label" for="sel-group-mode">Comportamiento A / B / C</label>
-              <select id="sel-group-mode" class="cm-select">
-                <option value="fixed">Turno fijo (siempre el elegido)</option>
-                <option value="rotate_abc">Rotar A → B → C cada ciclo</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="sel-period-mode">Horario Día / Noche (7 a 7)</label>
-              <select id="sel-period-mode" class="cm-select">
-                <option value="split_cycle">Mixto en ciclo (ej. 2 Día ☀ + 2 Noche ☾)</option>
-                <option value="day_only">Siempre Día (07:00 – 19:00 ☀)</option>
-                <option value="night_only">Siempre Noche (19:00 – 07:00 ☾)</option>
-                <option value="alternate_cycle">Alternar por ciclo (1 ciclo Día / 1 Noche)</option>
-                <option value="custom_sequence">Secuencia libre día por día (A/B/C)</option>
-              </select>
-            </div>
-
-            <div class="field-group" id="row-split-days">
-              <span class="field-label">Días de Turno Día (☀) al iniciar ciclo</span>
-              <div class="stepper-row">
-                <button type="button" class="stepper-btn" id="btn-split-minus">−</button>
-                <span class="stepper-val" id="val-split-day-count">2</span>
-                <button type="button" class="stepper-btn" id="btn-split-plus">+</button>
-                <span style="font-size:11px;color:var(--text-muted);">el resto Noche ☾</span>
+          <details style="margin-top:12px;">
+            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--text-muted);">⚙️ Otros roles (5×2, 7×7, 14×7 o personalizado)</summary>
+            <div class="preset-chips" id="routine-presets" style="margin-top:8px;"></div>
+            <div class="form-grid" style="margin-top:10px;">
+              <div class="field-group">
+                <span class="field-label">Días trabajando</span>
+                <div class="stepper-row">
+                  <button type="button" class="stepper-btn" id="btn-work-minus">−</button>
+                  <span class="stepper-val" id="val-work-days">4</span>
+                  <button type="button" class="stepper-btn" id="btn-work-plus">+</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <span class="field-label">Días de descanso</span>
+                <div class="stepper-row">
+                  <button type="button" class="stepper-btn" id="btn-rest-minus">−</button>
+                  <span class="stepper-val" id="val-rest-days">2</span>
+                  <button type="button" class="stepper-btn" id="btn-rest-plus">+</button>
+                </div>
               </div>
             </div>
-
-            <div class="field-group hidden" id="row-alt-start">
-              <label class="field-label" for="sel-start-period">El primer ciclo inicia en:</label>
-              <select id="sel-start-period" class="cm-select">
-                <option value="day">Día ☀ (07:00 – 19:00)</option>
-                <option value="night">Noche ☾ (19:00 – 07:00)</option>
-              </select>
-            </div>
-          </div>
+          </details>
 
           <!-- Editor secuencia personalizada -->
           <div class="hidden" id="custom-seq-editor" style="margin-top:12px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span class="field-label">Toca cada día del ciclo para cambiar entre A☀, A☾, B☀, B☾, C☀, C☾ o DESC:</span>
+              <span class="field-label">Toca cada día para cambiar entre ☀ DÍA, ☾ NOC o DESC:</span>
               <div style="display:flex;gap:5px;">
                 <button type="button" class="icon-btn" id="btn-seq-add">+ Día</button>
                 <button type="button" class="icon-btn" id="btn-seq-remove">− Día</button>
@@ -249,11 +241,11 @@
 
           <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--text-muted);">
             <input type="checkbox" id="chk-clear-overrides" />
-            <span>Limpiar marcas manuales anteriores de este perfil al aplicar</span>
+            <span>Limpiar marcas manuales anteriores de este grupo al guardar</span>
           </label>
 
           <button type="button" class="btn-full copper" id="btn-save-routine" style="margin-top:12px;">
-            ✅ Guardar rutina y ver calendario
+            ✅ Guardar rol y ver calendario
           </button>
         </div>
       </section>
@@ -279,7 +271,7 @@
         </div>
 
         <div class="cm-card android-card">
-          <div class="cm-card-title"><span>🇲🇽 Calendario de Festivos y tu Turno Asignado</span></div>
+          <div class="cm-card-title"><span>🇲🇽 Calendario de Festivos y tu Turno</span></div>
           <div class="holiday-list" id="holidays-full-list"></div>
         </div>
       </section>
@@ -301,13 +293,6 @@
 
         <div class="cm-card android-card">
           <div class="cm-card-title"><span>🛠️ Preferencias del Calendario</span></div>
-          <div class="toggle-row">
-            <div class="toggle-text">
-              <span class="toggle-title">Mostrar horas en celdas (7a–7p / 7p–7a)</span>
-              <span class="toggle-desc">Muestra el horario compacto debajo del distintivo</span>
-            </div>
-            <input type="checkbox" class="switch-input" id="chk-set-hours" />
-          </div>
           <div class="toggle-row">
             <div class="toggle-text">
               <span class="toggle-title">Mostrar festivos conmemorativos MX</span>
@@ -342,7 +327,7 @@
       </button>
       <button type="button" class="nav-item" data-tab="routine">
         <span class="nav-icon-wrap">⚙️</span>
-        <span>Rutina</span>
+        <span>Mi Rol</span>
       </button>
       <button type="button" class="nav-item" data-tab="holidays">
         <span class="nav-icon-wrap">🇲🇽</span>
@@ -362,7 +347,7 @@
       <div class="sheet-head">
         <div>
           <div class="sheet-title" id="sheet-day-title">Día</div>
-          <div class="sheet-sub" id="sheet-day-sub">Rutina</div>
+          <div class="sheet-sub" id="sheet-day-sub">Rol</div>
         </div>
         <button type="button" class="icon-btn" id="btn-sheet-close">✕</button>
       </div>
@@ -377,7 +362,7 @@
       </div>
 
       <div class="btn-row">
-        <button type="button" class="btn-full" id="btn-sheet-reset">↺ Volver a rutina</button>
+        <button type="button" class="btn-full" id="btn-sheet-reset">↺ Volver al rol</button>
         <button type="button" class="btn-full copper" id="btn-sheet-save-note">💾 Guardar nota</button>
       </div>
     </div>

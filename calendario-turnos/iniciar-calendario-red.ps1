@@ -26,7 +26,7 @@ $ips = [System.Net.Dns]::GetHostAddresses([System.Net.Dns]::GetHostName()) |
   Select-Object -ExpandProperty IPAddressToString
 
 Write-Host "=====================================================" -ForegroundColor Cyan
-Write-Host " CIRCUITMINE - Calendario de Turnos (Android / iOS)  " -ForegroundColor Yellow
+Write-Host " Turnos Mx - Calendario de Trabajo (Android / iOS)  " -ForegroundColor Yellow
 Write-Host "=====================================================" -ForegroundColor Cyan
 Write-Host "Local PC : http://localhost:$Port/" -ForegroundColor Green
 foreach ($ip in $ips) {
