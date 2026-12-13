@@ -1,0 +1,3610 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Turnos MX" />
+  <meta name="theme-color" content="#1d232c" />
+  <meta name="description" content="Calendario de turnos A, B y C (7am-7pm / 7pm-7am), rutinas 5x2, 4x3, 4x2 y días festivos de México para iPhone y iPad." />
+  <title>CIRCUITMINE Turnos MX — iOS</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAACd5SURBVHhe7d33dxXXtcDx/BdJnitFCAlJoF5Rr6ihXpCQ6IgmehVdFGOwHTAktokNxoBtcMGOiY3B3U6Ce2znJbbjbsdpL8l7Kz+8td5a+6195p65M2ef6TNXEswP3wX36koa6X7YOjNzNfxg8rQCsFv81HzT8nIKIT+3yCJ8jD58P3nT7ZctLze7gJbltHxSTqZReZ7Lzsj1oRxSVrpR2Z7LlJVmrwmT02FcfBqMi08l3TrJqGnSfiCiNUrEK5Y4rUCCVyzEbBWF6aaxgxmLT0TQ3jHbBi3ilZWcZgU6xGwVhemmsYUZS0zK8AWzLdAiXKPSM6ZLEIeY7UZhumnsYc5My4KpKZm+YLYELaI1Kz3TCHSI2SoK001jEzM2bWoUNEVsH7MpaBGsVZmZiDXE7DQK001jFzOWFgFNETvDbAhaxGqnrCwRdIjZKgrTTWMbM5Y+LVOC2DnmW2SgRah2y87RLjlCzFZRmG4a+5ixjNQsCWTnmAloEamTcrL5hA4xW0VhuunawSwHTdEaxTHrQItAnZbLTqrQKOIQs/euLcwUNEVrlBazClrE6aacbFxyhJjNojDddO1h1oOmaI0SMTPQIkx35UFWlh40RRxi9t61iRmPcviB2SfQeazMLDxTGGKWRWG66drEjKVOzSBgzRIRq8VN9QpawYylZyqgKeIQs/euXczY1BT7oAliDWaPoKOYsbTMAgniELP3rm3MGamZMDU5ncCVRRALmD2A1mPGUtKUl4/SJGiNkkAOMV/bmLEpSWkErxhBLMHsEjTFPCklDxKnyUBL0BolgRxivvYxY/GJ5juEBLEBZheg5Zix+JQ8diw6xCzCdNP1gxkbH08Ru8F8szPQxph52VkINMTsresLc8Y04x1CgtgCswPQ1pix1AzcMZSgNUoCOcR8HWFOzYSUFPkOIUFsA7NN0PYwY8mpeRStURLIIebrCzOWMIWCJohtYrYB2j7mSSm5EJ+SywASvGISyCHm6w8zJq6fCWIHmC1AO8PMS8vAox0SxDHGXF5aBcPD++HM2fPw6utX4d77TsCqVeuvO8x9s+fA3Xf/DF59/Tdw4emLcOiOw1BVUTMqMIsnVAhih5hNQLvDjCWZLTskkIPAPKu7Dz7+45fwr3//L+nKi69BWUklwek0CtNNwWI+ceIh8vVj3/75bzC4cu2IYsYSEqPHnwliF5gNQLvHzMuRLTskkIPAXFRQYoiZd+HpXxKgTqIw3RQs5n37D5KvW9tf//E/UFfbKAFrln+YsfHs164kiF1iloD2jhlLSxeWHRLIQWDGcJkhPnmyGuubCVQ7UZhuChYzhlNY/JrFHjjxkAStUf5i5qe7CWIPmAXQ/mDGJuPO4Qhgxs4/9hR54mRt3DBEsFpFYbopeMxdHT3k65X1znsfSuDK8hczNnFyKkXsEbMGtH+YeWxKSyAHiRl39nAHUHziZG3dupOANYvCdFPwmLH58xaRr1fWx59+KcEr5j9mnM4EsQ+YI6D9x4xNTsZDeO4w5+WVQkFBhUnlpPxIr/3qLfLEydq+cx/kF5TZKi/fj0pJuXlGlXhq0eJB8vXK+viPX0FubolJxaQcXnaRK8zYBKPp7BGzFDRF7BzzpGSlNHwFngXmvNximF5cC8VV7VDWOMdzb7z1AXniZA0fuoe877XSio37yNcr65MvviPv66bimi7IL6qB7OzpBK/YtKkZFLJPmG+OS9GDpojdY8bYlMaJK8GMk6+4ukP9ptS3zYcda1bB3dvWw93b1sGzh7fBlWPb4fLRbUp3b4XntR0ZUjq8BS5hP9nM+vrTj8kTJ+utZ87AxUPr4OKhtXDx4Fp4Brt9TaTV8MyBVfAL7Dalp/evjDQIT2H7VijtjbRnOVzYs0xpeCnryd2Rdi2BJ1gDSjsXK+1YDI9j2xfB49sXwmPYtgVwHtuKzYfzQ9g8ODc0V2nLXHgU2zyH9cim/kh98MhGpeePDZOvV9b333wLZ9Z0wWm1TnhoNdYBp1a1K63ktbEeHGxl7ZrXCTvndcL6vi5oae1Tn8eS2m7IzS8lkHkTE9ICw6wDTRF7w8xLSc3XY84thKKKZvbFV7fMhb0bVsMLP9sFf3riIHz3xO3w3eO3w7ePH4BvH7uN9c35/ayvz+2Drx/dy/rqkT1KDw+zvjy7W+nMLvj7V5+SJ07WNy89Cp+e3AKfntgCn5zYDJ88gG2Cj+/fyPrDzzcoHV/P+v196+D3965l/ec9a5R+thp+h/10FeujYyuVjg7Ch9jdK1gfHFkOHxxexvrtT5Yq3bWE9f6dA6z37lgM792xCN47tAjePbQQ3j24EN45uADeuX0+vI0dmAdv3zYX3sL2z2G9ua9faW8fXMX2zGZ9cMIe6L999y28sb0DXt/Wznptaxu8trWV9epQC+uVLc3wyuYm1subZiptbGS9tKFBaX09PDzYBFvndEBtUz97bouq2iErs0CHeUqSZO3sI2YVNEXsD2YsLjkHMjMV1DiVS+t62Rc8tGoVfHB6P/zpyUPwpycRMweNmBXQHPM3iNkA9Jca0F8w0J+QJ04WBY2YI6BlmCOg/1MDmmEWQR8dVEBHMH+ImA1Av6+CRsyLI5gXMczvMswR0IjZCnQE89XhXkegX9/GQSNmBTTH/CpiNgD9kgb0i+vr4cV1dayLq+tgU18HVDHY/eq05r83GCRmBpoi9hczhofx8ouq2BfY0DYfLh3dCd9fuAO+Z5gP2ZvOEdBm09kJ6K8RtMF0NgXtZjpHQJtPZw7a23R2DtpiOkdAm01nLegX1tayzi5rgJaW2Wx44fo6LkHYEQwAswloCVqjJJC1mLGUrDL2hfX0LYZ3H9yvYL5wh+/T+YszO+HvX7oBvQk+5qDNMI/W6cxBD/fCbxD0A7vJ1ysrCtqf6cwxv7BmBuuZlTOgt6OHPfdTcysDx3zTRCloCVqjJJBFzJNTp0NJfR90zloEn50/qGJ2M51V0AbTGUH/7VN7RzkU0LGbzipoN9P5wDxrzBrQvz2+jXy9sv7y9ee2prMK2uZ0RsxXsNU18NzKGhV1YnoRgewnZgloCVqjJJBFzPi4ohmzoLplHlw9sRe+f+pO8+kcAf3N+QhoGWbD6bwLvji9E/509TnyxMn68uljrqezKWhH0zm6M+jXdP7N7h5488BC8vXK+ua9N4TpHAEtw2w0nSOgxemMmLHLq6rhyeUz2PKjtKEPJk7JDgyzAFqC1igJZBEzllZQw/5lPnnXDvgzYuagDaezfrnhdDoj6K9+8VPyxIn94+//BX88tc3ZdOagzTD7OJ21oI0wizuDHDT27Udvk69b7MOzd0Qw65cbfk3nK6urGejLK6vg5EAds5BT2hwYZg1oCVqjJJBlmPHoSXFdL8ydu0SPWTOdKWhv0xn7/PQO+P7ty+TJ4/3zv/8NXz17P53O/FCdGWYr0F6mMwPtcjrvma3D/Otds+CtQwPw97/8hXz9PD+nswpaMp056OdXVsLanjaGGn+hmmK1yhpzBLQErVESyDLMWGZRA9v4l+4ddjWdTUHz6XxWP50R8+cPYdvh6+dP6nYQ//nPf8FfP/ktfP7Ync7Xzg6nsynoCOb3nUznCGi70xlBY1f3z4cv3nhOB/vPn38Mf7h4SrN2drAz6Gg6c9CIuQqeH6yEJ5ZVQ9XMfsivbJeANcseZmegJZCNMMcl5UBxbQ8sWrCMYWag7UxnDtoMs8V0RszYZ6e2sf744Falk0PkuDM5kSLB7Hhn0AxzjKYza2c361c7ulhvbO9kJ1FkJ1JiMZ0R9KXBCnVKj0/MlMCVZR/zTROTbYKWQDbDnJRewjb6+PAWYbmhnc4HGWbHh+psTOfPCGjEzEG7nM78UJ0ZZivQHqazCtrmdGaYVdCIWQHt+kSKl+nMQFfApRUVcM8CZS2dnFUmwSvmDLM90BLIZpgxvtz48MxtkuksW244n87qzqBuOu+Al+9aBb/cvwxeunMlfBaZzhf3LYFn9g2o0/kXexaznh5exLp8YIkKWpzOl/Yuggs75sGlPQtV0E9unwNPbJujA/3y/kXwxNBseGn/Qgb58S298NjmXob54vY+OL+pB85vnMU6t7Ebzm3sgnMbuuDKrn42nR9d3wmPruuAR9Z2wGt7+nXT+dK2WXB2dSvruaFuNp3PrmxmMczDvXBmsAlOr5gJFze266bz+VVNcGpZPbywuZ2BPrW0jvXgklp4cMkMODkwA57f0GSO2S7oCOYrBtP50opyuLi8gi078srbJIC9YbYGLYFshRnLr+xgx52l05kfqnMznVXQdDo/uGU+/PDGiboOLOlk05nf5tNZfBxWkZcD7x1brYL++doe8pi985sYaH5beyJlz9xGdt/wnAYGmj8GQbeU5JOPxdvVO4NNZ+19J1a06KZzaWa6+rYd3ZVsMvPbfDrz2zMLsnTTubEgk92PqHE6i58fOzlQYw+0GWYb0xlBP7e8DPrbu9mSlCL2htkctASyHcwYHntetni58+ls8iIk6XSOgH5wKIo5Y1oqdFSVsL8z0CejoPnamd9uqyhi8dtDsxsJ5vSUadBaNp39XQaaLzcMQd+1BDZ2VkNzcR6UZSu4MLzdXJwLP13STEAvqS9RMb+6O4oX224BGjs8r0ZdOzfma0G3q49pyM+AhjwsHR5ZUWeN2Qq0jenMQQ92K+toCtkbZmPQEsh2MbMdwrpe9uIj2aE6v6fz7+6Pgl3d3aCunT+8bxO8eMcgWzvzt4ug+doZIePttvJCePdoFOxgW7W6dn778CA8N7yALTP427WH6vbMaWD3yUDzncHzG7vZfYhZv3bWg8Y46KOLlI87szCb/bm9SwAdWTtr3zd1ShK8uKVDD3qpHrTttbMf0zkC+rnlCujNvcqrLemOoTfMctASyE4wY7ixBzevszWdjU6kaDGbnUjh0xkn82enIjuDwpEN/iTynUF+++nhhfDI1rlsuYG3Dy/vVKczTmajIxv8/bU7gwgZ78M/cZnBH6PdGcS1M95HQUd/wuB0xj8fXtPGQPdWKMuVdS1l7E8r0Ns6lMdtbS9jO4JR0HU60Mr6uYZlhNnxzqDhdI4uN7CtvU0S0N4xU9ASyE4xc9BHd2yUT2efXoTE1863L+tiTxAuM8QjGxS08hJRflvbYHsNW27sW9DMbreWFxq+CIm/j/bIhhFo7YuQdKCF09z88SdWKJ9/XWs5A41/H6gr1k/o4V718fzIBr/94lAnm9D492fWtwig29THaTMCTQ7VmWHWTOcoaDqdn1tWKgHtD2Y9aAlkN5ijoDdYnEjxPp0Z6KUCaMlxZ/7E8UN1/DZfP6dPnQbP7x+goCWYZaDxMJ0Kur9eD1pz3DkKOpe8CIk//tXhPvZnWlIy3L+sif39/qUzbYPGZcZ9i+rY32eV5uhA42E6/jhcO/M46FhMZwraP8xR0BLIbjGLoM2ns7NDddoTKeww3ekd8NiuxeqTdPXYejKdtaD5aW5+Gw/THVnRyf6OSww8THd2c7/69lcPLqWgjw6qb3/zjqXqcef+GcXsvntWtElAK8ed8TAd3tdchKD1J1L443Ht3FtZwP7Olxuv7OzVgK5gO4L88fy4M78t7gzyTi2t1YG2vXY2mc70RIp2Okd3Bp/joJeVwrM60Bm+YlZASyB7wawD7WI6q6BtTGc87vy7n0fB4jr6xKa57LjzgYEOOLqyhx2q42/nJ1L4bX4iBTHjbZzO7xyJTmC8//jqLnbcee+8mXDXkjYGujwni729f0YJPD40G+5c3KK+z4t7F7B1M7+tfRGSFrT4ElH+eO2OIIao8bjzzOlOQHey5Qa/D8PjzrgjyG/j2vnEYqULq+qjoN1MZ82LkPhpbvFQnR3QFLEzzIagCWQHmLWg6Wluf14iyqczP82NJ1K0Tx7vwEA7O7LBb/Ozgvw2P5Hy1K7oUQYEjSdSxI+FIWoE/cSQsiwQ29RVo54V5PdpT3PrQAunufnjxUN1dy+sp6A1O4H8rCC/rT3NvbqxUL1fBK1tS0uh+XSOgDafzrLlBp3Ozy4tkYKmiJ1jvmmCBDSB7BCzCnp7BDSZzvqdQS/TWXua++qxdbBtTjO0VxaztvU3wa+PrGZHNtorlePNHLRy/LlQd2ZwsK2GrZuPr5nF1s643NjSU8eOQWObZ9XCK7ctVo9sIOrlzZXQUlrAlhv3rGjXvURUOc6cp3uJ6NNDPQzz+vZKcpq7qSgHmgpz1FPceFQDlxnszOCe2bC2uZShPrKgjoGeOT1LOYkSAd1YkMVOomhPc1/Z1AqNeLw5PwMeXVHPQGvXzrw7ZpfFbDrLQFPE7jAT0ASyC8xxSdka0AYvQvIwnd28COlafYkofc3G6HkRkm46Ly9TMTPQPTNV0BSxe8w60ASyS8w60ASzg0N1fDpLTnOL05m8COmEhxchmWG2C9rDi5CcvkTU+EVIWswxehGSjemsBT0uwQi0BK1RGswqaALZA+Yo6PUS0M5fhOR1OpOXiBq8CMnWdA5fImp7OmtBazH/ckmxBWgJWqMEzAw0gewRsxa069PcXqZz+BLREX+JqNl0NgctQWuUBLMcNMFqlR6zHrTBdHb5IiQd6Ahm2YmUUTud+aG6AxHQMsxG0zkC2nw6y5YbzqezKWgHL0JSp3MENGI2Bi1Ba5QEMnbjhCQBNMFqFcWMv9WLG3s3gnYznVXQJphtT2dnv82tPc2txex4Z9BwOuuXG6NqOnPQZph9mM5y0BK0Rkkgc8x60ASrVXLMIujRNp1V0G6ms8l16mTTmYL2Np1V0G6ms8l16mIxnVXQA0UCaAlaoySQtZijoAlWq4wxq6C3IWi305m+CMlsOkdBb/blOnWxmM6moB1N5+jO4IhOZ8mLkAjmCOghFXQ6RWuUBLKIWQFNsFpljlkL2uo0txaz7RMpBi8RNbpOne/TOQJai1m7M2g6nTloM8w+TmctaCPMjncGDaezfrlhNJ0Z6FmNzkBLIMswuwBtjTkKep1/0zlyqM58Ol97VxElmIOcziYvQpJNZwra3nS+6BS0BLIR5hvHOwJtDzMH3TlrISxduBS6mpuho7GR1tCgq51UD+31RtVBG1YnqzZabS206poRbYZYDauFVyNWHa1aX3N1lb4qbZWsJl4lr0JeBa8cZsoqx8pIjbyyUpNKoKHUqGKlElo9qwjqi2UVqtUViU3XVzgd+tu6oLNnkT3QEshmmB2Ato954pQstrG8KRnFMHlaQVgYS2vDFLQEshVmm6CdYQ5Bh5llC7QEsh3MNkA7xxyCDjPLErQEsl3MFqDdYQ5Bh5llCloC2QlmE9DuMYegw8wyBC2B7BSzAWhvmEPQYWZJQUsgu8EsAe0dcwg6zCwCWgLZLWYBtD+YQ9BhZtkBTSDbxKwB7R/mEHSYWVagCWQHmCOg/cXsN+iEsg5InLnItyanl5DP4aWakjJorarwLfHjey2+rcK3Js0sJx/faWagCWSHmKWgKWJnmD2DTi+BKUsPQvKdlyHl3JeQ8vh3vpd835uQtPs8JNTOoZ/fovSsQtjb3wCPrW2HPxzoC6RnN3XCTxc3Q3lhKfn8VsVXlcLEQ80w8ZEOGP/67ECaeLodJt42E+KnF5HPb5URaALZBeYbx0/Rg6aInWP2AhqBITYdvgfeh+Rjb/hWyrmvdB9/yppjtqd2d00l/GZXjw7fS1u74dnNnb6l/dgf7J8NW7rryXYYNWlxNYy/3KPH93Cnb00436n72BMu97DPKW6HWTLQBLJLzDrQFLE7zG5BJ7Ys0yFOHLgdEhoWQkLtXN9L7N4ASZtPqLgRuhVqhMWhPb2hA9Z21EJLZXkgLWupgXuXNKuf7/iyFrI9YjgxVWj3tEHcwhq2RAiiuIEZMOF09CdA3I4Gsj1GiaAJZA+YVdAUsXvMrkDn10HKqd8xXGwpEBBkscQ52yD55EfRSS1uVyRcJ+O0RFyHFzYRgEG1qasO3tvTyz7vkuYasl28+K4KBdcrvRC3spYADKq4oXoY/3Iv+9y4xha3S5bWxq0Jab5iZqApYm+Y3YBO3ndBmZSHXybogi5x9hZ1UrOdRmHbUtKmw5WhLoYKp6aILuh29jawz/3OcC/k5NA1K65jJzw7S5mU2xsIuqCbuFf5yTDhqW6YnDGdbJ+YKWiC1So9ZhPQFKmTHIHOqVSWGg9/BgmtgwRcLGLLD/zpsP0s2T488sDXyh3VFQRcLDq3po1tw7qOOrJ9bN2MoE53EGyxiq+tJ/VVku0TMwRNsFpFMd8wTgqaAnWaE9A4Ffk6VoQWq9iU5mtpYfsQEWK6f3kLgRar9vQrUxqPfIjbFzfcqOz87W4k0GLVxNublJ8QW6x3YKWgCVar5JgloClOp01IzHQGetG+6NpZgi1W8WWHuHOIO2SICX/0i9BiFe4k4jbg4Tzx+4eH0BimgRkEWqyKW1en/KM61kq2T4yAJlitMsYsgKY4nYaYnYLGH/Nsp2zlEYIslvGdw4TiJt328ePNi5uqCbRYhtvw6vZZ5PuHa1f2475FOfExEsX1VSmgT7ST7RPTgZ7sFLQ5Zg1oitNpHPO1Cnp+QxVBFsssQUugxarYgLbGHAFNcTpNizkEHUzXN2h7mH0BLWIOQQfT9QvaPuYbxiV6Ay1CjjXorL5NULfnlFpy0wB5jN38BL2qpwWOrFtA2jXQA3Ob3J1hDBJ07spOaDg8qFa4cTYkdtg/0xgcaGeYPYEWEY8E6I6jF2HrB/+nVjV0L3mM3fwEjXj/evGIYfcNDZD3sSoI0NW3DcDef5yXhrDFxxsVDGjnmF2DFgGLxQq0FjO25Onfk8fYLSjQZ3YPstv4pxb1prmd5P3M8ht095mtOsB4GxG3Hl8Hm37/8xEG7Q6zK9AiXlmxAF267icq5J77X1L/ntq1ijzWTkGBxuUHv1+LGh8jvp9ZfoLGJQWHjHgzFreSx8juM8pf0O4xOwYtwjUqFqA54lUvfguFy/d7XnbEAvSlw5vV+52upf0EjYg5aFw/i293mn+gvWF2BFpEa1bQoHHnjwPGdTTe53XZERRovuTQYsadQ/F9rPIL9NS+Bt10Ft/uJn9Ae8dsG7QI1qqgQWuXGzid8T6vy46gQIshbO3UtptfoHEic9CLLt9O3u4m76D9wWwLtIjVTkGDnvvwmypefp8WuZtlR1Cg+YTGIxta2CO1Uzj6QPuH2RK0CNVuQYLG6cvh4vqZH4NuOnhed7/4flYFBVo7jRExv//X9+0g72dWEKAHr95N3u4mP0FTxPYxm4IWkTopSNA4fTlcs/Cki/i+ZsUCNKad0uL7meUXaEx7uG7kdwr9w2wIWgTqtCBB404fR6s9S4hp19E4scX3NSsWoEfDhMa0x6BxSsvOCsbusJ1/mKWgRZxuCgq0drkhO5ohLkfEt5sVFGijNfSBwX7yfmb5CRoBI2TtpOYnVvDP2J5YEQG7x0xAizDdlREYaO06GSey+HYMIbtZdgQFWtZoOPWNqOdc2K1DrS1WoCli95h1oClMN2UEChqPZPDlhdGhOTyMxx+Tt3AHebtRfoI2enESTmWnJ1R4foPm4XHpsp3z1Rcm4es7nCw3MNeg441AU6h2Y6ApTDcpmIMEHWR+gg6ioED7kb+gKVIn/YDCdFMUs1PQUwZ/ooAeeoggi2X4W+e4Hfhb6Nrte3BFK8O0dVY9QRar8B8TbgNeTkH8/vFLfgV5YRmr4pbXsm2YcLyNbJ+YOWgK1Gk+gNZjdgo6oWMVg5R81xWCLFYldq5RtuH+98n28etiHFsc+2ty8PAfE24D/uMStw+vY8dAD9UTaLEKf+OcbcNwI9k+MWPQFKfT/uPWBK+gKebxCc5As6sm8etyxOiKSWJTlt+pgN53gWxfX50yHfHyXyK0WHVqUPkpIbvOXdyqyHQ85mzd62f8smCT5lWR7ROTg6Y4nYaYPYKWY3YMGq+cFLlA45TtDxNsgdc6CCmn/8A+f2LfFrJteLVRvGoRghqJSxngJQw+jFyGDC9JJm4fXm2UX45rJC5lgJcew8+N22DnaqQUNMXpNI7ZA2hjzG5AJ1T3qJfOnTJ/N0UXVA0L2VKHTec7L5Pt4uF15RAUXmculpcz6KmtZFdsws+Nl/AVt4uHF3hhU/riLIjrriLoggo/14TnlcuQTVo2g2yXLD3oVILTaVrMLkGbY3YDGuM7h+qkDnj5wS7U+MD7yuc89yU5uiF2dpVyOa6P9s+OyQUb8eqmbw8rl+7FnUG8xp64TWoZ09WdQwQWiws2sgs1vqBcutfO0Q2en6BFzC5AW2N2CxrDC52rFzk/9xW7NBfixiMgfpV02zOQfN/b6j8eXO7YufA5Lj3wUlwIDENsuK7GnUU/w+vYvbZ9lvp58LCh7CKNYuyijcfblB//kWk94UQ7u0yXn+F6mU9lhvlQM8TnFpLtMcov0CJkF6DtYfYCGsP/goJdmFxy5X2/c3Kxc57soudB5PRi5zx28cbImjrI8IqneBlf8fNb5QdoEbEL0PYxj09I9wRaLb2EXcgRpzYuR/wKd/xwzU4+n8NwaiJu3FH0swUN1a7+Kwqx+LJidjVQXF/7GSK2s/NnlFfQImAxG6CdYfYNdNg1mRfQIl5ZFqCdYw5Bh5nlFrQI1ygT0O4wh6DDzHIDWkRrlgFo95hD0GFmOQUtgrVKAtob5hB0mFlOQItY7SSA9o45BB1mll3QIlS7aUD7gzkEHWaWHdAiUidFQPuHOQQdZpYVaBGo034gQvaK2Q/QKVnlkFXcCPmVHVDa0K/7eGEjFz4X+JxkF8+EaXnWLxWVpf14ImgRp5sIaIrYGWYvoBPSCiGntBnyKtogOauMfawf3TQJfnjjxLBRED4X+Jzgc5pVPBPyKtohMc3ZWUMj0CJMd03Wg6aInWMeP9kdaPzGFFR1Qfy0fPKNDBudTUzMhMKaLjZ8xOfTKBloCtNNk/WgKWJ3mN2Cxn/t+A0Sv2lho7ubJiZDQXUXJEwzeXmrCWgK000KZhU0RewesxvQafk1kD69jnyzwsZGSRklbJ9HfF5laW3cMmmaBKfTopgZaIrYG2Y3oHPL2yAuKZt8o8LGRjfcmgjFdb3keZXlL2g9ZhPQErRGCZjdgC6pmw3/cctk8o0KGzsVzZhl67n2DzTF/ONbpKAlaI2SYHYKGncGi2t7yDcobGyVW9YKU3OsX/DvD2g5ZgloCVqjJJCxcZPTHIHGt+O/bvEbFMuSU3OgtKpRmvhYN48X0z5+XHyK4cfGv/PbOdPLpR9DfP+RKnagjTELoCVojZJA5pjHIujVG7bCv/79v9LEx7p5vJj28fXNXbq3XXnlDfVt+HkQLb+NuPEx2vuuL9DmmDWgJWiNkkDWYh6LoLtnL4BzTz6jxlHh38XHunm8mBb0oSM/U+9HnNq3IWi8Hz8u3t4+fEB3G7dD/NgjVfCgrTFHQEvQGiWBLGIei6DFEA6CsbuEcPp4LVqM349A+T8MLWjtRMaJjn++/9HH5OOOZMGCtofZGWgJZBnmsQ4af6xzVOLbZDl9PMZx4nTW/kM4fvIMu83/gXDQGEeOkDls8eOOZMGBto/5x7fE2wQtgWyEeVz82AbNMdkF4/TxmDht+VKCIxcnNMYfi+ESR/yYI10woJ1htgdaAtkM81gHzdFo79MeleA7ZmaPt4q/D18z49TlYPFPGWhxR1TcjpHOf9DOMVuDlkC2wjyWQXNU2h01TLsDqN0RM3q8Vdp/BHyZwf9E5CJovqzB+E8Ep58z6PwF7Q6zOWgJZDuYxzJovqa1u3xw+nieFjTfEeSo8T4RNP88+Kf2SIjdndBY5B9o95iNQUsg28U8lkHzHS67x3adPp6nBa0Fyqe/FrTsODQH7mRHNOj8Ae0Nsxy0BLITzGMZNF9WiPcb5fTxRu+Hywi8zcHy2wgcUePftetpfBz/GKNlLe0dtHfMFLQEslPMYxl0mPu8gfYHsx60BLIbzCHo6zP3oP3DHAUtgewWcwj6+swd6Km+YlZASyB7wewUNP5iLL4eWvwGhY2t8Beb8bf1xedXzAw0RewMsyFoAtkBZkx76QE7/2pxQuP/+Sx+k8LGTjiUcDiJz602fLsRaIrYOeYf3ywBTSA7xIwhUL7RqXnV5AsTwx9Xk5JzyTcpbGx066Sp7BdlxedVLCmjVAf6xglTfMVMQBPILjCPi0+F/KoOdaPTC+vIFyaGvwafV9keXoNjjJZZ1GBrcOFPay1ovzHrQBPILjFjueWt6kbj2kr8wmRlFtXDtJxK8s0KG91NSsmFnLIW8nzKyiisV11Mr+6UIPaGWQVNIHvAjE3NLlc3vLSx39Y1G/AxeNUkDH+LWPzGhY2u8KcpDqCCqk7LtTMPH8tdpBXMkED2hpmBJpA9YsbwgjHaHy12fhzx8JuEvxKPkz01t5otR8JGT7hswH0e3PG3s5zk4S9Da03EJeX4jlkOmmC1So8Zu3VSKgPJN76wppt8gVbhISD8huEFTMJGT7hssHPkSiynpEn1wC5bcWui75h/dPMkATTBapUcMzYlvdj1lA67tsKjG7j0jFqoCQSzHjTBapUxZp52SpfW91meZAm7NtOunYtqe+CmCcmBYI6CJlitssaMxafk6aY0Lj3s7CCGXTvllDXrDOBQCwqzAppgtcoeZqVpkF5Qq/uC8Bi13b3isLEdrrm1zz0e3ouunSVojZJAlmF2AdoZZp72uLTyY8feddDCxmb4U1i73OQ/nW8YPyVQzHgo0QFod5gxfEUffkHaLxDX1E4O+4SNjfCwq/hc41GNWyalBo7ZAWj3mLWo8aSJ9gvFimt72bLE6X9tEDZ6womMR7G0O388/D9Zbo6bGhPMNkF7x6wNL24uftE8/JeNOxHisc+w0Vl2yUwpYh7+PyyxWGY4AO0vZt7EpGzptA67NsKprD8TKEFrlASyXcwWoIPBjL92w8MfV1lFjWyNJX5TwsZeOJETUqcHdtLECrMJ6OAx64qbyr4RuA7LLKyHvPI2X8L/6kJe6+itLMhafA1fNoqnweOn5muWFiOH2QB07DGL4U6Es1JIN000Ktl+E+TdOCGJNt5pU0g3jDOK/vfBTqMXdHGTv7/Q6jdmCegQc4jZqNGPWQAdYg4xGzU2MGtAh5hDzEaNHcwR0CHmELNRYwuzFDRFHGImEaxWhZhjgflHN8XpQVPEIWYSwWpViDlWmHWgKeIQM4lgtSrEHEvMKmiKOMRMIlitCjHHGjMDTRGHmEkEq1Uh5pHAbAKaojWKIA4xkyjiEDOJYLWKYv7hjVLQFK1RBHGImUQRh5hJBKtVcswS0BStUQRxiJlEEYeYSQSrVcaYBdAUrVEEcYiZRBGHmEkEq1XmmDWgKVqjCOIQM4kiDjGTCFarrDFHQFO0RhHEIWYSRRxiJhGsVtnD7Ag0QRxiJlHEIWYSwWqVfcx4VVRboAniEDOJIg4xkwhWq5xhtgWaIA4xkyjiEDOJYLXKOWZL0ARxiJlEEYeYSQSrVe4wm4ImiEPMJIo4xEwiWK1yjxn7fzdcmq2S5FY6AAAAAElFTkSuQmCC" />
+  <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
+  <style>
+:root {
+  /* Paleta CIRCUITMINE: gris acero/grafito mate + cobre metálico + cian eléctrico */
+  --bg-app: #1d232c;
+  --bg-panel: #28303c;
+  --bg-panel-alt: #343f4e;
+  --bg-input: #171c24;
+  --border: #434f61;
+  --text-main: #f1f5f9;
+  --text-muted: #a4b2c4;
+  --brand-copper: #d98a5f;
+  --brand-copper-light: #ebb693;
+  --brand-copper-dark: #b6683e;
+  --accent: #2eaee6;
+  --accent-hover: #38bdf8;
+  --success: #22c55e;
+  --warning: #eab308;
+  --danger: #ef4444;
+
+  /* Turnos A / B / C */
+  --shift-a-color: #2eaee6;
+  --shift-a-text: #7dd3fc;
+  --shift-a-bg: rgba(46, 174, 230, 0.18);
+
+  --shift-b-color: #d98a5f;
+  --shift-b-text: #f3c6a5;
+  --shift-b-bg: rgba(217, 138, 95, 0.20);
+
+  --shift-c-color: #22c55e;
+  --shift-c-text: #86efac;
+  --shift-c-bg: rgba(34, 197, 94, 0.18);
+
+  /* Día (7:00-19:00) vs Noche (19:00-7:00) */
+  --period-day-color: #fbbf24;
+  --period-day-bg: rgba(251, 191, 36, 0.16);
+  --period-night-color: #818cf8;
+  --period-night-bg: rgba(99, 102, 241, 0.22);
+
+  /* Estados especiales */
+  --rest-color: #94a3b8;
+  --rest-bg: rgba(52, 63, 78, 0.45);
+  --vac-color: #14b8a6;
+  --vac-bg: rgba(20, 184, 166, 0.20);
+  --perm-color: #eab308;
+  --perm-bg: rgba(234, 179, 8, 0.18);
+  --extra-color: #c084fc;
+  --extra-bg: rgba(168, 85, 247, 0.20);
+
+  /* Festivos MX */
+  --mx-official: #f87171;
+  --mx-official-bg: rgba(239, 68, 68, 0.18);
+  --mx-commem: #fbbf24;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-app);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* App Shell */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-app);
+}
+
+/* Top Bar */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, #2d3644 0%, #1d242e 100%);
+  border-bottom: 1px solid #485669;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+  z-index: 20;
+  width: 100%;
+  max-width: 100%;
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 4px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #323c4b 0%, #1c232d 100%);
+  border: 1px solid rgba(217, 138, 95, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: block;
+  object-fit: cover;
+}
+
+.brand-wordmark {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  background: linear-gradient(180deg, #f3c6a5 0%, #d98a5f 55%, #b4653b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.header-title-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header-unit {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.platform-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(46, 174, 230, 0.14);
+  border: 1px solid rgba(46, 174, 230, 0.4);
+  color: var(--shift-a-text);
+  text-transform: uppercase;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 9px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s, transform 0.08s;
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.icon-btn.primary {
+  background: linear-gradient(135deg, var(--brand-copper) 0%, var(--brand-copper-dark) 100%);
+  border-color: var(--brand-copper);
+  color: #fff;
+}
+
+.icon-btn.active {
+  background: rgba(46, 174, 230, 0.22);
+  border-color: var(--accent);
+  color: var(--shift-a-text);
+}
+
+/* Main Scrollable Area */
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 8px 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.view-panel {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 780px;
+  margin: 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.view-panel.active {
+  display: flex;
+}
+
+/* Cards */
+.cm-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  width: 100%;
+  min-width: 0;
+}
+
+.cm-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-copper-light);
+  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Calendar Header & Navigation */
+.cal-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px;
+  width: 100%;
+  min-width: 0;
+}
+
+.cal-month-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.cal-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.month-title-btn {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-main);
+  text-transform: capitalize;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: rgba(23, 28, 36, 0.55);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.month-title-btn:hover {
+  border-color: var(--border);
+}
+
+.cal-right-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.cal-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.routine-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--brand-copper-light);
+  max-width: 100%;
+}
+
+.profile-select {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 7px;
+  max-width: 155px;
+}
+
+/* KPI Stats Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+}
+
+.kpi-chip {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 4px;
+  text-align: center;
+  min-width: 0;
+}
+
+.kpi-val {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-val.accent { color: var(--shift-a-text); }
+.kpi-val.copper { color: var(--brand-copper-light); }
+.kpi-val.green  { color: var(--shift-c-text); }
+.kpi-val.mx     { color: var(--mx-official); }
+
+.kpi-lbl {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Quick Paint Bar */
+.quick-paint-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: linear-gradient(135deg, rgba(46, 174, 230, 0.12), rgba(217, 138, 95, 0.10));
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+}
+
+.quick-paint-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--shift-a-text);
+}
+
+.quick-paint-scroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.quick-paint-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.paint-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text-main);
+  transition: transform 0.08s, box-shadow 0.15s;
+}
+
+.paint-chip.selected {
+  box-shadow: 0 0 0 2px #fff;
+  transform: translateY(-1px);
+}
+
+/* Calendar Grid */
+.calendar-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.cal-weekday {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  padding: 3px 0;
+  letter-spacing: 0.4px;
+}
+
+.cal-weekday.weekend {
+  color: var(--brand-copper-light);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.cal-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 62px;
+  padding: 4px 3px 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(67, 79, 97, 0.7);
+  background: var(--bg-input);
+  text-align: left;
+  transition: transform 0.08s, border-color 0.15s, background 0.15s;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.cal-cell:active {
+  transform: scale(0.96);
+}
+
+.cal-cell.outside {
+  opacity: 0.34;
+}
+
+.cal-cell.is-today {
+  border-color: var(--brand-copper);
+  box-shadow: inset 0 0 0 1px var(--brand-copper), 0 0 10px rgba(217, 138, 95, 0.25);
+}
+
+.cal-cell.has-holiday-official {
+  border-color: rgba(248, 113, 113, 0.75);
+  box-shadow: inset 0 2px 0 rgba(248, 113, 113, 0.85);
+}
+
+.cal-cell.has-holiday-commem {
+  box-shadow: inset 0 2px 0 rgba(251, 191, 36, 0.6);
+}
+
+/* Cell State Backgrounds */
+.cal-cell.state-work-A { background: linear-gradient(180deg, rgba(46, 174, 230, 0.22) 0%, rgba(23, 28, 36, 0.92) 100%); }
+.cal-cell.state-work-B { background: linear-gradient(180deg, rgba(217, 138, 95, 0.24) 0%, rgba(23, 28, 36, 0.92) 100%); }
+.cal-cell.state-work-C { background: linear-gradient(180deg, rgba(34, 197, 94, 0.22) 0%, rgba(23, 28, 36, 0.92) 100%); }
+.cal-cell.state-rest   { background: rgba(40, 48, 60, 0.65); }
+.cal-cell.state-vacation { background: linear-gradient(180deg, rgba(20, 184, 166, 0.22) 0%, rgba(23, 28, 36, 0.92) 100%); }
+.cal-cell.state-permit   { background: linear-gradient(180deg, rgba(234, 179, 8, 0.20) 0%, rgba(23, 28, 36, 0.92) 100%); }
+.cal-cell.state-extra    { background: linear-gradient(180deg, rgba(168, 85, 247, 0.24) 0%, rgba(23, 28, 36, 0.92) 100%); }
+
+/* Night shift subtle bottom/side tint */
+.cal-cell.period-night {
+  border-bottom: 2px solid var(--period-night-color);
+}
+.cal-cell.period-day {
+  border-bottom: 2px solid var(--period-day-color);
+}
+
+.cell-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  width: 100%;
+}
+
+.cell-day-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.cal-cell.is-today .cell-day-num {
+  background: var(--brand-copper);
+  color: #171c24;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+
+.cell-markers {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.mx-tag {
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 3px;
+  border-radius: 3px;
+  line-height: 1;
+  background: var(--mx-official-bg);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+}
+
+.mx-tag.commem {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.dot-override {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand-copper-light);
+}
+
+.dot-note {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cell-badge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 2px;
+  width: 100%;
+}
+
+.shift-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  padding: 2px 2px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.shift-badge.A { background: var(--shift-a-bg); color: var(--shift-a-text); border: 1px solid rgba(46, 174, 230, 0.45); }
+.shift-badge.B { background: var(--shift-b-bg); color: var(--shift-b-text); border: 1px solid rgba(217, 138, 95, 0.48); }
+.shift-badge.C { background: var(--shift-c-bg); color: var(--shift-c-text); border: 1px solid rgba(34, 197, 94, 0.45); }
+.shift-badge.rest { background: rgba(52, 63, 78, 0.65); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); font-weight: 600; font-size: 9.5px; }
+.shift-badge.vacation { background: var(--vac-bg); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.45); font-size: 9.5px; }
+.shift-badge.permit { background: var(--perm-bg); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.45); font-size: 9.5px; }
+.shift-badge.extra { background: var(--extra-bg); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.5); font-size: 9.5px; }
+
+.cell-hours {
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
+.cell-hours.day { color: #fcd34d; }
+.cell-hours.night { color: #a5b4fc; }
+
+/* Legend Strip */
+.legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* Monthly Holidays Card */
+.holiday-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.holiday-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.holiday-row-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.holiday-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.holiday-date {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.holiday-tags {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.tag-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 999px;
+}
+
+.tag-pill.official {
+  background: var(--mx-official-bg);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+}
+
+.tag-pill.commem {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+/* Forms & Routine Config */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 440px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.cm-input, .cm-select, .cm-textarea {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  color: var(--text-main);
+  font-size: 13px;
+}
+
+.cm-input:focus, .cm-select:focus, .cm-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-chip {
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.preset-chip.active {
+  background: linear-gradient(135deg, var(--brand-copper) 0%, var(--brand-copper-dark) 100%);
+  border-color: var(--brand-copper-light);
+  color: #fff;
+}
+
+.stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepper-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.stepper-val {
+  min-width: 38px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.seg-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.seg-btn {
+  padding: 8px 6px;
+  border-radius: 9px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.seg-btn.active {
+  color: #fff;
+  border-color: var(--accent);
+  background: rgba(46, 174, 230, 0.22);
+}
+
+.seg-btn.active.grp-A { border-color: var(--shift-a-color); background: var(--shift-a-bg); color: var(--shift-a-text); }
+.seg-btn.active.grp-B { border-color: var(--shift-b-color); background: var(--shift-b-bg); color: var(--shift-b-text); }
+.seg-btn.active.grp-C { border-color: var(--shift-c-color); background: var(--shift-c-bg); color: var(--shift-c-text); }
+
+.cycle-preview-strip {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 6px 2px;
+}
+
+.preview-day {
+  flex-shrink: 0;
+  width: 44px;
+  padding: 5px 3px;
+  border-radius: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+
+.preview-day-idx {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.custom-seq-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.seq-slot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 54px;
+  padding: 6px;
+  border-radius: 9px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+}
+
+.btn-full {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel-alt);
+  color: var(--text-main);
+}
+
+.btn-full.copper {
+  background: linear-gradient(135deg, var(--brand-copper) 0%, var(--brand-copper-dark) 100%);
+  border-color: var(--brand-copper-light);
+  color: #fff;
+}
+
+.btn-full.cyan {
+  background: linear-gradient(135deg, #2eaee6 0%, #0284c7 100%);
+  border-color: #7dd3fc;
+  color: #fff;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-row > * {
+  flex: 1;
+  min-width: 130px;
+}
+
+/* Switch Toggle */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(67, 79, 97, 0.45);
+}
+
+.toggle-row:last-child {
+  border-bottom: none;
+}
+
+.toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.toggle-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toggle-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.switch-input {
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.switch-input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.switch-input:checked {
+  background: rgba(46, 174, 230, 0.35);
+  border-color: var(--accent);
+}
+
+.switch-input:checked::after {
+  transform: translateX(20px);
+  background: var(--accent);
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  max-width: 100%;
+  background: #1b212a;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  z-index: 25;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 2px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.nav-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  font-size: 16px;
+  transition: background 0.18s;
+}
+
+.nav-item.active {
+  color: var(--brand-copper-light);
+}
+
+.nav-item.active .nav-icon-wrap {
+  background: rgba(217, 138, 95, 0.22);
+}
+
+/* Modal / Bottom Sheet */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 11, 16, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 60;
+}
+
+.sheet-backdrop.hidden {
+  display: none;
+}
+
+.sheet-panel {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  padding: 14px 14px 22px;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  margin: 0 auto 2px;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sheet-title {
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.sheet-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.holiday-alert-box {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--mx-official-bg);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  font-size: 12px;
+  color: #fecaca;
+}
+
+.holiday-alert-box.commem {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.sheet-shift-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.sheet-opt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.sheet-opt-btn.selected {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.sheet-opt-sub {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Install Banner */
+.install-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(46, 174, 230, 0.16), rgba(217, 138, 95, 0.16));
+  border: 1px solid rgba(217, 138, 95, 0.55);
+  font-size: 12px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #11161d;
+  border: 1px solid var(--brand-copper);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  z-index: 90;
+  pointer-events: none;
+  max-width: 90vw;
+  text-align: center;
+}
+
+/* Year/Month Picker Dialog */
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.picker-month-btn {
+  padding: 9px 6px;
+  border-radius: 9px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.picker-month-btn.active {
+  background: rgba(217, 138, 95, 0.24);
+  border-color: var(--brand-copper);
+  color: var(--brand-copper-light);
+}
+
+/* Print Styles */
+@media print {
+  html, body, .app-shell, .app-main {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .app-header, .bottom-nav, .quick-paint-bar, .no-print, .install-banner, .toast, .sheet-backdrop {
+    display: none !important;
+  }
+  .view-panel {
+    display: none !important;
+  }
+  #view-calendar {
+    display: flex !important;
+    max-width: 100% !important;
+  }
+  .cm-card, .calendar-card, .cal-toolbar, .kpi-chip, .legend-strip, .holiday-row {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+  }
+  .cal-cell {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    min-height: 76px;
+  }
+  .cell-day-num, .month-title-btn, .kpi-val {
+    color: #0f172a !important;
+  }
+  .shift-badge {
+    border-width: 1.5px !important;
+    color: #0f172a !important;
+  }
+}
+
+/* Estilo nativo iOS (Apple HIG) sobre paleta CIRCUITMINE */
+body[data-platform="ios"] {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', sans-serif;
+}
+
+.ios-navbar {
+  padding-top: max(10px, env(safe-area-inset-top));
+  background: rgba(29, 36, 46, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 0.5px solid rgba(164, 178, 196, 0.25);
+}
+
+.ios-card {
+  border-radius: 14px;
+  border-width: 0.5px;
+  border-color: rgba(164, 178, 196, 0.26);
+  background: rgba(40, 48, 60, 0.92);
+}
+
+.ios-tabbar {
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  background: rgba(23, 28, 36, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 0.5px solid rgba(164, 178, 196, 0.25);
+}
+
+.ios-tabbar .nav-icon-wrap {
+  width: 34px;
+  height: 24px;
+  background: transparent !important;
+}
+
+.ios-tabbar .nav-item.active {
+  color: var(--brand-copper-light);
+}
+
+.ios-sheet {
+  border-radius: 20px 20px 0 0;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  border-top: 0.5px solid rgba(164, 178, 196, 0.3);
+}
+
+.ios-install-callout {
+  background: linear-gradient(135deg, rgba(217, 138, 95, 0.20), rgba(46, 174, 230, 0.14));
+  border: 0.5px solid rgba(235, 182, 147, 0.55);
+}
+
+</style>
+</head>
+<body data-platform="ios">
+  <div class="app-shell">
+    <!-- TOP BAR (iOS Translucent Navigation Bar) -->
+    <header class="app-header ios-navbar">
+      <div class="brand-cluster">
+        <div class="brand-badge">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAACd5SURBVHhe7d33dxXXtcDx/BdJnitFCAlJoF5Rr6ihXpCQ6IgmehVdFGOwHTAktokNxoBtcMGOiY3B3U6Ce2znJbbjbsdpL8l7Kz+8td5a+6195p65M2ef6TNXEswP3wX36koa6X7YOjNzNfxg8rQCsFv81HzT8nIKIT+3yCJ8jD58P3nT7ZctLze7gJbltHxSTqZReZ7Lzsj1oRxSVrpR2Z7LlJVmrwmT02FcfBqMi08l3TrJqGnSfiCiNUrEK5Y4rUCCVyzEbBWF6aaxgxmLT0TQ3jHbBi3ilZWcZgU6xGwVhemmsYUZS0zK8AWzLdAiXKPSM6ZLEIeY7UZhumnsYc5My4KpKZm+YLYELaI1Kz3TCHSI2SoK001jEzM2bWoUNEVsH7MpaBGsVZmZiDXE7DQK001jFzOWFgFNETvDbAhaxGqnrCwRdIjZKgrTTWMbM5Y+LVOC2DnmW2SgRah2y87RLjlCzFZRmG4a+5ixjNQsCWTnmAloEamTcrL5hA4xW0VhuunawSwHTdEaxTHrQItAnZbLTqrQKOIQs/euLcwUNEVrlBazClrE6aacbFxyhJjNojDddO1h1oOmaI0SMTPQIkx35UFWlh40RRxi9t61iRmPcviB2SfQeazMLDxTGGKWRWG66drEjKVOzSBgzRIRq8VN9QpawYylZyqgKeIQs/euXczY1BT7oAliDWaPoKOYsbTMAgniELP3rm3MGamZMDU5ncCVRRALmD2A1mPGUtKUl4/SJGiNkkAOMV/bmLEpSWkErxhBLMHsEjTFPCklDxKnyUBL0BolgRxivvYxY/GJ5juEBLEBZheg5Zix+JQ8diw6xCzCdNP1gxkbH08Ru8F8szPQxph52VkINMTsresLc8Y04x1CgtgCswPQ1pix1AzcMZSgNUoCOcR8HWFOzYSUFPkOIUFsA7NN0PYwY8mpeRStURLIIebrCzOWMIWCJohtYrYB2j7mSSm5EJ+SywASvGISyCHm6w8zJq6fCWIHmC1AO8PMS8vAox0SxDHGXF5aBcPD++HM2fPw6utX4d77TsCqVeuvO8x9s+fA3Xf/DF59/Tdw4emLcOiOw1BVUTMqMIsnVAhih5hNQLvDjCWZLTskkIPAPKu7Dz7+45fwr3//L+nKi69BWUklwek0CtNNwWI+ceIh8vVj3/75bzC4cu2IYsYSEqPHnwliF5gNQLvHzMuRLTskkIPAXFRQYoiZd+HpXxKgTqIw3RQs5n37D5KvW9tf//E/UFfbKAFrln+YsfHs164kiF1iloD2jhlLSxeWHRLIQWDGcJkhPnmyGuubCVQ7UZhuChYzhlNY/JrFHjjxkAStUf5i5qe7CWIPmAXQ/mDGJuPO4Qhgxs4/9hR54mRt3DBEsFpFYbopeMxdHT3k65X1znsfSuDK8hczNnFyKkXsEbMGtH+YeWxKSyAHiRl39nAHUHziZG3dupOANYvCdFPwmLH58xaRr1fWx59+KcEr5j9mnM4EsQ+YI6D9x4xNTsZDeO4w5+WVQkFBhUnlpPxIr/3qLfLEydq+cx/kF5TZKi/fj0pJuXlGlXhq0eJB8vXK+viPX0FubolJxaQcXnaRK8zYBKPp7BGzFDRF7BzzpGSlNHwFngXmvNximF5cC8VV7VDWOMdzb7z1AXniZA0fuoe877XSio37yNcr65MvviPv66bimi7IL6qB7OzpBK/YtKkZFLJPmG+OS9GDpojdY8bYlMaJK8GMk6+4ukP9ptS3zYcda1bB3dvWw93b1sGzh7fBlWPb4fLRbUp3b4XntR0ZUjq8BS5hP9nM+vrTj8kTJ+utZ87AxUPr4OKhtXDx4Fp4Brt9TaTV8MyBVfAL7Dalp/evjDQIT2H7VijtjbRnOVzYs0xpeCnryd2Rdi2BJ1gDSjsXK+1YDI9j2xfB49sXwmPYtgVwHtuKzYfzQ9g8ODc0V2nLXHgU2zyH9cim/kh98MhGpeePDZOvV9b333wLZ9Z0wWm1TnhoNdYBp1a1K63ktbEeHGxl7ZrXCTvndcL6vi5oae1Tn8eS2m7IzS8lkHkTE9ICw6wDTRF7w8xLSc3XY84thKKKZvbFV7fMhb0bVsMLP9sFf3riIHz3xO3w3eO3w7ePH4BvH7uN9c35/ayvz+2Drx/dy/rqkT1KDw+zvjy7W+nMLvj7V5+SJ07WNy89Cp+e3AKfntgCn5zYDJ88gG2Cj+/fyPrDzzcoHV/P+v196+D3965l/ec9a5R+thp+h/10FeujYyuVjg7Ch9jdK1gfHFkOHxxexvrtT5Yq3bWE9f6dA6z37lgM792xCN47tAjePbQQ3j24EN45uADeuX0+vI0dmAdv3zYX3sL2z2G9ua9faW8fXMX2zGZ9cMIe6L999y28sb0DXt/Wznptaxu8trWV9epQC+uVLc3wyuYm1subZiptbGS9tKFBaX09PDzYBFvndEBtUz97bouq2iErs0CHeUqSZO3sI2YVNEXsD2YsLjkHMjMV1DiVS+t62Rc8tGoVfHB6P/zpyUPwpycRMweNmBXQHPM3iNkA9Jca0F8w0J+QJ04WBY2YI6BlmCOg/1MDmmEWQR8dVEBHMH+ImA1Av6+CRsyLI5gXMczvMswR0IjZCnQE89XhXkegX9/GQSNmBTTH/CpiNgD9kgb0i+vr4cV1dayLq+tgU18HVDHY/eq05r83GCRmBpoi9hczhofx8ouq2BfY0DYfLh3dCd9fuAO+Z5gP2ZvOEdBm09kJ6K8RtMF0NgXtZjpHQJtPZw7a23R2DtpiOkdAm01nLegX1tayzi5rgJaW2Wx44fo6LkHYEQwAswloCVqjJJC1mLGUrDL2hfX0LYZ3H9yvYL5wh+/T+YszO+HvX7oBvQk+5qDNMI/W6cxBD/fCbxD0A7vJ1ysrCtqf6cwxv7BmBuuZlTOgt6OHPfdTcysDx3zTRCloCVqjJJBFzJNTp0NJfR90zloEn50/qGJ2M51V0AbTGUH/7VN7RzkU0LGbzipoN9P5wDxrzBrQvz2+jXy9sv7y9ee2prMK2uZ0RsxXsNU18NzKGhV1YnoRgewnZgloCVqjJJBFzPi4ohmzoLplHlw9sRe+f+pO8+kcAf3N+QhoGWbD6bwLvji9E/509TnyxMn68uljrqezKWhH0zm6M+jXdP7N7h5488BC8vXK+ua9N4TpHAEtw2w0nSOgxemMmLHLq6rhyeUz2PKjtKEPJk7JDgyzAFqC1igJZBEzllZQw/5lPnnXDvgzYuagDaezfrnhdDoj6K9+8VPyxIn94+//BX88tc3ZdOagzTD7OJ21oI0wizuDHDT27Udvk69b7MOzd0Qw65cbfk3nK6urGejLK6vg5EAds5BT2hwYZg1oCVqjJJBlmPHoSXFdL8ydu0SPWTOdKWhv0xn7/PQO+P7ty+TJ4/3zv/8NXz17P53O/FCdGWYr0F6mMwPtcjrvma3D/Otds+CtQwPw97/8hXz9PD+nswpaMp056OdXVsLanjaGGn+hmmK1yhpzBLQErVESyDLMWGZRA9v4l+4ddjWdTUHz6XxWP50R8+cPYdvh6+dP6nYQ//nPf8FfP/ktfP7Ync7Xzg6nsynoCOb3nUznCGi70xlBY1f3z4cv3nhOB/vPn38Mf7h4SrN2drAz6Gg6c9CIuQqeH6yEJ5ZVQ9XMfsivbJeANcseZmegJZCNMMcl5UBxbQ8sWrCMYWag7UxnDtoMs8V0RszYZ6e2sf744Falk0PkuDM5kSLB7Hhn0AxzjKYza2c361c7ulhvbO9kJ1FkJ1JiMZ0R9KXBCnVKj0/MlMCVZR/zTROTbYKWQDbDnJRewjb6+PAWYbmhnc4HGWbHh+psTOfPCGjEzEG7nM78UJ0ZZivQHqazCtrmdGaYVdCIWQHt+kSKl+nMQFfApRUVcM8CZS2dnFUmwSvmDLM90BLIZpgxvtz48MxtkuksW244n87qzqBuOu+Al+9aBb/cvwxeunMlfBaZzhf3LYFn9g2o0/kXexaznh5exLp8YIkKWpzOl/Yuggs75sGlPQtV0E9unwNPbJujA/3y/kXwxNBseGn/Qgb58S298NjmXob54vY+OL+pB85vnMU6t7Ebzm3sgnMbuuDKrn42nR9d3wmPruuAR9Z2wGt7+nXT+dK2WXB2dSvruaFuNp3PrmxmMczDvXBmsAlOr5gJFze266bz+VVNcGpZPbywuZ2BPrW0jvXgklp4cMkMODkwA57f0GSO2S7oCOYrBtP50opyuLi8gi078srbJIC9YbYGLYFshRnLr+xgx52l05kfqnMznVXQdDo/uGU+/PDGiboOLOlk05nf5tNZfBxWkZcD7x1brYL++doe8pi985sYaH5beyJlz9xGdt/wnAYGmj8GQbeU5JOPxdvVO4NNZ+19J1a06KZzaWa6+rYd3ZVsMvPbfDrz2zMLsnTTubEgk92PqHE6i58fOzlQYw+0GWYb0xlBP7e8DPrbu9mSlCL2htkctASyHcwYHntetni58+ls8iIk6XSOgH5wKIo5Y1oqdFSVsL8z0CejoPnamd9uqyhi8dtDsxsJ5vSUadBaNp39XQaaLzcMQd+1BDZ2VkNzcR6UZSu4MLzdXJwLP13STEAvqS9RMb+6O4oX224BGjs8r0ZdOzfma0G3q49pyM+AhjwsHR5ZUWeN2Qq0jenMQQ92K+toCtkbZmPQEsh2MbMdwrpe9uIj2aE6v6fz7+6Pgl3d3aCunT+8bxO8eMcgWzvzt4ug+doZIePttvJCePdoFOxgW7W6dn778CA8N7yALTP427WH6vbMaWD3yUDzncHzG7vZfYhZv3bWg8Y46KOLlI87szCb/bm9SwAdWTtr3zd1ShK8uKVDD3qpHrTttbMf0zkC+rnlCujNvcqrLemOoTfMctASyE4wY7ixBzevszWdjU6kaDGbnUjh0xkn82enIjuDwpEN/iTynUF+++nhhfDI1rlsuYG3Dy/vVKczTmajIxv8/bU7gwgZ78M/cZnBH6PdGcS1M95HQUd/wuB0xj8fXtPGQPdWKMuVdS1l7E8r0Ns6lMdtbS9jO4JR0HU60Mr6uYZlhNnxzqDhdI4uN7CtvU0S0N4xU9ASyE4xc9BHd2yUT2efXoTE1863L+tiTxAuM8QjGxS08hJRflvbYHsNW27sW9DMbreWFxq+CIm/j/bIhhFo7YuQdKCF09z88SdWKJ9/XWs5A41/H6gr1k/o4V718fzIBr/94lAnm9D492fWtwig29THaTMCTQ7VmWHWTOcoaDqdn1tWKgHtD2Y9aAlkN5ijoDdYnEjxPp0Z6KUCaMlxZ/7E8UN1/DZfP6dPnQbP7x+goCWYZaDxMJ0Kur9eD1pz3DkKOpe8CIk//tXhPvZnWlIy3L+sif39/qUzbYPGZcZ9i+rY32eV5uhA42E6/jhcO/M46FhMZwraP8xR0BLIbjGLoM2ns7NDddoTKeww3ekd8NiuxeqTdPXYejKdtaD5aW5+Gw/THVnRyf6OSww8THd2c7/69lcPLqWgjw6qb3/zjqXqcef+GcXsvntWtElAK8ed8TAd3tdchKD1J1L443Ht3FtZwP7Olxuv7OzVgK5gO4L88fy4M78t7gzyTi2t1YG2vXY2mc70RIp2Okd3Bp/joJeVwrM60Bm+YlZASyB7wawD7WI6q6BtTGc87vy7n0fB4jr6xKa57LjzgYEOOLqyhx2q42/nJ1L4bX4iBTHjbZzO7xyJTmC8//jqLnbcee+8mXDXkjYGujwni729f0YJPD40G+5c3KK+z4t7F7B1M7+tfRGSFrT4ElH+eO2OIIao8bjzzOlOQHey5Qa/D8PjzrgjyG/j2vnEYqULq+qjoN1MZ82LkPhpbvFQnR3QFLEzzIagCWQHmLWg6Wluf14iyqczP82NJ1K0Tx7vwEA7O7LBb/Ozgvw2P5Hy1K7oUQYEjSdSxI+FIWoE/cSQsiwQ29RVo54V5PdpT3PrQAunufnjxUN1dy+sp6A1O4H8rCC/rT3NvbqxUL1fBK1tS0uh+XSOgDafzrLlBp3Ozy4tkYKmiJ1jvmmCBDSB7BCzCnp7BDSZzvqdQS/TWXua++qxdbBtTjO0VxaztvU3wa+PrGZHNtorlePNHLRy/LlQd2ZwsK2GrZuPr5nF1s643NjSU8eOQWObZ9XCK7ctVo9sIOrlzZXQUlrAlhv3rGjXvURUOc6cp3uJ6NNDPQzz+vZKcpq7qSgHmgpz1FPceFQDlxnszOCe2bC2uZShPrKgjoGeOT1LOYkSAd1YkMVOomhPc1/Z1AqNeLw5PwMeXVHPQGvXzrw7ZpfFbDrLQFPE7jAT0ASyC8xxSdka0AYvQvIwnd28COlafYkofc3G6HkRkm46Ly9TMTPQPTNV0BSxe8w60ASyS8w60ASzg0N1fDpLTnOL05m8COmEhxchmWG2C9rDi5CcvkTU+EVIWswxehGSjemsBT0uwQi0BK1RGswqaALZA+Yo6PUS0M5fhOR1OpOXiBq8CMnWdA5fImp7OmtBazH/ckmxBWgJWqMEzAw0gewRsxa069PcXqZz+BLREX+JqNl0NgctQWuUBLMcNMFqlR6zHrTBdHb5IiQd6Ahm2YmUUTud+aG6AxHQMsxG0zkC2nw6y5YbzqezKWgHL0JSp3MENGI2Bi1Ba5QEMnbjhCQBNMFqFcWMv9WLG3s3gnYznVXQJphtT2dnv82tPc2txex4Z9BwOuuXG6NqOnPQZph9mM5y0BK0Rkkgc8x60ASrVXLMIujRNp1V0G6ms8l16mTTmYL2Np1V0G6ms8l16mIxnVXQA0UCaAlaoySQtZijoAlWq4wxq6C3IWi305m+CMlsOkdBb/blOnWxmM6moB1N5+jO4IhOZ8mLkAjmCOghFXQ6RWuUBLKIWQFNsFpljlkL2uo0txaz7RMpBi8RNbpOne/TOQJai1m7M2g6nTloM8w+TmctaCPMjncGDaezfrlhNJ0Z6FmNzkBLIMswuwBtjTkKep1/0zlyqM58Ol97VxElmIOcziYvQpJNZwra3nS+6BS0BLIR5hvHOwJtDzMH3TlrISxduBS6mpuho7GR1tCgq51UD+31RtVBG1YnqzZabS206poRbYZYDauFVyNWHa1aX3N1lb4qbZWsJl4lr0JeBa8cZsoqx8pIjbyyUpNKoKHUqGKlElo9qwjqi2UVqtUViU3XVzgd+tu6oLNnkT3QEshmmB2Ato954pQstrG8KRnFMHlaQVgYS2vDFLQEshVmm6CdYQ5Bh5llC7QEsh3MNkA7xxyCDjPLErQEsl3MFqDdYQ5Bh5llCloC2QlmE9DuMYegw8wyBC2B7BSzAWhvmEPQYWZJQUsgu8EsAe0dcwg6zCwCWgLZLWYBtD+YQ9BhZtkBTSDbxKwB7R/mEHSYWVagCWQHmCOg/cXsN+iEsg5InLnItyanl5DP4aWakjJorarwLfHjey2+rcK3Js0sJx/faWagCWSHmKWgKWJnmD2DTi+BKUsPQvKdlyHl3JeQ8vh3vpd835uQtPs8JNTOoZ/fovSsQtjb3wCPrW2HPxzoC6RnN3XCTxc3Q3lhKfn8VsVXlcLEQ80w8ZEOGP/67ECaeLodJt42E+KnF5HPb5URaALZBeYbx0/Rg6aInWP2AhqBITYdvgfeh+Rjb/hWyrmvdB9/yppjtqd2d00l/GZXjw7fS1u74dnNnb6l/dgf7J8NW7rryXYYNWlxNYy/3KPH93Cnb00436n72BMu97DPKW6HWTLQBLJLzDrQFLE7zG5BJ7Ys0yFOHLgdEhoWQkLtXN9L7N4ASZtPqLgRuhVqhMWhPb2hA9Z21EJLZXkgLWupgXuXNKuf7/iyFrI9YjgxVWj3tEHcwhq2RAiiuIEZMOF09CdA3I4Gsj1GiaAJZA+YVdAUsXvMrkDn10HKqd8xXGwpEBBkscQ52yD55EfRSS1uVyRcJ+O0RFyHFzYRgEG1qasO3tvTyz7vkuYasl28+K4KBdcrvRC3spYADKq4oXoY/3Iv+9y4xha3S5bWxq0Jab5iZqApYm+Y3YBO3ndBmZSHXybogi5x9hZ1UrOdRmHbUtKmw5WhLoYKp6aILuh29jawz/3OcC/k5NA1K65jJzw7S5mU2xsIuqCbuFf5yTDhqW6YnDGdbJ+YKWiC1So9ZhPQFKmTHIHOqVSWGg9/BgmtgwRcLGLLD/zpsP0s2T488sDXyh3VFQRcLDq3po1tw7qOOrJ9bN2MoE53EGyxiq+tJ/VVku0TMwRNsFpFMd8wTgqaAnWaE9A4Ffk6VoQWq9iU5mtpYfsQEWK6f3kLgRar9vQrUxqPfIjbFzfcqOz87W4k0GLVxNublJ8QW6x3YKWgCVar5JgloClOp01IzHQGetG+6NpZgi1W8WWHuHOIO2SICX/0i9BiFe4k4jbg4Tzx+4eH0BimgRkEWqyKW1en/KM61kq2T4yAJlitMsYsgKY4nYaYnYLGH/Nsp2zlEYIslvGdw4TiJt328ePNi5uqCbRYhtvw6vZZ5PuHa1f2475FOfExEsX1VSmgT7ST7RPTgZ7sFLQ5Zg1oitNpHPO1Cnp+QxVBFsssQUugxarYgLbGHAFNcTpNizkEHUzXN2h7mH0BLWIOQQfT9QvaPuYbxiV6Ay1CjjXorL5NULfnlFpy0wB5jN38BL2qpwWOrFtA2jXQA3Ob3J1hDBJ07spOaDg8qFa4cTYkdtg/0xgcaGeYPYEWEY8E6I6jF2HrB/+nVjV0L3mM3fwEjXj/evGIYfcNDZD3sSoI0NW3DcDef5yXhrDFxxsVDGjnmF2DFgGLxQq0FjO25Onfk8fYLSjQZ3YPstv4pxb1prmd5P3M8ht095mtOsB4GxG3Hl8Hm37/8xEG7Q6zK9AiXlmxAF267icq5J77X1L/ntq1ijzWTkGBxuUHv1+LGh8jvp9ZfoLGJQWHjHgzFreSx8juM8pf0O4xOwYtwjUqFqA54lUvfguFy/d7XnbEAvSlw5vV+52upf0EjYg5aFw/i293mn+gvWF2BFpEa1bQoHHnjwPGdTTe53XZERRovuTQYsadQ/F9rPIL9NS+Bt10Ft/uJn9Ae8dsG7QI1qqgQWuXGzid8T6vy46gQIshbO3UtptfoHEic9CLLt9O3u4m76D9wWwLtIjVTkGDnvvwmypefp8WuZtlR1Cg+YTGIxta2CO1Uzj6QPuH2RK0CNVuQYLG6cvh4vqZH4NuOnhed7/4flYFBVo7jRExv//X9+0g72dWEKAHr95N3u4mP0FTxPYxm4IWkTopSNA4fTlcs/Cki/i+ZsUCNKad0uL7meUXaEx7uG7kdwr9w2wIWgTqtCBB404fR6s9S4hp19E4scX3NSsWoEfDhMa0x6BxSsvOCsbusJ1/mKWgRZxuCgq0drkhO5ohLkfEt5sVFGijNfSBwX7yfmb5CRoBI2TtpOYnVvDP2J5YEQG7x0xAizDdlREYaO06GSey+HYMIbtZdgQFWtZoOPWNqOdc2K1DrS1WoCli95h1oClMN2UEChqPZPDlhdGhOTyMxx+Tt3AHebtRfoI2enESTmWnJ1R4foPm4XHpsp3z1Rcm4es7nCw3MNeg441AU6h2Y6ApTDcpmIMEHWR+gg6ioED7kb+gKVIn/YDCdFMUs1PQUwZ/ooAeeoggi2X4W+e4Hfhb6Nrte3BFK8O0dVY9QRar8B8TbgNeTkH8/vFLfgV5YRmr4pbXsm2YcLyNbJ+YOWgK1Gk+gNZjdgo6oWMVg5R81xWCLFYldq5RtuH+98n28etiHFsc+2ty8PAfE24D/uMStw+vY8dAD9UTaLEKf+OcbcNwI9k+MWPQFKfT/uPWBK+gKebxCc5As6sm8etyxOiKSWJTlt+pgN53gWxfX50yHfHyXyK0WHVqUPkpIbvOXdyqyHQ85mzd62f8smCT5lWR7ROTg6Y4nYaYPYKWY3YMGq+cFLlA45TtDxNsgdc6CCmn/8A+f2LfFrJteLVRvGoRghqJSxngJQw+jFyGDC9JJm4fXm2UX45rJC5lgJcew8+N22DnaqQUNMXpNI7ZA2hjzG5AJ1T3qJfOnTJ/N0UXVA0L2VKHTec7L5Pt4uF15RAUXmculpcz6KmtZFdsws+Nl/AVt4uHF3hhU/riLIjrriLoggo/14TnlcuQTVo2g2yXLD3oVILTaVrMLkGbY3YDGuM7h+qkDnj5wS7U+MD7yuc89yU5uiF2dpVyOa6P9s+OyQUb8eqmbw8rl+7FnUG8xp64TWoZ09WdQwQWiws2sgs1vqBcutfO0Q2en6BFzC5AW2N2CxrDC52rFzk/9xW7NBfixiMgfpV02zOQfN/b6j8eXO7YufA5Lj3wUlwIDENsuK7GnUU/w+vYvbZ9lvp58LCh7CKNYuyijcfblB//kWk94UQ7u0yXn+F6mU9lhvlQM8TnFpLtMcov0CJkF6DtYfYCGsP/goJdmFxy5X2/c3Kxc57soudB5PRi5zx28cbImjrI8IqneBlf8fNb5QdoEbEL0PYxj09I9wRaLb2EXcgRpzYuR/wKd/xwzU4+n8NwaiJu3FH0swUN1a7+Kwqx+LJidjVQXF/7GSK2s/NnlFfQImAxG6CdYfYNdNg1mRfQIl5ZFqCdYw5Bh5nlFrQI1ygT0O4wh6DDzHIDWkRrlgFo95hD0GFmOQUtgrVKAtob5hB0mFlOQItY7SSA9o45BB1mll3QIlS7aUD7gzkEHWaWHdAiUidFQPuHOQQdZpYVaBGo034gQvaK2Q/QKVnlkFXcCPmVHVDa0K/7eGEjFz4X+JxkF8+EaXnWLxWVpf14ImgRp5sIaIrYGWYvoBPSCiGntBnyKtogOauMfawf3TQJfnjjxLBRED4X+Jzgc5pVPBPyKtohMc3ZWUMj0CJMd03Wg6aInWMeP9kdaPzGFFR1Qfy0fPKNDBudTUzMhMKaLjZ8xOfTKBloCtNNk/WgKWJ3mN2Cxn/t+A0Sv2lho7ubJiZDQXUXJEwzeXmrCWgK000KZhU0RewesxvQafk1kD69jnyzwsZGSRklbJ9HfF5laW3cMmmaBKfTopgZaIrYG2Y3oHPL2yAuKZt8o8LGRjfcmgjFdb3keZXlL2g9ZhPQErRGCZjdgC6pmw3/cctk8o0KGzsVzZhl67n2DzTF/ONbpKAlaI2SYHYKGncGi2t7yDcobGyVW9YKU3OsX/DvD2g5ZgloCVqjJJCxcZPTHIHGt+O/bvEbFMuSU3OgtKpRmvhYN48X0z5+XHyK4cfGv/PbOdPLpR9DfP+RKnagjTELoCVojZJA5pjHIujVG7bCv/79v9LEx7p5vJj28fXNXbq3XXnlDfVt+HkQLb+NuPEx2vuuL9DmmDWgJWiNkkDWYh6LoLtnL4BzTz6jxlHh38XHunm8mBb0oSM/U+9HnNq3IWi8Hz8u3t4+fEB3G7dD/NgjVfCgrTFHQEvQGiWBLGIei6DFEA6CsbuEcPp4LVqM349A+T8MLWjtRMaJjn++/9HH5OOOZMGCtofZGWgJZBnmsQ4af6xzVOLbZDl9PMZx4nTW/kM4fvIMu83/gXDQGEeOkDls8eOOZMGBto/5x7fE2wQtgWyEeVz82AbNMdkF4/TxmDht+VKCIxcnNMYfi+ESR/yYI10woJ1htgdaAtkM81gHzdFo79MeleA7ZmaPt4q/D18z49TlYPFPGWhxR1TcjpHOf9DOMVuDlkC2wjyWQXNU2h01TLsDqN0RM3q8Vdp/BHyZwf9E5CJovqzB+E8Ep58z6PwF7Q6zOWgJZDuYxzJovqa1u3xw+nieFjTfEeSo8T4RNP88+Kf2SIjdndBY5B9o95iNQUsg28U8lkHzHS67x3adPp6nBa0Fyqe/FrTsODQH7mRHNOj8Ae0Nsxy0BLITzGMZNF9WiPcb5fTxRu+Hywi8zcHy2wgcUePftetpfBz/GKNlLe0dtHfMFLQEslPMYxl0mPu8gfYHsx60BLIbzCHo6zP3oP3DHAUtgewWcwj6+swd6Km+YlZASyB7wewUNP5iLL4eWvwGhY2t8Beb8bf1xedXzAw0RewMsyFoAtkBZkx76QE7/2pxQuP/+Sx+k8LGTjiUcDiJz602fLsRaIrYOeYf3ywBTSA7xIwhUL7RqXnV5AsTwx9Xk5JzyTcpbGx066Sp7BdlxedVLCmjVAf6xglTfMVMQBPILjCPi0+F/KoOdaPTC+vIFyaGvwafV9keXoNjjJZZ1GBrcOFPay1ovzHrQBPILjFjueWt6kbj2kr8wmRlFtXDtJxK8s0KG91NSsmFnLIW8nzKyiisV11Mr+6UIPaGWQVNIHvAjE3NLlc3vLSx39Y1G/AxeNUkDH+LWPzGhY2u8KcpDqCCqk7LtTMPH8tdpBXMkED2hpmBJpA9YsbwgjHaHy12fhzx8JuEvxKPkz01t5otR8JGT7hswH0e3PG3s5zk4S9Da03EJeX4jlkOmmC1So8Zu3VSKgPJN76wppt8gVbhISD8huEFTMJGT7hssHPkSiynpEn1wC5bcWui75h/dPMkATTBapUcMzYlvdj1lA67tsKjG7j0jFqoCQSzHjTBapUxZp52SpfW91meZAm7NtOunYtqe+CmCcmBYI6CJlitssaMxafk6aY0Lj3s7CCGXTvllDXrDOBQCwqzAppgtcoeZqVpkF5Qq/uC8Bi13b3isLEdrrm1zz0e3ouunSVojZJAlmF2AdoZZp72uLTyY8feddDCxmb4U1i73OQ/nW8YPyVQzHgo0QFod5gxfEUffkHaLxDX1E4O+4SNjfCwq/hc41GNWyalBo7ZAWj3mLWo8aSJ9gvFimt72bLE6X9tEDZ6womMR7G0O388/D9Zbo6bGhPMNkF7x6wNL24uftE8/JeNOxHisc+w0Vl2yUwpYh7+PyyxWGY4AO0vZt7EpGzptA67NsKprD8TKEFrlASyXcwWoIPBjL92w8MfV1lFjWyNJX5TwsZeOJETUqcHdtLECrMJ6OAx64qbyr4RuA7LLKyHvPI2X8L/6kJe6+itLMhafA1fNoqnweOn5muWFiOH2QB07DGL4U6Es1JIN000Ktl+E+TdOCGJNt5pU0g3jDOK/vfBTqMXdHGTv7/Q6jdmCegQc4jZqNGPWQAdYg4xGzU2MGtAh5hDzEaNHcwR0CHmELNRYwuzFDRFHGImEaxWhZhjgflHN8XpQVPEIWYSwWpViDlWmHWgKeIQM4lgtSrEHEvMKmiKOMRMIlitCjHHGjMDTRGHmEkEq1Uh5pHAbAKaojWKIA4xkyjiEDOJYLWKYv7hjVLQFK1RBHGImUQRh5hJBKtVcswS0BStUQRxiJlEEYeYSQSrVcaYBdAUrVEEcYiZRBGHmEkEq1XmmDWgKVqjCOIQM4kiDjGTCFarrDFHQFO0RhHEIWYSRRxiJhGsVtnD7Ag0QRxiJlHEIWYSwWqVfcx4VVRboAniEDOJIg4xkwhWq5xhtgWaIA4xkyjiEDOJYLXKOWZL0ARxiJlEEYeYSQSrVe4wm4ImiEPMJIo4xEwiWK1yjxn7fzdcmq2S5FY6AAAAAElFTkSuQmCC" alt="CIRCUITMINE" class="brand-icon" />
+          <span class="brand-wordmark">CIRCUITMINE</span>
+        </div>
+        <div class="header-title-wrap">
+          <div class="header-unit" id="header-unit-name">Unidad de Trabajo</div>
+          <div class="header-sub" id="header-sub-info">Turnos A · B · C (7⇄7)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="platform-pill" style="border-color:rgba(217,138,95,0.5);background:rgba(217,138,95,0.16);color:var(--brand-copper-light);">iOS</span>
+        <button type="button" class="icon-btn primary" id="btn-header-share" title="Compartir imagen del mes">📤</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main">
+      <!-- Banner de instalación iOS Safari -->
+      <div class="install-banner ios-install-callout hidden" id="ios-install-banner">
+        <div style="font-size:11.5px;line-height:1.35;">
+          <strong>📲 Instalar en iPhone:</strong> En Safari toca <strong>Compartir (□↑)</strong> → <strong>"Agregar a pantalla de inicio"</strong>.
+        </div>
+        <button type="button" class="icon-btn" id="btn-dismiss-ios-banner" aria-label="Cerrar aviso">✕</button>
+      </div>
+
+      <!-- TAB 1: CALENDARIO -->
+      <section class="view-panel active" id="view-calendar" data-tab="calendar">
+        <div class="cal-toolbar ios-card">
+          <div class="cal-month-row">
+            <div class="cal-nav-group">
+              <button type="button" class="icon-btn" id="btn-prev-month" aria-label="Mes anterior">‹</button>
+              <button type="button" class="month-title-btn" id="cal-month-title" title="Elegir mes y año">diciembre 2026</button>
+              <button type="button" class="icon-btn" id="btn-next-month" aria-label="Mes siguiente">›</button>
+            </div>
+            <div class="cal-right-tools">
+              <button type="button" class="icon-btn" id="btn-today">Hoy</button>
+              <button type="button" class="icon-btn" id="btn-toggle-paint" title="Marcar turnos tocando días">✏️ Marcar</button>
+            </div>
+          </div>
+          <div class="cal-meta-row">
+            <span class="routine-summary-pill" id="cal-routine-pill">4×3 · Turno A</span>
+            <select id="cal-profile-select" class="profile-select" aria-label="Perfil activo"></select>
+          </div>
+        </div>
+
+        <!-- KPIs del mes -->
+        <div class="kpi-strip">
+          <div class="kpi-chip ios-card">
+            <div class="kpi-val accent" id="kpi-work">0d · 0h</div>
+            <div class="kpi-lbl">Trabajados</div>
+          </div>
+          <div class="kpi-chip ios-card">
+            <div class="kpi-val copper" id="kpi-daynight">0☀ / 0☾</div>
+            <div class="kpi-lbl">7a–7p / 7p–7a</div>
+          </div>
+          <div class="kpi-chip ios-card">
+            <div class="kpi-val green" id="kpi-rest">0d</div>
+            <div class="kpi-lbl">Descansos</div>
+          </div>
+          <div class="kpi-chip ios-card">
+            <div class="kpi-val mx" id="kpi-mx">0 ofic.</div>
+            <div class="kpi-lbl">Festivos MX</div>
+          </div>
+        </div>
+
+        <!-- Barra rápida de pintado -->
+        <div class="quick-paint-bar hidden" id="quick-paint-bar">
+          <div class="quick-paint-head">
+            <span>✏️ Modo marcar rápido: selecciona un distintivo y toca cualquier día</span>
+            <button type="button" id="btn-close-paint" style="color:var(--text-main);font-weight:700;">Listo ✕</button>
+          </div>
+          <div class="quick-paint-scroll" id="quick-paint-chips"></div>
+        </div>
+
+        <!-- Cuadrícula mensual -->
+        <div class="calendar-card ios-card">
+          <div class="cal-weekdays" id="cal-weekdays"></div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+
+        <!-- Leyenda rápida -->
+        <div class="legend-strip ios-card">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--shift-a-color);"></span> Turno A</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--shift-b-color);"></span> Turno B</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--shift-c-color);"></span> Turno C</span>
+          <span class="legend-item">☀ Día (7a–7p)</span>
+          <span class="legend-item">☾ Noche (7p–7a)</span>
+          <span class="legend-item"><span class="mx-tag">MX</span> Festivo LFT</span>
+        </div>
+
+        <!-- Festivos del mes -->
+        <div class="cm-card ios-card">
+          <div class="cm-card-title">
+            <span>🇲🇽 Días festivos México en este mes</span>
+          </div>
+          <div class="holiday-list" id="month-holidays-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: RUTINA -->
+      <section class="view-panel" id="view-routine" data-tab="routine">
+        <div class="cm-card ios-card">
+          <div class="cm-card-title">
+            <span>👤 Unidad y Perfil de Turno</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="icon-btn" id="btn-new-profile">+ Nuevo</button>
+              <button type="button" class="icon-btn" id="btn-del-profile" title="Eliminar perfil actual">🗑️</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="routine-profile-select">Perfil activo (puedes tener A, B y C)</label>
+              <select id="routine-profile-select" class="cm-select"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-profile-name">Nombre del perfil</label>
+              <input id="inp-profile-name" class="cm-input" type="text" placeholder="Ej. Mi Rol — Turno A" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-unit-name">Unidad de trabajo / Área</label>
+              <input id="inp-unit-name" class="cm-input" type="text" placeholder="Ej. UHP Mina / Taller Eléctrico" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-worker-name">Nombre o cuadrilla</label>
+              <input id="inp-worker-name" class="cm-input" type="text" placeholder="Ej. Servando Félix" />
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-card ios-card">
+          <div class="cm-card-title"><span>⚙️ Rutina de Trabajo (Días laborados × Descanso)</span></div>
+          <div class="preset-chips" id="routine-presets"></div>
+
+          <div class="form-grid" style="margin-top:12px;">
+            <div class="field-group">
+              <span class="field-label">Días trabajando</span>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" id="btn-work-minus">−</button>
+                <span class="stepper-val" id="val-work-days">4</span>
+                <button type="button" class="stepper-btn" id="btn-work-plus">+</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">Días de descanso</span>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" id="btn-rest-minus">−</button>
+                <span class="stepper-val" id="val-rest-days">3</span>
+                <button type="button" class="stepper-btn" id="btn-rest-plus">+</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-start-date">Fecha referencia de inicio</label>
+              <input id="inp-start-date" class="cm-input" type="date" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sel-start-offset">En esa fecha estoy en:</label>
+              <select id="sel-start-offset" class="cm-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-card ios-card">
+          <div class="cm-card-title"><span>🔄 Turnos A, B, C y Horario 7 a 7</span></div>
+          <div class="field-group" style="margin-bottom:10px;">
+            <span class="field-label">Turno asignado (A, B o C)</span>
+            <div class="seg-row">
+              <button type="button" class="seg-btn grp-A" data-group-btn="A">Turno A (Cian)</button>
+              <button type="button" class="seg-btn grp-B" data-group-btn="B">Turno B (Cobre)</button>
+              <button type="button" class="seg-btn grp-C" data-group-btn="C">Turno C (Verde)</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="sel-group-mode">Comportamiento A / B / C</label>
+              <select id="sel-group-mode" class="cm-select">
+                <option value="fixed">Turno fijo (siempre el elegido)</option>
+                <option value="rotate_abc">Rotar A → B → C cada ciclo</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sel-period-mode">Horario Día / Noche (7 a 7)</label>
+              <select id="sel-period-mode" class="cm-select">
+                <option value="split_cycle">Mixto en ciclo (ej. 2 Día ☀ + 2 Noche ☾)</option>
+                <option value="day_only">Siempre Día (07:00 – 19:00 ☀)</option>
+                <option value="night_only">Siempre Noche (19:00 – 07:00 ☾)</option>
+                <option value="alternate_cycle">Alternar por ciclo (1 ciclo Día / 1 Noche)</option>
+                <option value="custom_sequence">Secuencia libre día por día (A/B/C)</option>
+              </select>
+            </div>
+
+            <div class="field-group" id="row-split-days">
+              <span class="field-label">Días de Turno Día (☀) al iniciar ciclo</span>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" id="btn-split-minus">−</button>
+                <span class="stepper-val" id="val-split-day-count">2</span>
+                <button type="button" class="stepper-btn" id="btn-split-plus">+</button>
+                <span style="font-size:11px;color:var(--text-muted);">el resto Noche ☾</span>
+              </div>
+            </div>
+
+            <div class="field-group hidden" id="row-alt-start">
+              <label class="field-label" for="sel-start-period">El primer ciclo inicia en:</label>
+              <select id="sel-start-period" class="cm-select">
+                <option value="day">Día ☀ (07:00 – 19:00)</option>
+                <option value="night">Noche ☾ (19:00 – 07:00)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Editor secuencia personalizada -->
+          <div class="hidden" id="custom-seq-editor" style="margin-top:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="field-label">Toca cada día del ciclo para cambiar entre A☀, A☾, B☀, B☾, C☀, C☾ o DESC:</span>
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="icon-btn" id="btn-seq-add">+ Día</button>
+                <button type="button" class="icon-btn" id="btn-seq-remove">− Día</button>
+                <button type="button" class="icon-btn" id="btn-seq-rebuild">↺ Base</button>
+              </div>
+            </div>
+            <div class="custom-seq-grid" id="custom-seq-grid"></div>
+          </div>
+
+          <!-- Vista previa en vivo -->
+          <div style="margin-top:12px;">
+            <div class="field-label" style="margin-bottom:4px;">Vista previa de tus próximos días:</div>
+            <div class="cycle-preview-strip" id="cycle-preview-strip"></div>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--text-muted);">
+            <input type="checkbox" id="chk-clear-overrides" />
+            <span>Limpiar marcas manuales anteriores de este perfil al aplicar</span>
+          </label>
+
+          <button type="button" class="btn-full copper" id="btn-save-routine" style="margin-top:12px;">
+            ✅ Guardar rutina y ver calendario
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: FESTIVOS MX -->
+      <section class="view-panel" id="view-holidays" data-tab="holidays">
+        <div class="cm-card ios-card">
+          <div class="cal-month-row">
+            <div class="cal-nav-group">
+              <button type="button" class="icon-btn" id="btn-hol-prev-yr">‹</button>
+              <span class="month-title-btn" id="hol-year-title">2026</span>
+              <button type="button" class="icon-btn" id="btn-hol-next-yr">›</button>
+            </div>
+            <span style="font-size:11px;color:var(--text-muted);">Sincronizado LFT México</span>
+          </div>
+          <div class="toggle-row" style="margin-top:6px;">
+            <div class="toggle-text">
+              <span class="toggle-title">Incluir días conmemorativos</span>
+              <span class="toggle-desc">Semana Santa, 5 mayo, 10 mayo, 2 nov, 12 dic</span>
+            </div>
+            <input type="checkbox" class="switch-input" id="chk-hol-commem" />
+          </div>
+        </div>
+
+        <div class="cm-card ios-card">
+          <div class="cm-card-title"><span>🇲🇽 Calendario de Festivos y tu Turno Asignado</span></div>
+          <div class="holiday-list" id="holidays-full-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: COMPARTIR Y AJUSTES -->
+      <section class="view-panel" id="view-share" data-tab="share">
+        <div class="cm-card ios-card">
+          <div class="cm-card-title"><span>📤 Compartir y Exportar Calendario</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="btn-full cyan" id="btn-export-png">🖼️ Exportar / Compartir imagen PNG del mes</button>
+            <button type="button" class="btn-full" id="btn-print-pdf">📑 Imprimir / Guardar como PDF</button>
+            <div class="btn-row">
+              <button type="button" class="btn-full" id="btn-export-json">💾 Respaldo (.json)</button>
+              <button type="button" class="btn-full" id="btn-import-json">📂 Cargar respaldo</button>
+            </div>
+            <input type="file" id="file-import-json" accept=".json" hidden />
+          </div>
+        </div>
+
+        <div class="cm-card ios-card">
+          <div class="cm-card-title"><span>🛠️ Preferencias del Calendario</span></div>
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Mostrar horas en celdas (7a–7p / 7p–7a)</span>
+              <span class="toggle-desc">Muestra el horario compacto debajo del distintivo</span>
+            </div>
+            <input type="checkbox" class="switch-input" id="chk-set-hours" />
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Mostrar festivos conmemorativos MX</span>
+              <span class="toggle-desc">Además de los oficiales obligatorios por LFT</span>
+            </div>
+            <input type="checkbox" class="switch-input" id="chk-set-commem" />
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Inicio de semana</span>
+              <span class="toggle-desc">Elige si la columna izquierda inicia en lunes o domingo</span>
+            </div>
+            <select id="sel-week-start" class="cm-select" style="width:auto;">
+              <option value="1">Lunes</option>
+              <option value="0">Domingo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cm-card ios-card">
+          <div class="cm-card-title"><span>📲 Instalación en iPhone / iPad (iOS)</span></div>
+          <div id="platform-install-guide"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM TAB BAR (iOS Translucent) -->
+    <nav class="bottom-nav ios-tabbar" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" data-tab="calendar">
+        <span class="nav-icon-wrap">📅</span>
+        <span>Calendario</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="routine">
+        <span class="nav-icon-wrap">⚙️</span>
+        <span>Rutina</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="holidays">
+        <span class="nav-icon-wrap">🇲🇽</span>
+        <span>Festivos MX</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="share">
+        <span class="nav-icon-wrap">📤</span>
+        <span>Compartir</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- SHEET: EDITOR DEL DÍA -->
+  <div class="sheet-backdrop hidden" id="day-sheet-backdrop">
+    <div class="sheet-panel ios-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title" id="sheet-day-title">Día</div>
+          <div class="sheet-sub" id="sheet-day-sub">Rutina</div>
+        </div>
+        <button type="button" class="icon-btn" id="btn-sheet-close">✕</button>
+      </div>
+
+      <div class="holiday-alert-box hidden" id="sheet-day-holiday"></div>
+
+      <div class="sheet-shift-grid" id="sheet-shift-options"></div>
+
+      <div class="field-group">
+        <label class="field-label" for="sheet-day-note">Nota del día (opcional)</label>
+        <textarea id="sheet-day-note" class="cm-textarea" rows="2" placeholder="Ej. Cambio de guardia, relevo, capacitación..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-full" id="btn-sheet-reset">↺ Volver a rutina</button>
+        <button type="button" class="btn-full copper" id="btn-sheet-save-note">💾 Guardar nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SELECTOR MES / AÑO -->
+  <div class="sheet-backdrop hidden" id="month-picker-backdrop">
+    <div class="sheet-panel ios-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="cal-month-row">
+        <div class="cal-nav-group">
+          <button type="button" class="icon-btn" id="btn-picker-prev-yr">‹</button>
+          <span class="month-title-btn" id="picker-year-val">2026</span>
+          <button type="button" class="icon-btn" id="btn-picker-next-yr">›</button>
+        </div>
+        <button type="button" class="icon-btn" id="btn-picker-close">Cerrar ✕</button>
+      </div>
+      <div class="picker-grid" id="picker-months-grid"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="app-toast"></div>
+
+  <script>
+(function (global) {
+  'use strict';
+
+  const yearCache = new Map();
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function formatDateKey(year, monthIndex, day) {
+    return `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`;
+  }
+
+  /**
+   * Returns the Nth occurrence (1-based) of targetWeekday (0=Sun..6=Sat) in monthIndex (0..11).
+   */
+  function nthWeekdayOfMonth(year, monthIndex, targetWeekday, nth) {
+    const firstDow = new Date(Date.UTC(year, monthIndex, 1)).getUTCDay();
+    const diff = (targetWeekday - firstDow + 7) % 7;
+    const day = 1 + diff + (nth - 1) * 7;
+    return formatDateKey(year, monthIndex, day);
+  }
+
+  /**
+   * Anonymous Gregorian algorithm for Easter Sunday (year >= 1583).
+   */
+  function getEasterSundayUTC(year) {
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31); // 3=March, 4=April
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return Date.UTC(year, month - 1, day);
+  }
+
+  function utcMsToKey(ms) {
+    const d = new Date(ms);
+    return formatDateKey(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
+
+  /**
+   * Días de descanso obligatorio en México (Ley Federal del Trabajo, Art. 74).
+   */
+  function getOfficialHolidays(year) {
+    const y = Number(year);
+    const list = [
+      {
+        date: `${y}-01-01`,
+        name: 'Año Nuevo',
+        shortName: 'Año Nuevo',
+        type: 'official',
+        legalNote: 'LFT Art. 74 fracc. I — Descanso obligatorio (pago triple si se labora).'
+      },
+      {
+        date: nthWeekdayOfMonth(y, 1, 1, 1), // 1er lunes de febrero
+        name: 'Día de la Constitución Mexicana',
+        shortName: 'Constitución',
+        type: 'official',
+        legalNote: 'LFT Art. 74 fracc. II — 1er lunes de feb en conmemoración del 5 de feb.'
+      },
+      {
+        date: nthWeekdayOfMonth(y, 2, 1, 3), // 3er lunes de marzo
+        name: 'Natalicio de Benito Juárez',
+        shortName: 'B. Juárez',
+        type: 'official',
+        legalNote: 'LFT Art. 74 fracc. III — 3er lunes de mar en conmemoración del 21 de mar.'
+      },
+      {
+        date: `${y}-05-01`,
+        name: 'Día del Trabajo',
+        shortName: 'Día Trabajo',
+        type: 'official',
+        legalNote: 'LFT Art. 74 fracc. IV — Descanso obligatorio (pago triple si se labora).'
+      },
+      {
+        date: `${y}-09-16`,
+        name: 'Día de la Independencia',
+        shortName: 'Independencia',
+        type: 'official',
+        legalNote: 'LFT Art. 74 fracc. V — Descanso obligatorio (pago triple si se labora).'
+      }
+    ];
+
+    // Transmisión del Poder Ejecutivo Federal: 1 de octubre cada 6 años a partir de 2024
+    if (y >= 2024 && (y - 2024) % 6 === 0) {
+      list.push({
+        date: `${y}-10-01`,
+        name: 'Transmisión del Poder Ejecutivo Federal',
+        shortName: 'Cambio Poder',
+        type: 'official',
+        legalNote: 'LFT Art. 74 fracc. VII — Cada 6 años el 1 de octubre.'
+      });
+    }
+
+    list.push(
+      {
+        date: nthWeekdayOfMonth(y, 10, 1, 3), // 3er lunes de noviembre
+        name: 'Día de la Revolución Mexicana',
+        shortName: 'Revolución',
+        type: 'official',
+        legalNote: 'LFT Art. 74 fracc. VI — 3er lunes de nov en conmemoración del 20 de nov.'
+      },
+      {
+        date: `${y}-12-25`,
+        name: 'Navidad',
+        shortName: 'Navidad',
+        type: 'official',
+        legalNote: 'LFT Art. 74 fracc. VIII — Descanso obligatorio (pago triple si se labora).'
+      }
+    );
+
+    return list.sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  /**
+   * Días festivos conmemorativos / tradición laboral frecuente en México.
+   */
+  function getCommemorativeHolidays(year) {
+    const y = Number(year);
+    const easterMs = getEasterSundayUTC(y);
+    const DAY = 86400000;
+    const list = [
+      {
+        date: utcMsToKey(easterMs - 3 * DAY),
+        name: 'Jueves Santo',
+        shortName: 'Jue. Santo',
+        type: 'commemorative',
+        legalNote: 'Día tradicional/conmemorativo (no obligatorio por LFT salvo contrato).'
+      },
+      {
+        date: utcMsToKey(easterMs - 2 * DAY),
+        name: 'Viernes Santo',
+        shortName: 'Vie. Santo',
+        type: 'commemorative',
+        legalNote: 'Día tradicional/conmemorativo (no obligatorio por LFT salvo contrato).'
+      },
+      {
+        date: `${y}-05-05`,
+        name: 'Batalla de Puebla',
+        shortName: '5 de Mayo',
+        type: 'commemorative',
+        legalNote: 'Fecha cívica conmemorativa.'
+      },
+      {
+        date: `${y}-05-10`,
+        name: 'Día de las Madres',
+        shortName: 'Día Madres',
+        type: 'commemorative',
+        legalNote: 'Fecha conmemorativa tradicional en México.'
+      },
+      {
+        date: `${y}-11-02`,
+        name: 'Día de Muertos',
+        shortName: 'Día Muertos',
+        type: 'commemorative',
+        legalNote: 'Tradición nacional (no obligatorio por LFT salvo contrato).'
+      },
+      {
+        date: `${y}-12-12`,
+        name: 'Día de la Virgen de Guadalupe',
+        shortName: '12 de Dic.',
+        type: 'commemorative',
+        legalNote: 'Fecha conmemorativa / bancaria.'
+      }
+    ];
+    return list.sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  function getHolidaysForYear(year, includeCommemorative) {
+    const y = Number(year);
+    const key = `${y}:${includeCommemorative ? 1 : 0}`;
+    if (yearCache.has(key)) {
+      return yearCache.get(key);
+    }
+    const official = getOfficialHolidays(y);
+    const combined = includeCommemorative
+      ? official.concat(getCommemorativeHolidays(y)).sort((a, b) => a.date.localeCompare(b.date))
+      : official;
+
+    const map = Object.create(null);
+    for (const item of combined) {
+      if (!map[item.date]) {
+        map[item.date] = item;
+      }
+    }
+    const entry = { list: combined, map };
+    yearCache.set(key, entry);
+    return entry;
+  }
+
+  function getHolidayMap(year, includeCommemorative) {
+    return getHolidaysForYear(year, includeCommemorative).map;
+  }
+
+  function getHolidayForDate(dateKey, includeCommemorative) {
+    if (!dateKey || dateKey.length < 4) return null;
+    const year = Number(dateKey.slice(0, 4));
+    if (!Number.isFinite(year)) return null;
+    const map = getHolidayMap(year, includeCommemorative);
+    return map[dateKey] || null;
+  }
+
+  global.HolidaysMX = {
+    getOfficialHolidays,
+    getCommemorativeHolidays,
+    getHolidaysForYear,
+    getHolidayMap,
+    getHolidayForDate
+  };
+})(window);
+
+</script>
+<script>
+(function (global) {
+  'use strict';
+
+  const MS_PER_DAY = 86400000;
+  const GROUPS = ['A', 'B', 'C'];
+
+  const PRESETS = {
+    '5x2': { label: '5×2', workDays: 5, restDays: 2, desc: '5 días laborando × 2 descanso' },
+    '4x3': { label: '4×3', workDays: 4, restDays: 3, desc: '4 días laborando × 3 descanso' },
+    '4x2': { label: '4×2', workDays: 4, restDays: 2, desc: '4 días laborando × 2 descanso' },
+    '7x7': { label: '7×7', workDays: 7, restDays: 7, desc: '7 días laborando × 7 descanso' },
+    '14x7': { label: '14×7', workDays: 14, restDays: 7, desc: '14 días laborando × 7 descanso' },
+    '14x14': { label: '14×14', workDays: 14, restDays: 14, desc: '14 días laborando × 14 descanso' },
+    '10x4': { label: '10×4', workDays: 10, restDays: 4, desc: '10 días laborando × 4 descanso' },
+    '6x1': { label: '6×1', workDays: 6, restDays: 1, desc: '6 días laborando × 1 descanso' },
+    custom: { label: 'Personalizada', workDays: 4, restDays: 3, desc: 'Define los días manualmente' }
+  };
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function toDateKey(year, monthIndex, day) {
+    return `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`;
+  }
+
+  function getTodayKey() {
+    const now = new Date();
+    return toDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+
+  /**
+   * Convierte YYYY-MM-DD a número entero de días UTC (inmune a horario de verano).
+   */
+  function dateKeyToUtcDay(dateKey) {
+    const parts = String(dateKey || '').split('-');
+    if (parts.length !== 3) return 0;
+    const y = Number(parts[0]);
+    const m = Number(parts[1]) - 1;
+    const d = Number(parts[2]);
+    return Math.floor(Date.UTC(y, m, d) / MS_PER_DAY);
+  }
+
+  function posMod(n, mod) {
+    return ((n % mod) + mod) % mod;
+  }
+
+  function buildDefaultCustomSequence(workDays, restDays, group, periodMode) {
+    const seq = [];
+    const w = Math.max(1, Number(workDays) || 4);
+    const r = Math.max(0, Number(restDays) || 3);
+    const g = GROUPS.includes(group) ? group : 'A';
+    const half = Math.ceil(w / 2);
+    for (let i = 0; i < w; i++) {
+      let period = 'day';
+      if (periodMode === 'night_only') period = 'night';
+      else if (periodMode === 'split_cycle') period = i < half ? 'day' : 'night';
+      seq.push({ type: 'work', group: g, period });
+    }
+    for (let i = 0; i < r; i++) {
+      seq.push({ type: 'rest', group: null, period: null });
+    }
+    return seq;
+  }
+
+  function createDefaultRoutine(overrides) {
+    const base = {
+      preset: '4x3',
+      workDays: 4,
+      restDays: 3,
+      startDate: getTodayKey(),
+      startOffset: 0,
+      groupMode: 'fixed', // 'fixed' | 'rotate_abc'
+      assignedGroup: 'A', // 'A' | 'B' | 'C'
+      periodMode: 'split_cycle', // 'day_only' | 'night_only' | 'alternate_cycle' | 'split_cycle' | 'custom_sequence'
+      startPeriod: 'day', // usado en alternate_cycle
+      dayCountInCycle: 2, // usado en split_cycle
+      customSequence: buildDefaultCustomSequence(4, 3, 'A', 'split_cycle')
+    };
+    return Object.assign(base, overrides || {});
+  }
+
+  function createDefaultProfile(id, name, routineOverrides) {
+    return {
+      id: id || 'profile-1',
+      name: name || 'Mi Rol Principal',
+      unitName: 'Unidad de Trabajo',
+      workerName: 'Operador / Técnico',
+      routine: createDefaultRoutine(routineOverrides),
+      overrides: {},
+      notes: {}
+    };
+  }
+
+  function createInitialState() {
+    const today = getTodayKey();
+    return {
+      version: 1,
+      activeProfileId: 'profile-a',
+      profiles: [
+        createDefaultProfile('profile-a', 'Mi Rol — Turno A (4×3)', {
+          preset: '4x3',
+          workDays: 4,
+          restDays: 3,
+          startDate: today,
+          assignedGroup: 'A',
+          periodMode: 'split_cycle',
+          dayCountInCycle: 2
+        }),
+        createDefaultProfile('profile-b', 'Turno B (4×3)', {
+          preset: '4x3',
+          workDays: 4,
+          restDays: 3,
+          startDate: today,
+          startOffset: 2,
+          assignedGroup: 'B',
+          periodMode: 'split_cycle',
+          dayCountInCycle: 2
+        }),
+        createDefaultProfile('profile-c', 'Turno C (4×3)', {
+          preset: '4x3',
+          workDays: 4,
+          restDays: 3,
+          startDate: today,
+          startOffset: 4,
+          assignedGroup: 'C',
+          periodMode: 'split_cycle',
+          dayCountInCycle: 2
+        })
+      ],
+      settings: {
+        weekStartsOn: 1, // 1 = Lunes, 0 = Domingo
+        includeCommemorative: true,
+        showScheduleHours: true
+      }
+    };
+  }
+
+  function sanitizeRoutine(raw) {
+    const r = createDefaultRoutine(raw || {});
+    r.workDays = Math.min(31, Math.max(1, Math.round(Number(r.workDays) || 4)));
+    r.restDays = Math.min(31, Math.max(0, Math.round(Number(r.restDays) || 0)));
+    const cycleLen = r.workDays + r.restDays;
+    r.startOffset = posMod(Math.round(Number(r.startOffset) || 0), Math.max(1, cycleLen));
+    r.assignedGroup = GROUPS.includes(r.assignedGroup) ? r.assignedGroup : 'A';
+    r.groupMode = r.groupMode === 'rotate_abc' ? 'rotate_abc' : 'fixed';
+    const validModes = ['day_only', 'night_only', 'alternate_cycle', 'split_cycle', 'custom_sequence'];
+    if (!validModes.includes(r.periodMode)) r.periodMode = 'split_cycle';
+    r.startPeriod = r.startPeriod === 'night' ? 'night' : 'day';
+    r.dayCountInCycle = Math.min(r.workDays, Math.max(0, Math.round(Number(r.dayCountInCycle ?? Math.ceil(r.workDays / 2)))));
+    if (!Array.isArray(r.customSequence) || r.customSequence.length === 0) {
+      r.customSequence = buildDefaultCustomSequence(r.workDays, r.restDays, r.assignedGroup, r.periodMode);
+    }
+    return r;
+  }
+
+  /**
+   * Calcula el estado base de la rutina para una fecha YYYY-MM-DD (sin overrides).
+   */
+  function computeRoutineDay(routineInput, dateKey) {
+    const r = sanitizeRoutine(routineInput);
+    const startDay = dateKeyToUtcDay(r.startDate);
+    const targetDay = dateKeyToUtcDay(dateKey);
+    const diff = targetDay - startDay + r.startOffset;
+
+    if (r.periodMode === 'custom_sequence' && r.customSequence.length > 0) {
+      const seqLen = r.customSequence.length;
+      const idx = posMod(diff, seqLen);
+      const step = r.customSequence[idx] || { type: 'rest', group: null, period: null };
+      const isWork = step.type === 'work' || step.type === 'extra';
+      return {
+        type: step.type || 'rest',
+        group: isWork ? (GROUPS.includes(step.group) ? step.group : r.assignedGroup) : null,
+        period: isWork ? (step.period === 'night' ? 'night' : 'day') : null,
+        hours: isWork ? 12 : 0,
+        source: 'routine',
+        cycleDayIndex: idx,
+        cycleLength: seqLen
+      };
+    }
+
+    const cycleLen = r.workDays + r.restDays;
+    if (cycleLen <= 0) {
+      return { type: 'rest', group: null, period: null, hours: 0, source: 'routine', cycleDayIndex: 0, cycleLength: 1 };
+    }
+
+    const cycleIndex = Math.floor(diff / cycleLen);
+    const dayInCycle = posMod(diff, cycleLen);
+
+    if (dayInCycle >= r.workDays) {
+      return {
+        type: 'rest',
+        group: null,
+        period: null,
+        hours: 0,
+        source: 'routine',
+        cycleDayIndex: dayInCycle,
+        cycleLength: cycleLen
+      };
+    }
+
+    // Día laboral
+    let group = r.assignedGroup;
+    if (r.groupMode === 'rotate_abc') {
+      const startGrpIdx = GROUPS.indexOf(r.assignedGroup);
+      group = GROUPS[posMod(startGrpIdx + cycleIndex, 3)];
+    }
+
+    let period = 'day';
+    if (r.periodMode === 'day_only') {
+      period = 'day';
+    } else if (r.periodMode === 'night_only') {
+      period = 'night';
+    } else if (r.periodMode === 'alternate_cycle') {
+      const flip = posMod(cycleIndex, 2) === 1;
+      period = flip ? (r.startPeriod === 'day' ? 'night' : 'day') : r.startPeriod;
+    } else if (r.periodMode === 'split_cycle') {
+      period = dayInCycle < r.dayCountInCycle ? 'day' : 'night';
+    }
+
+    return {
+      type: 'work',
+      group,
+      period,
+      hours: 12,
+      source: 'routine',
+      cycleDayIndex: dayInCycle,
+      cycleLength: cycleLen
+    };
+  }
+
+  /**
+   * Obtiene el estado final de un día combinando rutina + override manual + nota.
+   */
+  function getDayStatus(profile, dateKey) {
+    const base = computeRoutineDay(profile.routine, dateKey);
+    const ov = profile.overrides && profile.overrides[dateKey];
+    const note = (profile.notes && profile.notes[dateKey]) || (ov && ov.note) || '';
+
+    if (!ov) {
+      return Object.assign({}, base, { note, isOverride: false });
+    }
+
+    const type = ov.type || base.type;
+    const isWorked = type === 'work' || type === 'extra';
+    return {
+      type,
+      group: isWorked ? (GROUPS.includes(ov.group) ? ov.group : (base.group || 'A')) : null,
+      period: isWorked ? (ov.period === 'night' ? 'night' : 'day') : null,
+      hours: isWorked ? 12 : 0,
+      source: 'manual',
+      isOverride: true,
+      note,
+      cycleDayIndex: base.cycleDayIndex,
+      cycleLength: base.cycleLength
+    };
+  }
+
+  function formatShiftShort(status) {
+    if (!status) return '—';
+    if (status.type === 'work') {
+      return `${status.group || 'A'} ${status.period === 'night' ? '☾' : '☀'}`;
+    }
+    if (status.type === 'extra') {
+      return `EXT ${status.group || ''}${status.period === 'night' ? '☾' : '☀'}`;
+    }
+    if (status.type === 'rest') return 'DESC';
+    if (status.type === 'vacation') return 'VAC';
+    if (status.type === 'permit') return 'PERM';
+    return '—';
+  }
+
+  function formatScheduleLabel(status) {
+    if (!status) return '';
+    if (status.type === 'work' || status.type === 'extra') {
+      return status.period === 'night' ? '19:00–07:00' : '07:00–19:00';
+    }
+    if (status.type === 'rest') return 'Descanso';
+    if (status.type === 'vacation') return 'Vacaciones';
+    if (status.type === 'permit') return 'Permiso';
+    return '';
+  }
+
+  function formatScheduleCompact(status) {
+    if (!status) return '';
+    if (status.type === 'work' || status.type === 'extra') {
+      return status.period === 'night' ? '7p–7a' : '7a–7p';
+    }
+    return '';
+  }
+
+  function formatRoutineSummary(routine) {
+    const r = sanitizeRoutine(routine);
+    const presetLabel = r.preset === 'custom' ? `${r.workDays}×${r.restDays}` : (PRESETS[r.preset]?.label || `${r.workDays}×${r.restDays}`);
+    if (r.periodMode === 'custom_sequence') {
+      return `Secuencia (${r.customSequence.length}d)`;
+    }
+    const grpText = r.groupMode === 'rotate_abc' ? 'Rotación A→B→C' : `Turno ${r.assignedGroup}`;
+    const perMap = {
+      day_only: '7a–7p',
+      night_only: '7p–7a',
+      alternate_cycle: 'Alterna 7a/7p',
+      split_cycle: `${r.dayCountInCycle}☀ / ${Math.max(0, r.workDays - r.dayCountInCycle)}☾`
+    };
+    return `${presetLabel} · ${grpText} · ${perMap[r.periodMode] || ''}`;
+  }
+
+  function computeMonthStats(year, monthIndex, profile, includeCommemorative) {
+    const daysInMonth = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+    const holidayMap = global.HolidaysMX
+      ? global.HolidaysMX.getHolidayMap(year, includeCommemorative)
+      : {};
+
+    const stats = {
+      daysInMonth,
+      workDays: 0,
+      extraDays: 0,
+      totalHours: 0,
+      dayShifts: 0,
+      nightShifts: 0,
+      groupA: 0,
+      groupB: 0,
+      groupC: 0,
+      restDays: 0,
+      vacations: 0,
+      permits: 0,
+      officialHolidays: 0,
+      workedOfficialHolidays: 0,
+      commemorativeHolidays: 0
+    };
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = toDateKey(year, monthIndex, d);
+      const st = getDayStatus(profile, key);
+      const hol = holidayMap[key];
+
+      if (hol) {
+        if (hol.type === 'official') stats.officialHolidays++;
+        else stats.commemorativeHolidays++;
+      }
+
+      if (st.type === 'work' || st.type === 'extra') {
+        if (st.type === 'work') stats.workDays++;
+        else stats.extraDays++;
+        stats.totalHours += st.hours;
+        if (st.period === 'night') stats.nightShifts++;
+        else stats.dayShifts++;
+        if (st.group === 'A') stats.groupA++;
+        else if (st.group === 'B') stats.groupB++;
+        else if (st.group === 'C') stats.groupC++;
+
+        if (hol && hol.type === 'official') {
+          stats.workedOfficialHolidays++;
+        }
+      } else if (st.type === 'rest') {
+        stats.restDays++;
+      } else if (st.type === 'vacation') {
+        stats.vacations++;
+      } else if (st.type === 'permit') {
+        stats.permits++;
+      }
+    }
+
+    return stats;
+  }
+
+  global.ShiftEngine = {
+    GROUPS,
+    PRESETS,
+    toDateKey,
+    getTodayKey,
+    dateKeyToUtcDay,
+    buildDefaultCustomSequence,
+    createDefaultRoutine,
+    createDefaultProfile,
+    createInitialState,
+    sanitizeRoutine,
+    computeRoutineDay,
+    getDayStatus,
+    formatShiftShort,
+    formatScheduleLabel,
+    formatScheduleCompact,
+    formatRoutineSummary,
+    computeMonthStats
+  };
+})(window);
+
+</script>
+<script>
+(function (global) {
+  'use strict';
+
+  const STORAGE_KEY = 'circuitmine_calendario_turnos_v1';
+  const MONTHS_ES = [
+    'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+    'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+  ];
+  const MONTHS_SHORT_ES = [
+    'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+    'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'
+  ];
+  const WEEKDAYS_MON = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+  const WEEKDAYS_SUN = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+
+  const PAINT_TOOLS = [
+    { id: 'A-day',   label: 'A ☀', cls: 'A',        payload: { type: 'work', group: 'A', period: 'day' }, desc: 'Turno A Día (7a-7p)' },
+    { id: 'A-night', label: 'A ☾', cls: 'A',        payload: { type: 'work', group: 'A', period: 'night' }, desc: 'Turno A Noche (7p-7a)' },
+    { id: 'B-day',   label: 'B ☀', cls: 'B',        payload: { type: 'work', group: 'B', period: 'day' }, desc: 'Turno B Día (7a-7p)' },
+    { id: 'B-night', label: 'B ☾', cls: 'B',        payload: { type: 'work', group: 'B', period: 'night' }, desc: 'Turno B Noche (7p-7a)' },
+    { id: 'C-day',   label: 'C ☀', cls: 'C',        payload: { type: 'work', group: 'C', period: 'day' }, desc: 'Turno C Día (7a-7p)' },
+    { id: 'C-night', label: 'C ☾', cls: 'C',        payload: { type: 'work', group: 'C', period: 'night' }, desc: 'Turno C Noche (7p-7a)' },
+    { id: 'rest',    label: 'DESC', cls: 'rest',    payload: { type: 'rest', group: null, period: null }, desc: 'Descanso' },
+    { id: 'vac',     label: 'VAC',  cls: 'vacation',payload: { type: 'vacation', group: null, period: null }, desc: 'Vacaciones' },
+    { id: 'perm',    label: 'PERM', cls: 'permit',  payload: { type: 'permit', group: null, period: null }, desc: 'Permiso' },
+    { id: 'ext-a',   label: 'EXT',  cls: 'extra',   payload: { type: 'extra', group: 'A', period: 'day' }, desc: 'Tiempo Extra' },
+    { id: 'clear',   label: '↺ Rutina', cls: '',    payload: null, desc: 'Volver a rutina automática' }
+  ];
+
+  const SEQ_CYCLE_OPTIONS = [
+    { type: 'work', group: 'A', period: 'day', label: 'A ☀' },
+    { type: 'work', group: 'A', period: 'night', label: 'A ☾' },
+    { type: 'work', group: 'B', period: 'day', label: 'B ☀' },
+    { type: 'work', group: 'B', period: 'night', label: 'B ☾' },
+    { type: 'work', group: 'C', period: 'day', label: 'C ☀' },
+    { type: 'work', group: 'C', period: 'night', label: 'C ☾' },
+    { type: 'rest', group: null, period: null, label: 'DESC' }
+  ];
+
+  let state = null;
+  let viewYear = new Date().getFullYear();
+  let viewMonth = new Date().getMonth();
+  let holidayYear = new Date().getFullYear();
+  let activeTab = 'calendar';
+  let quickPaintEnabled = false;
+  let activePaintToolId = 'A-day';
+  let editingDateKey = null;
+  let draftRoutine = null;
+  let deferredInstallPrompt = null;
+  let toastTimer = null;
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getPlatform() {
+    return document.body?.dataset?.platform || 'android';
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+          parsed.profiles.forEach((p) => {
+            p.routine = ShiftEngine.sanitizeRoutine(p.routine);
+            p.overrides = p.overrides || {};
+            p.notes = p.notes || {};
+          });
+          parsed.settings = Object.assign(
+            { weekStartsOn: 1, includeCommemorative: true, showScheduleHours: true },
+            parsed.settings || {}
+          );
+          if (!parsed.profiles.some((p) => p.id === parsed.activeProfileId)) {
+            parsed.activeProfileId = parsed.profiles[0].id;
+          }
+          return parsed;
+        }
+      }
+    } catch (e) {
+      console.warn('Error cargando localStorage, usando estado inicial:', e);
+    }
+    return ShiftEngine.createInitialState();
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.warn('No se pudo guardar en localStorage:', e);
+    }
+  }
+
+  function getActiveProfile() {
+    return state.profiles.find((p) => p.id === state.activeProfileId) || state.profiles[0];
+  }
+
+  function showToast(msg) {
+    const el = $('app-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.add('hidden');
+    }, 2400);
+  }
+
+  function formatFullDateES(dateKey) {
+    const [y, m, d] = dateKey.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    const days = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    return `${days[dt.getUTCDay()]} ${d} de ${MONTHS_ES[m - 1]} de ${y}`;
+  }
+
+  function renderHeader() {
+    const prof = getActiveProfile();
+    const unitEl = $('header-unit-name');
+    const subEl = $('header-sub-info');
+    if (unitEl) unitEl.textContent = prof.unitName || 'Unidad de Trabajo';
+    if (subEl) subEl.textContent = `${prof.workerName || prof.name} · ${ShiftEngine.formatRoutineSummary(prof.routine)}`;
+  }
+
+  function switchTab(tabName) {
+    activeTab = tabName;
+    document.querySelectorAll('.view-panel').forEach((panel) => {
+      panel.classList.toggle('active', panel.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+
+    if (tabName === 'calendar') {
+      renderCalendarView();
+    } else if (tabName === 'routine') {
+      loadDraftFromProfile();
+      renderRoutineView();
+    } else if (tabName === 'holidays') {
+      renderHolidaysView();
+    } else if (tabName === 'share') {
+      renderShareView();
+    }
+  }
+
+  /* ==================== TAB 1: CALENDARIO ==================== */
+
+  function renderProfileSelect() {
+    const sel = $('cal-profile-select');
+    if (!sel) return;
+    sel.innerHTML = '';
+    state.profiles.forEach((p) => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = p.name;
+      if (p.id === state.activeProfileId) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function renderQuickPaintBar() {
+    const bar = $('quick-paint-bar');
+    const btnToggle = $('btn-toggle-paint');
+    if (!bar || !btnToggle) return;
+    bar.classList.toggle('hidden', !quickPaintEnabled);
+    btnToggle.classList.toggle('active', quickPaintEnabled);
+    btnToggle.setAttribute('aria-pressed', quickPaintEnabled ? 'true' : 'false');
+
+    const container = $('quick-paint-chips');
+    if (!container) return;
+    container.innerHTML = '';
+    PAINT_TOOLS.forEach((tool) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'paint-chip' + (activePaintToolId === tool.id ? ' selected' : '');
+      if (tool.cls) {
+        btn.innerHTML = `<span class="shift-badge ${tool.cls}" style="padding:1px 6px;border-radius:4px;">${tool.label}</span>`;
+      } else {
+        btn.textContent = tool.label;
+      }
+      btn.title = tool.desc;
+      btn.addEventListener('click', () => {
+        activePaintToolId = tool.id;
+        renderQuickPaintBar();
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function getBadgeClass(st) {
+    if (st.type === 'work') return st.group || 'A';
+    if (st.type === 'rest') return 'rest';
+    if (st.type === 'vacation') return 'vacation';
+    if (st.type === 'permit') return 'permit';
+    if (st.type === 'extra') return 'extra';
+    return 'rest';
+  }
+
+  function getCellStateClass(st) {
+    if (st.type === 'work') return `state-work-${st.group || 'A'}`;
+    if (st.type === 'rest') return 'state-rest';
+    if (st.type === 'vacation') return 'state-vacation';
+    if (st.type === 'permit') return 'state-permit';
+    if (st.type === 'extra') return 'state-extra';
+    return 'state-rest';
+  }
+
+  function renderCalendarView() {
+    renderHeader();
+    renderProfileSelect();
+    renderQuickPaintBar();
+
+    const prof = getActiveProfile();
+    const includeComm = !!state.settings.includeCommemorative;
+    const weekStartsOn = Number(state.settings.weekStartsOn) === 0 ? 0 : 1;
+    const showHours = !!state.settings.showScheduleHours;
+
+    // Título mes/año & resumen rutina
+    const titleEl = $('cal-month-title');
+    if (titleEl) titleEl.textContent = `${MONTHS_ES[viewMonth]} ${viewYear}`;
+    const pillEl = $('cal-routine-pill');
+    if (pillEl) pillEl.textContent = ShiftEngine.formatRoutineSummary(prof.routine);
+
+    // Estadísticas del mes
+    const stats = ShiftEngine.computeMonthStats(viewYear, viewMonth, prof, includeComm);
+    const totalWorked = stats.workDays + stats.extraDays;
+    $('kpi-work').textContent = `${totalWorked}d · ${stats.totalHours}h`;
+    $('kpi-daynight').textContent = `${stats.dayShifts}☀ / ${stats.nightShifts}☾`;
+    $('kpi-rest').textContent = `${stats.restDays}d`;
+    $('kpi-mx').textContent = stats.workedOfficialHolidays > 0
+      ? `${stats.officialHolidays} (${stats.workedOfficialHolidays} lab.)`
+      : `${stats.officialHolidays} ofic.`;
+
+    // Cabecera de días de semana
+    const weekdaysEl = $('cal-weekdays');
+    const wkLabels = weekStartsOn === 1 ? WEEKDAYS_MON : WEEKDAYS_SUN;
+    weekdaysEl.innerHTML = wkLabels.map((lbl) => {
+      const isWk = lbl === 'Sáb' || lbl === 'Dom';
+      return `<div class="cal-weekday${isWk ? ' weekend' : ''}">${lbl}</div>`;
+    }).join('');
+
+    // Grid de días (siempre 35 o 42 celdas)
+    const firstUtc = new Date(Date.UTC(viewYear, viewMonth, 1));
+    const firstDow = firstUtc.getUTCDay(); // 0=Dom..6=Sáb
+    const leadingDays = weekStartsOn === 1 ? (firstDow + 6) % 7 : firstDow;
+    const daysInMonth = new Date(Date.UTC(viewYear, viewMonth + 1, 0)).getUTCDate();
+    const totalCells = leadingDays + daysInMonth > 35 ? 42 : 35;
+
+    const todayKey = ShiftEngine.getTodayKey();
+    const startUtcDay = ShiftEngine.dateKeyToUtcDay(ShiftEngine.toDateKey(viewYear, viewMonth, 1)) - leadingDays;
+
+    const gridEl = $('cal-grid');
+    gridEl.innerHTML = '';
+
+    const monthHolidays = [];
+
+    for (let i = 0; i < totalCells; i++) {
+      const cellDate = new Date((startUtcDay + i) * 86400000);
+      const cy = cellDate.getUTCFullYear();
+      const cm = cellDate.getUTCMonth();
+      const cd = cellDate.getUTCDate();
+      const dateKey = ShiftEngine.toDateKey(cy, cm, cd);
+      const isOutside = cm !== viewMonth;
+      const isToday = dateKey === todayKey;
+
+      const st = ShiftEngine.getDayStatus(prof, dateKey);
+      const hol = HolidaysMX.getHolidayForDate(dateKey, includeComm);
+
+      if (!isOutside && hol) {
+        monthHolidays.push({ hol, st, dateKey });
+      }
+
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      const classes = ['cal-cell', getCellStateClass(st)];
+      if (isOutside) classes.push('outside');
+      if (isToday) classes.push('is-today');
+      if (st.type === 'work' || st.type === 'extra') {
+        classes.push(st.period === 'night' ? 'period-night' : 'period-day');
+      }
+      if (hol) {
+        classes.push(hol.type === 'official' ? 'has-holiday-official' : 'has-holiday-commem');
+      }
+      cell.className = classes.join(' ');
+      cell.dataset.date = dateKey;
+      cell.setAttribute('aria-label', `${dateKey} ${ShiftEngine.formatShiftShort(st)}`);
+
+      const markersHtml = [];
+      if (hol) {
+        markersHtml.push(
+          `<span class="mx-tag${hol.type === 'commemorative' ? ' commem' : ''}" title="${escapeHtml(hol.name)}">${hol.type === 'official' ? 'MX' : '★'}</span>`
+        );
+      }
+      if (st.isOverride) {
+        markersHtml.push('<span class="dot-override" title="Editado manualmente"></span>');
+      }
+      if (st.note) {
+        markersHtml.push('<span class="dot-note" title="Tiene nota"></span>');
+      }
+
+      const badgeText = ShiftEngine.formatShiftShort(st);
+      const badgeCls = getBadgeClass(st);
+      const compactHr = showHours ? ShiftEngine.formatScheduleCompact(st) : '';
+      const hrCls = st.period === 'night' ? 'night' : 'day';
+
+      cell.innerHTML = `
+        <div class="cell-top">
+          <span class="cell-day-num">${cd}</span>
+          <span class="cell-markers">${markersHtml.join('')}</span>
+        </div>
+        <div class="cell-badge-wrap">
+          <span class="shift-badge ${badgeCls}">${badgeText}</span>
+          ${compactHr ? `<span class="cell-hours ${hrCls}">${compactHr}</span>` : ''}
+        </div>
+      `;
+
+      cell.addEventListener('click', () => onDayClick(dateKey));
+      gridEl.appendChild(cell);
+    }
+
+    // Festivos MX en este mes
+    const holBox = $('month-holidays-list');
+    if (holBox) {
+      if (monthHolidays.length === 0) {
+        holBox.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">No hay días festivos registrados en ${MONTHS_ES[viewMonth]}.</div>`;
+      } else {
+        holBox.innerHTML = monthHolidays.map(({ hol, st, dateKey }) => {
+          const badgeCls = getBadgeClass(st);
+          const workedOfficial = hol.type === 'official' && (st.type === 'work' || st.type === 'extra');
+          return `
+            <div class="holiday-row" data-date="${dateKey}">
+              <div class="holiday-row-left">
+                <div class="holiday-name">${escapeHtml(hol.name)}</div>
+                <div class="holiday-date">${formatFullDateES(dateKey)}${workedOfficial ? ' · ⚠️ Laboras en festivo oficial (pago triple LFT)' : ''}</div>
+              </div>
+              <div class="holiday-tags">
+                <span class="tag-pill ${hol.type === 'official' ? 'official' : 'commem'}">${hol.type === 'official' ? 'OFICIAL' : 'CONMEM.'}</span>
+                <span class="shift-badge ${badgeCls}" style="width:auto;padding:3px 7px;">${ShiftEngine.formatShiftShort(st)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        holBox.querySelectorAll('.holiday-row').forEach((row) => {
+          row.addEventListener('click', () => openDaySheet(row.dataset.date));
+        });
+      }
+    }
+  }
+
+  function onDayClick(dateKey) {
+    if (quickPaintEnabled) {
+      const prof = getActiveProfile();
+      const tool = PAINT_TOOLS.find((t) => t.id === activePaintToolId);
+      if (!tool) return;
+      if (!tool.payload) {
+        delete prof.overrides[dateKey];
+        showToast(`${dateKey}: restaurado a rutina`);
+      } else {
+        prof.overrides[dateKey] = Object.assign({}, tool.payload);
+        showToast(`${dateKey}: ${tool.desc}`);
+      }
+      saveState();
+      renderCalendarView();
+    } else {
+      openDaySheet(dateKey);
+    }
+  }
+
+  /* ==================== SHEET EDITOR DE DÍA ==================== */
+
+  function openDaySheet(dateKey) {
+    editingDateKey = dateKey;
+    const prof = getActiveProfile();
+    const st = ShiftEngine.getDayStatus(prof, dateKey);
+    const base = ShiftEngine.computeRoutineDay(prof.routine, dateKey);
+    const hol = HolidaysMX.getHolidayForDate(dateKey, state.settings.includeCommemorative);
+
+    $('sheet-day-title').textContent = formatFullDateES(dateKey);
+    $('sheet-day-sub').textContent = st.isOverride
+      ? `Editado manualmente · Rutina base: ${ShiftEngine.formatShiftShort(base)}`
+      : `Según rutina automática (${ShiftEngine.formatRoutineSummary(prof.routine)})`;
+
+    const holBox = $('sheet-day-holiday');
+    if (hol) {
+      holBox.classList.remove('hidden');
+      holBox.classList.toggle('commem', hol.type === 'commemorative');
+      const extraTriple = hol.type === 'official' && (st.type === 'work' || st.type === 'extra')
+        ? '<div style="margin-top:4px;font-weight:700;">⚠️ Tienes turno asignado en festivo oficial (Art. 75 LFT: salario triple).</div>'
+        : '';
+      holBox.innerHTML = `<strong>🇲🇽 ${escapeHtml(hol.name)}</strong><div style="font-size:11px;margin-top:2px;">${escapeHtml(hol.legalNote)}</div>${extraTriple}`;
+    } else {
+      holBox.classList.add('hidden');
+      holBox.innerHTML = '';
+    }
+
+    const optsContainer = $('sheet-shift-options');
+    const options = [
+      { id: 'A-day',   title: 'Turno A · Día ☀',   sub: '07:00 – 19:00', cls: 'A', payload: { type: 'work', group: 'A', period: 'day' } },
+      { id: 'A-night', title: 'Turno A · Noche ☾', sub: '19:00 – 07:00', cls: 'A', payload: { type: 'work', group: 'A', period: 'night' } },
+      { id: 'B-day',   title: 'Turno B · Día ☀',   sub: '07:00 – 19:00', cls: 'B', payload: { type: 'work', group: 'B', period: 'day' } },
+      { id: 'B-night', title: 'Turno B · Noche ☾', sub: '19:00 – 07:00', cls: 'B', payload: { type: 'work', group: 'B', period: 'night' } },
+      { id: 'C-day',   title: 'Turno C · Día ☀',   sub: '07:00 – 19:00', cls: 'C', payload: { type: 'work', group: 'C', period: 'day' } },
+      { id: 'C-night', title: 'Turno C · Noche ☾', sub: '19:00 – 07:00', cls: 'C', payload: { type: 'work', group: 'C', period: 'night' } },
+      { id: 'rest',    title: 'Descanso',          sub: 'Día libre',     cls: 'rest', payload: { type: 'rest', group: null, period: null } },
+      { id: 'vac',     title: 'Vacaciones',        sub: 'Ausencia pagada', cls: 'vacation', payload: { type: 'vacation', group: null, period: null } },
+      { id: 'perm',    title: 'Permiso / Falta',   sub: 'Permiso especial', cls: 'permit', payload: { type: 'permit', group: null, period: null } },
+      { id: 'ext',     title: 'Tiempo Extra',      sub: 'Turno adicional 12h', cls: 'extra', payload: { type: 'extra', group: st.group || prof.routine.assignedGroup || 'A', period: st.period || 'day' } }
+    ];
+
+    optsContainer.innerHTML = '';
+    options.forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isSelected =
+        st.type === opt.payload.type &&
+        (opt.payload.group === null || st.group === opt.payload.group) &&
+        (opt.payload.period === null || st.period === opt.payload.period);
+      btn.className = `sheet-opt-btn${isSelected ? ' selected' : ''}`;
+      btn.innerHTML = `
+        <div>
+          <div>${opt.title}</div>
+          <div class="sheet-opt-sub">${opt.sub}</div>
+        </div>
+        <span class="shift-badge ${opt.cls}" style="width:auto;padding:3px 7px;">${ShiftEngine.formatShiftShort(opt.payload)}</span>
+      `;
+      btn.addEventListener('click', () => {
+        prof.overrides[dateKey] = Object.assign({}, opt.payload);
+        saveState();
+        openDaySheet(dateKey);
+        renderCalendarView();
+        showToast(`Guardado: ${opt.title}`);
+      });
+      optsContainer.appendChild(btn);
+    });
+
+    $('sheet-day-note').value = (prof.notes && prof.notes[dateKey]) || '';
+    $('btn-sheet-reset').disabled = !st.isOverride;
+    $('day-sheet-backdrop').classList.remove('hidden');
+  }
+
+  function closeDaySheet() {
+    $('day-sheet-backdrop').classList.add('hidden');
+    editingDateKey = null;
+  }
+
+  /* ==================== TAB 2: RUTINA ==================== */
+
+  function loadDraftFromProfile() {
+    const prof = getActiveProfile();
+    draftRoutine = JSON.parse(JSON.stringify(ShiftEngine.sanitizeRoutine(prof.routine)));
+    $('inp-unit-name').value = prof.unitName || '';
+    $('inp-worker-name').value = prof.workerName || '';
+    $('inp-profile-name').value = prof.name || '';
+  }
+
+  function renderRoutineView() {
+    if (!draftRoutine) loadDraftFromProfile();
+
+    // Selector de perfiles
+    const sel = $('routine-profile-select');
+    if (sel) {
+      sel.innerHTML = '';
+      state.profiles.forEach((p) => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.name;
+        if (p.id === state.activeProfileId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    // Presets
+    const presetsWrap = $('routine-presets');
+    presetsWrap.innerHTML = '';
+    Object.keys(ShiftEngine.PRESETS).forEach((key) => {
+      const p = ShiftEngine.PRESETS[key];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `preset-chip${draftRoutine.preset === key ? ' active' : ''}`;
+      btn.textContent = p.label;
+      btn.title = p.desc;
+      btn.addEventListener('click', () => {
+        draftRoutine.preset = key;
+        if (key !== 'custom') {
+          draftRoutine.workDays = p.workDays;
+          draftRoutine.restDays = p.restDays;
+          draftRoutine.dayCountInCycle = Math.ceil(p.workDays / 2);
+          draftRoutine.startOffset = 0;
+        }
+        renderRoutineView();
+      });
+      presetsWrap.appendChild(btn);
+    });
+
+    $('val-work-days').textContent = draftRoutine.workDays;
+    $('val-rest-days').textContent = draftRoutine.restDays;
+    $('inp-start-date').value = draftRoutine.startDate;
+
+    // Offset select (Día del ciclo en la fecha de inicio)
+    const cycleLen = draftRoutine.periodMode === 'custom_sequence'
+      ? Math.max(1, draftRoutine.customSequence.length)
+      : Math.max(1, draftRoutine.workDays + draftRoutine.restDays);
+    const offsetSel = $('sel-start-offset');
+    offsetSel.innerHTML = '';
+    for (let i = 0; i < cycleLen; i++) {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      if (draftRoutine.periodMode === 'custom_sequence') {
+        const step = draftRoutine.customSequence[i];
+        opt.textContent = `Día ${i + 1} (${ShiftEngine.formatShiftShort(step)})`;
+      } else {
+        opt.textContent = i < draftRoutine.workDays
+          ? `Día ${i + 1} del ciclo (Trabajo)`
+          : `Día ${i + 1} del ciclo (Descanso)`;
+      }
+      if (draftRoutine.startOffset === i) opt.selected = true;
+      offsetSel.appendChild(opt);
+    }
+
+    // Turno A / B / C buttons
+    document.querySelectorAll('[data-group-btn]').forEach((btn) => {
+      const g = btn.dataset.groupBtn;
+      btn.classList.toggle('active', draftRoutine.assignedGroup === g);
+    });
+    $('sel-group-mode').value = draftRoutine.groupMode;
+    $('sel-period-mode').value = draftRoutine.periodMode;
+
+    // Sub-controles dependientes de periodMode
+    $('row-split-days').classList.toggle('hidden', draftRoutine.periodMode !== 'split_cycle');
+    $('val-split-day-count').textContent = draftRoutine.dayCountInCycle;
+    $('row-alt-start').classList.toggle('hidden', draftRoutine.periodMode !== 'alternate_cycle');
+    $('sel-start-period').value = draftRoutine.startPeriod;
+
+    const customBox = $('custom-seq-editor');
+    customBox.classList.toggle('hidden', draftRoutine.periodMode !== 'custom_sequence');
+    if (draftRoutine.periodMode === 'custom_sequence') {
+      renderCustomSequenceEditor();
+    }
+
+    renderCyclePreview();
+  }
+
+  function renderCustomSequenceEditor() {
+    const grid = $('custom-seq-grid');
+    grid.innerHTML = '';
+    draftRoutine.customSequence.forEach((step, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'seq-slot-btn';
+      const cls = getBadgeClass(step);
+      btn.innerHTML = `
+        <span class="preview-day-idx">Día ${idx + 1}</span>
+        <span class="shift-badge ${cls}">${ShiftEngine.formatShiftShort(step)}</span>
+      `;
+      btn.addEventListener('click', () => {
+        const curIdx = SEQ_CYCLE_OPTIONS.findIndex(
+          (o) => o.type === step.type && o.group === step.group && o.period === step.period
+        );
+        const next = SEQ_CYCLE_OPTIONS[(curIdx + 1) % SEQ_CYCLE_OPTIONS.length];
+        draftRoutine.customSequence[idx] = { type: next.type, group: next.group, period: next.period };
+        renderRoutineView();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderCyclePreview() {
+    const strip = $('cycle-preview-strip');
+    strip.innerHTML = '';
+    const startUtc = ShiftEngine.dateKeyToUtcDay(draftRoutine.startDate);
+    const total = Math.max(14, (draftRoutine.workDays + draftRoutine.restDays) * 2);
+    const count = Math.min(28, total);
+
+    for (let i = 0; i < count; i++) {
+      const dt = new Date((startUtc + i) * 86400000);
+      const key = ShiftEngine.toDateKey(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+      const st = ShiftEngine.computeRoutineDay(draftRoutine, key);
+      const cls = getBadgeClass(st);
+      const card = document.createElement('div');
+      card.className = 'preview-day';
+      card.innerHTML = `
+        <span class="preview-day-idx">${dt.getUTCDate()}/${MONTHS_SHORT_ES[dt.getUTCMonth()]}</span>
+        <span class="shift-badge ${cls}">${ShiftEngine.formatShiftShort(st)}</span>
+      `;
+      strip.appendChild(card);
+    }
+  }
+
+  function applyDraftToProfile() {
+    const prof = getActiveProfile();
+    prof.unitName = $('inp-unit-name').value.trim() || 'Unidad de Trabajo';
+    prof.workerName = $('inp-worker-name').value.trim() || 'Operador';
+    prof.name = $('inp-profile-name').value.trim() || prof.name;
+    prof.routine = ShiftEngine.sanitizeRoutine(draftRoutine);
+
+    if ($('chk-clear-overrides').checked) {
+      prof.overrides = {};
+      $('chk-clear-overrides').checked = false;
+    }
+
+    saveState();
+    renderHeader();
+    showToast('Rutina guardada y aplicada al calendario');
+    switchTab('calendar');
+  }
+
+  /* ==================== TAB 3: FESTIVOS MX ==================== */
+
+  function renderHolidaysView() {
+    $('hol-year-title').textContent = String(holidayYear);
+    $('chk-hol-commem').checked = !!state.settings.includeCommemorative;
+
+    const prof = getActiveProfile();
+    const { list } = HolidaysMX.getHolidaysForYear(holidayYear, state.settings.includeCommemorative);
+    const container = $('holidays-full-list');
+
+    container.innerHTML = list.map((hol) => {
+      const st = ShiftEngine.getDayStatus(prof, hol.date);
+      const cls = getBadgeClass(st);
+      const workedOfficial = hol.type === 'official' && (st.type === 'work' || st.type === 'extra');
+      return `
+        <div class="holiday-row" data-date="${hol.date}">
+          <div class="holiday-row-left">
+            <div class="holiday-name">${escapeHtml(hol.name)}</div>
+            <div class="holiday-date">${formatFullDateES(hol.date)}</div>
+            <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">${escapeHtml(hol.legalNote)}${workedOfficial ? ' · <strong style="color:#fca5a5;">Laboras este día</strong>' : ''}</div>
+          </div>
+          <div class="holiday-tags">
+            <span class="tag-pill ${hol.type === 'official' ? 'official' : 'commem'}">${hol.type === 'official' ? 'OFICIAL LFT' : 'CONMEM.'}</span>
+            <span class="shift-badge ${cls}" style="width:auto;padding:4px 8px;">${ShiftEngine.formatShiftShort(st)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.querySelectorAll('.holiday-row').forEach((row) => {
+      row.addEventListener('click', () => {
+        const [y, m] = row.dataset.date.split('-').map(Number);
+        viewYear = y;
+        viewMonth = m - 1;
+        switchTab('calendar');
+      });
+    });
+  }
+
+  /* ==================== TAB 4: COMPARTIR Y AJUSTES ==================== */
+
+  function renderShareView() {
+    $('chk-set-commem').checked = !!state.settings.includeCommemorative;
+    $('chk-set-hours').checked = !!state.settings.showScheduleHours;
+    $('sel-week-start').value = String(state.settings.weekStartsOn);
+
+    const platform = getPlatform();
+    const installBox = $('platform-install-guide');
+    if (!installBox) return;
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      installBox.innerHTML = `<div style="font-size:12.5px;color:var(--shift-c-text);font-weight:700;">✅ Aplicación instalada en modo pantalla completa (${platform === 'ios' ? 'iOS' : 'Android'}). Funciona 100% sin internet.</div>`;
+      return;
+    }
+
+    if (platform === 'ios') {
+      installBox.innerHTML = `
+        <div style="font-size:12.5px;line-height:1.5;">
+          <p style="margin-bottom:6px;"><strong>Instalar en iPhone / iPad (iOS):</strong></p>
+          <ol style="padding-left:18px;color:var(--text-muted);">
+            <li>Abre esta app desde <strong>Safari</strong> (vía HTTPS o red local).</li>
+            <li>Toca el botón <strong>Compartir</strong> (cuadro con flecha arriba <code>□↑</code>).</li>
+            <li>Selecciona <strong>"Agregar a pantalla de inicio"</strong> y confirma <strong>Agregar</strong>.</li>
+          </ol>
+        </div>
+      `;
+    } else {
+      const btnDisabled = deferredInstallPrompt ? '' : 'style="margin-top:8px;"';
+      installBox.innerHTML = `
+        <div style="font-size:12.5px;line-height:1.5;">
+          <p style="margin-bottom:6px;"><strong>Instalar en Android:</strong></p>
+          <p style="color:var(--text-muted);margin-bottom:8px;">En Chrome toca el menú <strong>⋮ → "Instalar aplicación"</strong> o "Agregar a pantalla principal". Si prefieres un archivo <code>.apk</code>, usa el flujo incluido en <code>native-apk/</code>.</p>
+          ${deferredInstallPrompt ? `<button type="button" class="btn-full cyan" id="btn-trigger-pwa-install" ${btnDisabled}>📲 Instalar App en Android ahora</button>` : ''}
+        </div>
+      `;
+      const btnInstall = $('btn-trigger-pwa-install');
+      if (btnInstall && deferredInstallPrompt) {
+        btnInstall.addEventListener('click', async () => {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          renderShareView();
+        });
+      }
+    }
+  }
+
+  function exportMonthPng() {
+    const prof = getActiveProfile();
+    const includeComm = !!state.settings.includeCommemorative;
+    const weekStartsOn = Number(state.settings.weekStartsOn) === 0 ? 0 : 1;
+    const stats = ShiftEngine.computeMonthStats(viewYear, viewMonth, prof, includeComm);
+
+    const W = 1080;
+    const H = 1480;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // Fondo CIRCUITMINE
+    ctx.fillStyle = '#1d232c';
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    const grad = ctx.createLinearGradient(0, 0, W, 160);
+    grad.addColorStop(0, '#2d3644');
+    grad.addColorStop(1, '#1d242e');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, 165);
+    ctx.fillStyle = '#d98a5f';
+    ctx.fillRect(0, 162, W, 4);
+
+    ctx.fillStyle = '#ebb693';
+    ctx.font = 'bold 26px Segoe UI, sans-serif';
+    ctx.fillText('CIRCUITMINE · CALENDARIO DE TURNOS', 44, 52);
+
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = 'bold 44px Segoe UI, sans-serif';
+    ctx.fillText(`${MONTHS_ES[viewMonth].toUpperCase()} ${viewYear}`, 44, 108);
+
+    ctx.fillStyle = '#a4b2c4';
+    ctx.font = '600 22px Segoe UI, sans-serif';
+    ctx.fillText(`${prof.unitName} · ${prof.workerName} · ${ShiftEngine.formatRoutineSummary(prof.routine)}`, 44, 142);
+
+    // KPI bar
+    const kpis = [
+      { l: 'TRABAJADOS', v: `${stats.workDays + stats.extraDays} días (${stats.totalHours}h)`, c: '#7dd3fc' },
+      { l: 'DÍA 7a–7p / NOCHE 7p–7a', v: `${stats.dayShifts} ☀  /  ${stats.nightShifts} ☾`, c: '#ebb693' },
+      { l: 'DESCANSOS', v: `${stats.restDays} días`, c: '#86efac' },
+      { l: 'FESTIVOS MX OFIC.', v: `${stats.officialHolidays} (${stats.workedOfficialHolidays} lab.)`, c: '#fca5a5' }
+    ];
+    const kpiW = (W - 88 - 36) / 4;
+    kpis.forEach((k, idx) => {
+      const kx = 44 + idx * (kpiW + 12);
+      ctx.fillStyle = '#28303c';
+      ctx.strokeStyle = '#434f61';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(kx, 188, kpiW, 84, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#a4b2c4';
+      ctx.font = 'bold 14px Segoe UI, sans-serif';
+      ctx.fillText(k.l, kx + 14, 214);
+      ctx.fillStyle = k.c;
+      ctx.font = 'bold 23px Segoe UI, sans-serif';
+      ctx.fillText(k.v, kx + 14, 250);
+    });
+
+    // Días semana
+    const wkLabels = weekStartsOn === 1 ? WEEKDAYS_MON : WEEKDAYS_SUN;
+    const gridX = 44;
+    const gridY = 300;
+    const cellGap = 8;
+    const cellW = (W - 88 - cellGap * 6) / 7;
+
+    wkLabels.forEach((lbl, idx) => {
+      const x = gridX + idx * (cellW + cellGap);
+      ctx.fillStyle = idx >= 5 ? '#ebb693' : '#a4b2c4';
+      ctx.font = 'bold 18px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(lbl.toUpperCase(), x + cellW / 2, gridY + 20);
+    });
+    ctx.textAlign = 'left';
+
+    const firstDow = new Date(Date.UTC(viewYear, viewMonth, 1)).getUTCDay();
+    const leadingDays = weekStartsOn === 1 ? (firstDow + 6) % 7 : firstDow;
+    const daysInMonth = new Date(Date.UTC(viewYear, viewMonth + 1, 0)).getUTCDate();
+    const rows = leadingDays + daysInMonth > 35 ? 6 : 5;
+    const cellH = rows === 6 ? 132 : 156;
+    const startUtcDay = ShiftEngine.dateKeyToUtcDay(ShiftEngine.toDateKey(viewYear, viewMonth, 1)) - leadingDays;
+
+    const badgeStyles = {
+      A: { bg: 'rgba(46, 174, 230, 0.22)', border: '#2eaee6', text: '#7dd3fc' },
+      B: { bg: 'rgba(217, 138, 95, 0.24)', border: '#d98a5f', text: '#f3c6a5' },
+      C: { bg: 'rgba(34, 197, 94, 0.22)', border: '#22c55e', text: '#86efac' },
+      rest: { bg: 'rgba(52, 63, 78, 0.7)', border: '#434f61', text: '#cbd5e1' },
+      vacation: { bg: 'rgba(20, 184, 166, 0.22)', border: '#14b8a6', text: '#5eead4' },
+      permit: { bg: 'rgba(234, 179, 8, 0.20)', border: '#eab308', text: '#fde047' },
+      extra: { bg: 'rgba(168, 85, 247, 0.24)', border: '#a855f7', text: '#e9d5ff' }
+    };
+
+    const monthHols = [];
+    for (let i = 0; i < rows * 7; i++) {
+      const r = Math.floor(i / 7);
+      const c = i % 7;
+      const x = gridX + c * (cellW + cellGap);
+      const y = gridY + 34 + r * (cellH + cellGap);
+      const dt = new Date((startUtcDay + i) * 86400000);
+      const cy = dt.getUTCFullYear();
+      const cm = dt.getUTCMonth();
+      const cd = dt.getUTCDate();
+      const key = ShiftEngine.toDateKey(cy, cm, cd);
+      const outside = cm !== viewMonth;
+      const st = ShiftEngine.getDayStatus(prof, key);
+      const hol = HolidaysMX.getHolidayForDate(key, includeComm);
+      if (!outside && hol) monthHols.push({ hol, st, key });
+
+      ctx.save();
+      if (outside) ctx.globalAlpha = 0.35;
+      ctx.fillStyle = '#171c24';
+      ctx.strokeStyle = hol && hol.type === 'official' ? '#f87171' : '#434f61';
+      ctx.lineWidth = hol && hol.type === 'official' ? 2.5 : 1.5;
+      ctx.beginPath();
+      ctx.roundRect(x, y, cellW, cellH, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = 'bold 22px Segoe UI, sans-serif';
+      ctx.fillText(String(cd), x + 10, y + 28);
+
+      if (hol) {
+        ctx.fillStyle = hol.type === 'official' ? '#f87171' : '#fbbf24';
+        ctx.font = 'bold 14px Segoe UI, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(hol.type === 'official' ? 'MX' : '★', x + cellW - 10, y + 26);
+        ctx.textAlign = 'left';
+      }
+
+      const bKey = getBadgeClass(st);
+      const bs = badgeStyles[bKey] || badgeStyles.rest;
+      ctx.fillStyle = bs.bg;
+      ctx.strokeStyle = bs.border;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(x + 8, y + 46, cellW - 16, 40, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = bs.text;
+      ctx.font = 'bold 20px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ShiftEngine.formatShiftShort(st), x + cellW / 2, y + 73);
+
+      const hr = ShiftEngine.formatScheduleLabel(st);
+      if (hr) {
+        ctx.fillStyle = st.period === 'night' ? '#a5b4fc' : (st.period === 'day' ? '#fcd34d' : '#94a3b8');
+        ctx.font = '600 14px Segoe UI, sans-serif';
+        ctx.fillText(hr, x + cellW / 2, y + 108);
+      }
+      ctx.textAlign = 'left';
+      ctx.restore();
+    }
+
+    // Leyenda y festivos abajo
+    const footY = gridY + 34 + rows * (cellH + cellGap) + 18;
+    ctx.fillStyle = '#28303c';
+    ctx.strokeStyle = '#434f61';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(44, footY, W - 88, H - footY - 36, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#ebb693';
+    ctx.font = 'bold 19px Segoe UI, sans-serif';
+    ctx.fillText('TURNO A (Cian) · TURNO B (Cobre) · TURNO C (Verde)  |  ☀ Día 07:00–19:00 · ☾ Noche 19:00–07:00', 64, footY + 34);
+
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = 'bold 18px Segoe UI, sans-serif';
+    ctx.fillText('Días Festivos México en este mes:', 64, footY + 72);
+
+    if (monthHols.length === 0) {
+      ctx.fillStyle = '#a4b2c4';
+      ctx.font = '17px Segoe UI, sans-serif';
+      ctx.fillText('Sin días festivos en este mes.', 64, footY + 104);
+    } else {
+      monthHols.slice(0, 5).forEach(({ hol, st, key }, idx) => {
+        ctx.fillStyle = hol.type === 'official' ? '#fca5a5' : '#fde68a';
+        ctx.font = '600 17px Segoe UI, sans-serif';
+        ctx.fillText(
+          `• ${key}: ${hol.name} (${hol.type === 'official' ? 'Oficial LFT' : 'Conmemorativo'}) — ${ShiftEngine.formatShiftShort(st)}`,
+          64,
+          footY + 104 + idx * 28
+        );
+      });
+    }
+
+    canvas.toBlob(async (blob) => {
+      if (!blob) return;
+      const fileName = `Turnos_${MONTHS_ES[viewMonth]}_${viewYear}_${getPlatform()}.png`;
+      if (navigator.share && navigator.canShare) {
+        const file = new File([blob], fileName, { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              title: `Calendario de Turnos ${MONTHS_ES[viewMonth]} ${viewYear}`,
+              text: `${prof.unitName} · ${ShiftEngine.formatRoutineSummary(prof.routine)}`,
+              files: [file]
+            });
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Imagen PNG del mes descargada');
+    }, 'image/png');
+  }
+
+  function exportJsonBackup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Respaldo_CalendarioTurnos_${ShiftEngine.getTodayKey()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Respaldo JSON exportado');
+  }
+
+  function importJsonBackup(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        if (!parsed || !Array.isArray(parsed.profiles) || parsed.profiles.length === 0) {
+          showToast('Archivo JSON inválido');
+          return;
+        }
+        parsed.profiles.forEach((p) => {
+          p.routine = ShiftEngine.sanitizeRoutine(p.routine);
+          p.overrides = p.overrides || {};
+          p.notes = p.notes || {};
+        });
+        state = parsed;
+        saveState();
+        renderHeader();
+        switchTab('calendar');
+        showToast('Respaldo importado correctamente');
+      } catch (e) {
+        showToast('No se pudo leer el archivo JSON');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ==================== EVENTOS E INICIALIZACIÓN ==================== */
+
+  function openMonthPicker() {
+    const grid = $('picker-months-grid');
+    $('picker-year-val').textContent = String(viewYear);
+    grid.innerHTML = '';
+    MONTHS_ES.forEach((m, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `picker-month-btn${idx === viewMonth ? ' active' : ''}`;
+      btn.textContent = m;
+      btn.addEventListener('click', () => {
+        viewMonth = idx;
+        $('month-picker-backdrop').classList.add('hidden');
+        renderCalendarView();
+      });
+      grid.appendChild(btn);
+    });
+    $('month-picker-backdrop').classList.remove('hidden');
+  }
+
+  function bindEvents() {
+    // Bottom Navigation
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Month Nav
+    $('btn-prev-month').addEventListener('click', () => {
+      viewMonth--;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      renderCalendarView();
+    });
+    $('btn-next-month').addEventListener('click', () => {
+      viewMonth++;
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendarView();
+    });
+    $('btn-today').addEventListener('click', () => {
+      const now = new Date();
+      viewYear = now.getFullYear();
+      viewMonth = now.getMonth();
+      renderCalendarView();
+    });
+    $('cal-month-title').addEventListener('click', openMonthPicker);
+
+    // Picker year
+    $('btn-picker-prev-yr').addEventListener('click', () => {
+      viewYear--;
+      $('picker-year-val').textContent = String(viewYear);
+    });
+    $('btn-picker-next-yr').addEventListener('click', () => {
+      viewYear++;
+      $('picker-year-val').textContent = String(viewYear);
+    });
+    $('btn-picker-close').addEventListener('click', () => $('month-picker-backdrop').classList.add('hidden'));
+    $('month-picker-backdrop').addEventListener('click', (e) => {
+      if (e.target === $('month-picker-backdrop')) $('month-picker-backdrop').classList.add('hidden');
+    });
+
+    // Quick Paint
+    $('btn-toggle-paint').addEventListener('click', () => {
+      quickPaintEnabled = !quickPaintEnabled;
+      renderQuickPaintBar();
+    });
+    $('btn-close-paint').addEventListener('click', () => {
+      quickPaintEnabled = false;
+      renderQuickPaintBar();
+    });
+
+    // Profile switches
+    $('cal-profile-select').addEventListener('change', (e) => {
+      state.activeProfileId = e.target.value;
+      saveState();
+      renderCalendarView();
+    });
+
+    // Sheet Day Editor
+    $('btn-sheet-close').addEventListener('click', closeDaySheet);
+    $('day-sheet-backdrop').addEventListener('click', (e) => {
+      if (e.target === $('day-sheet-backdrop')) closeDaySheet();
+    });
+    $('btn-sheet-save-note').addEventListener('click', () => {
+      if (!editingDateKey) return;
+      const prof = getActiveProfile();
+      const val = $('sheet-day-note').value.trim();
+      if (val) prof.notes[editingDateKey] = val;
+      else delete prof.notes[editingDateKey];
+      saveState();
+      renderCalendarView();
+      closeDaySheet();
+      showToast('Nota guardada');
+    });
+    $('btn-sheet-reset').addEventListener('click', () => {
+      if (!editingDateKey) return;
+      const prof = getActiveProfile();
+      delete prof.overrides[editingDateKey];
+      saveState();
+      openDaySheet(editingDateKey);
+      renderCalendarView();
+      showToast('Restaurado a rutina automática');
+    });
+
+    // Tab 2: Rutina
+    $('routine-profile-select').addEventListener('change', (e) => {
+      state.activeProfileId = e.target.value;
+      saveState();
+      loadDraftFromProfile();
+      renderRoutineView();
+    });
+    $('btn-new-profile').addEventListener('click', () => {
+      if (state.profiles.length >= 8) {
+        showToast('Máximo 8 perfiles guardados');
+        return;
+      }
+      const num = state.profiles.length + 1;
+      const id = 'profile-' + Date.now();
+      const prof = ShiftEngine.createDefaultProfile(id, `Cuadrilla / Perfil ${num}`);
+      state.profiles.push(prof);
+      state.activeProfileId = id;
+      saveState();
+      loadDraftFromProfile();
+      renderRoutineView();
+      showToast('Nuevo perfil creado');
+    });
+    $('btn-del-profile').addEventListener('click', () => {
+      if (state.profiles.length <= 1) {
+        showToast('Debe existir al menos un perfil');
+        return;
+      }
+      state.profiles = state.profiles.filter((p) => p.id !== state.activeProfileId);
+      state.activeProfileId = state.profiles[0].id;
+      saveState();
+      loadDraftFromProfile();
+      renderRoutineView();
+      showToast('Perfil eliminado');
+    });
+
+    $('btn-work-minus').addEventListener('click', () => {
+      draftRoutine.preset = 'custom';
+      draftRoutine.workDays = Math.max(1, draftRoutine.workDays - 1);
+      draftRoutine.dayCountInCycle = Math.min(draftRoutine.workDays, draftRoutine.dayCountInCycle);
+      renderRoutineView();
+    });
+    $('btn-work-plus').addEventListener('click', () => {
+      draftRoutine.preset = 'custom';
+      draftRoutine.workDays = Math.min(31, draftRoutine.workDays + 1);
+      renderRoutineView();
+    });
+    $('btn-rest-minus').addEventListener('click', () => {
+      draftRoutine.preset = 'custom';
+      draftRoutine.restDays = Math.max(0, draftRoutine.restDays - 1);
+      renderRoutineView();
+    });
+    $('btn-rest-plus').addEventListener('click', () => {
+      draftRoutine.preset = 'custom';
+      draftRoutine.restDays = Math.min(31, draftRoutine.restDays + 1);
+      renderRoutineView();
+    });
+
+    $('inp-start-date').addEventListener('change', (e) => {
+      if (e.target.value) {
+        draftRoutine.startDate = e.target.value;
+        renderRoutineView();
+      }
+    });
+    $('sel-start-offset').addEventListener('change', (e) => {
+      draftRoutine.startOffset = Number(e.target.value) || 0;
+      renderRoutineView();
+    });
+
+    document.querySelectorAll('[data-group-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        draftRoutine.assignedGroup = btn.dataset.groupBtn;
+        renderRoutineView();
+      });
+    });
+    $('sel-group-mode').addEventListener('change', (e) => {
+      draftRoutine.groupMode = e.target.value;
+      renderRoutineView();
+    });
+    $('sel-period-mode').addEventListener('change', (e) => {
+      const nextMode = e.target.value;
+      draftRoutine.periodMode = nextMode;
+      if (nextMode === 'custom_sequence' && (!draftRoutine.customSequence || draftRoutine.customSequence.length === 0)) {
+        draftRoutine.customSequence = ShiftEngine.buildDefaultCustomSequence(
+          draftRoutine.workDays,
+          draftRoutine.restDays,
+          draftRoutine.assignedGroup,
+          'split_cycle'
+        );
+      }
+      renderRoutineView();
+    });
+    $('btn-split-minus').addEventListener('click', () => {
+      draftRoutine.dayCountInCycle = Math.max(0, draftRoutine.dayCountInCycle - 1);
+      renderRoutineView();
+    });
+    $('btn-split-plus').addEventListener('click', () => {
+      draftRoutine.dayCountInCycle = Math.min(draftRoutine.workDays, draftRoutine.dayCountInCycle + 1);
+      renderRoutineView();
+    });
+    $('sel-start-period').addEventListener('change', (e) => {
+      draftRoutine.startPeriod = e.target.value;
+      renderRoutineView();
+    });
+    $('btn-seq-add').addEventListener('click', () => {
+      if (draftRoutine.customSequence.length >= 31) return;
+      draftRoutine.customSequence.push({ type: 'rest', group: null, period: null });
+      renderRoutineView();
+    });
+    $('btn-seq-remove').addEventListener('click', () => {
+      if (draftRoutine.customSequence.length <= 1) return;
+      draftRoutine.customSequence.pop();
+      renderRoutineView();
+    });
+    $('btn-seq-rebuild').addEventListener('click', () => {
+      draftRoutine.customSequence = ShiftEngine.buildDefaultCustomSequence(
+        draftRoutine.workDays,
+        draftRoutine.restDays,
+        draftRoutine.assignedGroup,
+        'split_cycle'
+      );
+      renderRoutineView();
+    });
+
+    $('btn-save-routine').addEventListener('click', applyDraftToProfile);
+
+    // Tab 3: Festivos
+    $('btn-hol-prev-yr').addEventListener('click', () => { holidayYear--; renderHolidaysView(); });
+    $('btn-hol-next-yr').addEventListener('click', () => { holidayYear++; renderHolidaysView(); });
+    $('chk-hol-commem').addEventListener('change', (e) => {
+      state.settings.includeCommemorative = e.target.checked;
+      saveState();
+      renderHolidaysView();
+    });
+
+    // Tab 4: Compartir & Ajustes
+    $('btn-export-png').addEventListener('click', exportMonthPng);
+    $('btn-header-share')?.addEventListener('click', exportMonthPng);
+    $('btn-print-pdf').addEventListener('click', () => window.print());
+    $('btn-export-json').addEventListener('click', exportJsonBackup);
+    $('btn-import-json').addEventListener('click', () => $('file-import-json').click());
+    $('file-import-json').addEventListener('change', (e) => {
+      importJsonBackup(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    $('chk-set-commem').addEventListener('change', (e) => {
+      state.settings.includeCommemorative = e.target.checked;
+      saveState();
+      renderCalendarView();
+    });
+    $('chk-set-hours').addEventListener('change', (e) => {
+      state.settings.showScheduleHours = e.target.checked;
+      saveState();
+      renderCalendarView();
+    });
+    $('sel-week-start').addEventListener('change', (e) => {
+      state.settings.weekStartsOn = Number(e.target.value);
+      saveState();
+      renderCalendarView();
+    });
+
+    // PWA Install events
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const banner = $('android-install-banner');
+      if (banner) banner.classList.remove('hidden');
+      if (activeTab === 'share') renderShareView();
+    });
+
+    $('btn-banner-install-android')?.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      $('android-install-banner')?.classList.add('hidden');
+    });
+
+    $('btn-dismiss-ios-banner')?.addEventListener('click', () => {
+      $('ios-install-banner')?.classList.add('hidden');
+      try { sessionStorage.setItem('cm_ios_banner_dismissed', '1'); } catch (e) {}
+    });
+  }
+
+  function initInstallBanner() {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) return;
+    if (getPlatform() === 'ios') {
+      const dismissed = sessionStorage.getItem('cm_ios_banner_dismissed') === '1';
+      if (!dismissed) {
+        $('ios-install-banner')?.classList.remove('hidden');
+      }
+    }
+  }
+
+  function initServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      return;
+    }
+    navigator.serviceWorker.register('./sw.js').catch((err) => {
+      console.warn('Service Worker no registrado:', err);
+    });
+  }
+
+  function init() {
+    state = loadState();
+    bindEvents();
+    initInstallBanner();
+    initServiceWorker();
+    renderCalendarView();
+  }
+
+  global.CalendarApp = {
+    init,
+    switchTab,
+    getState: () => state
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})(window);
+
+</script>
+</body>
+</html>

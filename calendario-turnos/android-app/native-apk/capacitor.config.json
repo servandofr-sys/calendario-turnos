@@ -1,0 +1,9 @@
+{
+  "appId": "com.circuitmine.calendarioturnos",
+  "appName": "CIRCUITMINE Turnos MX",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#1d232c"
+  }
+}

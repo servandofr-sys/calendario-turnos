@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d232c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Calendario de turnos A, B y C (7am-7pm / 7pm-7am), rutinas 5x2, 4x3, 4x2 y días festivos de México." />
+  <title>CIRCUITMINE Turnos MX — Android</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="./assets/theme-circuitmine.css" />
+  <link rel="stylesheet" href="./android-ui.css" />
+</head>
+<body data-platform="android">
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="app-header android-appbar">
+      <div class="brand-cluster">
+        <div class="brand-badge">
+          <img src="./assets/icons/icon-192.png" alt="CIRCUITMINE" class="brand-icon" />
+          <span class="brand-wordmark">CIRCUITMINE</span>
+        </div>
+        <div class="header-title-wrap">
+          <div class="header-unit" id="header-unit-name">Unidad de Trabajo</div>
+          <div class="header-sub" id="header-sub-info">Turnos A · B · C (7⇄7)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="platform-pill">Android</span>
+        <button type="button" class="icon-btn primary android-ripple" id="btn-header-share" title="Compartir imagen del mes">📤</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main">
+      <!-- Banner de instalación Android -->
+      <div class="install-banner hidden" id="android-install-banner">
+        <div>
+          <strong>📲 Instalar en Android</strong>
+          <div style="font-size:11px;color:var(--text-muted);">Agrega la app con ícono en tu pantalla y úsala sin internet.</div>
+        </div>
+        <button type="button" class="icon-btn primary" id="btn-banner-install-android">Instalar</button>
+      </div>
+
+      <!-- TAB 1: CALENDARIO -->
+      <section class="view-panel active" id="view-calendar" data-tab="calendar">
+        <div class="cal-toolbar android-card">
+          <div class="cal-month-row">
+            <div class="cal-nav-group">
+              <button type="button" class="icon-btn android-ripple" id="btn-prev-month" aria-label="Mes anterior">‹</button>
+              <button type="button" class="month-title-btn" id="cal-month-title" title="Elegir mes y año">diciembre 2026</button>
+              <button type="button" class="icon-btn android-ripple" id="btn-next-month" aria-label="Mes siguiente">›</button>
+            </div>
+            <div class="cal-right-tools">
+              <button type="button" class="icon-btn android-ripple" id="btn-today">Hoy</button>
+              <button type="button" class="icon-btn android-ripple" id="btn-toggle-paint" title="Marcar turnos tocando días">✏️ Marcar</button>
+            </div>
+          </div>
+          <div class="cal-meta-row">
+            <span class="routine-summary-pill" id="cal-routine-pill">4×3 · Turno A</span>
+            <select id="cal-profile-select" class="profile-select" aria-label="Perfil activo"></select>
+          </div>
+        </div>
+
+        <!-- KPIs del mes -->
+        <div class="kpi-strip">
+          <div class="kpi-chip">
+            <div class="kpi-val accent" id="kpi-work">0d · 0h</div>
+            <div class="kpi-lbl">Trabajados</div>
+          </div>
+          <div class="kpi-chip">
+            <div class="kpi-val copper" id="kpi-daynight">0☀ / 0☾</div>
+            <div class="kpi-lbl">7a–7p / 7p–7a</div>
+          </div>
+          <div class="kpi-chip">
+            <div class="kpi-val green" id="kpi-rest">0d</div>
+            <div class="kpi-lbl">Descansos</div>
+          </div>
+          <div class="kpi-chip">
+            <div class="kpi-val mx" id="kpi-mx">0 ofic.</div>
+            <div class="kpi-lbl">Festivos MX</div>
+          </div>
+        </div>
+
+        <!-- Barra rápida de pintado -->
+        <div class="quick-paint-bar hidden" id="quick-paint-bar">
+          <div class="quick-paint-head">
+            <span>✏️ Modo marcar rápido: selecciona un distintivo y toca cualquier día</span>
+            <button type="button" id="btn-close-paint" style="color:var(--text-main);font-weight:700;">Listo ✕</button>
+          </div>
+          <div class="quick-paint-scroll" id="quick-paint-chips"></div>
+        </div>
+
+        <!-- Cuadrícula mensual -->
+        <div class="calendar-card android-card">
+          <div class="cal-weekdays" id="cal-weekdays"></div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+
+        <!-- Leyenda rápida -->
+        <div class="legend-strip">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--shift-a-color);"></span> Turno A</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--shift-b-color);"></span> Turno B</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--shift-c-color);"></span> Turno C</span>
+          <span class="legend-item">☀ Día (7a–7p)</span>
+          <span class="legend-item">☾ Noche (7p–7a)</span>
+          <span class="legend-item"><span class="mx-tag">MX</span> Festivo LFT</span>
+        </div>
+
+        <!-- Festivos del mes -->
+        <div class="cm-card android-card">
+          <div class="cm-card-title">
+            <span>🇲🇽 Días festivos México en este mes</span>
+          </div>
+          <div class="holiday-list" id="month-holidays-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: RUTINA -->
+      <section class="view-panel" id="view-routine" data-tab="routine">
+        <div class="cm-card android-card">
+          <div class="cm-card-title">
+            <span>👤 Unidad y Perfil de Turno</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="icon-btn" id="btn-new-profile">+ Nuevo</button>
+              <button type="button" class="icon-btn" id="btn-del-profile" title="Eliminar perfil actual">🗑️</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="routine-profile-select">Perfil activo (puedes tener A, B y C)</label>
+              <select id="routine-profile-select" class="cm-select"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-profile-name">Nombre del perfil</label>
+              <input id="inp-profile-name" class="cm-input" type="text" placeholder="Ej. Mi Rol — Turno A" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-unit-name">Unidad de trabajo / Área</label>
+              <input id="inp-unit-name" class="cm-input" type="text" placeholder="Ej. UHP Mina / Taller Eléctrico" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-worker-name">Nombre o cuadrilla</label>
+              <input id="inp-worker-name" class="cm-input" type="text" placeholder="Ej. Servando Félix" />
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-card android-card">
+          <div class="cm-card-title"><span>⚙️ Rutina de Trabajo (Días laborados × Descanso)</span></div>
+          <div class="preset-chips" id="routine-presets"></div>
+
+          <div class="form-grid" style="margin-top:12px;">
+            <div class="field-group">
+              <span class="field-label">Días trabajando</span>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" id="btn-work-minus">−</button>
+                <span class="stepper-val" id="val-work-days">4</span>
+                <button type="button" class="stepper-btn" id="btn-work-plus">+</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">Días de descanso</span>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" id="btn-rest-minus">−</button>
+                <span class="stepper-val" id="val-rest-days">3</span>
+                <button type="button" class="stepper-btn" id="btn-rest-plus">+</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-start-date">Fecha referencia de inicio</label>
+              <input id="inp-start-date" class="cm-input" type="date" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sel-start-offset">En esa fecha estoy en:</label>
+              <select id="sel-start-offset" class="cm-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-card android-card">
+          <div class="cm-card-title"><span>🔄 Turnos A, B, C y Horario 7 a 7</span></div>
+          <div class="field-group" style="margin-bottom:10px;">
+            <span class="field-label">Turno asignado (A, B o C)</span>
+            <div class="seg-row">
+              <button type="button" class="seg-btn grp-A" data-group-btn="A">Turno A (Cian)</button>
+              <button type="button" class="seg-btn grp-B" data-group-btn="B">Turno B (Cobre)</button>
+              <button type="button" class="seg-btn grp-C" data-group-btn="C">Turno C (Verde)</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="sel-group-mode">Comportamiento A / B / C</label>
+              <select id="sel-group-mode" class="cm-select">
+                <option value="fixed">Turno fijo (siempre el elegido)</option>
+                <option value="rotate_abc">Rotar A → B → C cada ciclo</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sel-period-mode">Horario Día / Noche (7 a 7)</label>
+              <select id="sel-period-mode" class="cm-select">
+                <option value="split_cycle">Mixto en ciclo (ej. 2 Día ☀ + 2 Noche ☾)</option>
+                <option value="day_only">Siempre Día (07:00 – 19:00 ☀)</option>
+                <option value="night_only">Siempre Noche (19:00 – 07:00 ☾)</option>
+                <option value="alternate_cycle">Alternar por ciclo (1 ciclo Día / 1 Noche)</option>
+                <option value="custom_sequence">Secuencia libre día por día (A/B/C)</option>
+              </select>
+            </div>
+
+            <div class="field-group" id="row-split-days">
+              <span class="field-label">Días de Turno Día (☀) al iniciar ciclo</span>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" id="btn-split-minus">−</button>
+                <span class="stepper-val" id="val-split-day-count">2</span>
+                <button type="button" class="stepper-btn" id="btn-split-plus">+</button>
+                <span style="font-size:11px;color:var(--text-muted);">el resto Noche ☾</span>
+              </div>
+            </div>
+
+            <div class="field-group hidden" id="row-alt-start">
+              <label class="field-label" for="sel-start-period">El primer ciclo inicia en:</label>
+              <select id="sel-start-period" class="cm-select">
+                <option value="day">Día ☀ (07:00 – 19:00)</option>
+                <option value="night">Noche ☾ (19:00 – 07:00)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Editor secuencia personalizada -->
+          <div class="hidden" id="custom-seq-editor" style="margin-top:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="field-label">Toca cada día del ciclo para cambiar entre A☀, A☾, B☀, B☾, C☀, C☾ o DESC:</span>
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="icon-btn" id="btn-seq-add">+ Día</button>
+                <button type="button" class="icon-btn" id="btn-seq-remove">− Día</button>
+                <button type="button" class="icon-btn" id="btn-seq-rebuild">↺ Base</button>
+              </div>
+            </div>
+            <div class="custom-seq-grid" id="custom-seq-grid"></div>
+          </div>
+
+          <!-- Vista previa en vivo -->
+          <div style="margin-top:12px;">
+            <div class="field-label" style="margin-bottom:4px;">Vista previa de tus próximos días:</div>
+            <div class="cycle-preview-strip" id="cycle-preview-strip"></div>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--text-muted);">
+            <input type="checkbox" id="chk-clear-overrides" />
+            <span>Limpiar marcas manuales anteriores de este perfil al aplicar</span>
+          </label>
+
+          <button type="button" class="btn-full copper" id="btn-save-routine" style="margin-top:12px;">
+            ✅ Guardar rutina y ver calendario
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: FESTIVOS MX -->
+      <section class="view-panel" id="view-holidays" data-tab="holidays">
+        <div class="cm-card android-card">
+          <div class="cal-month-row">
+            <div class="cal-nav-group">
+              <button type="button" class="icon-btn" id="btn-hol-prev-yr">‹</button>
+              <span class="month-title-btn" id="hol-year-title">2026</span>
+              <button type="button" class="icon-btn" id="btn-hol-next-yr">›</button>
+            </div>
+            <span style="font-size:11px;color:var(--text-muted);">Sincronizado LFT México</span>
+          </div>
+          <div class="toggle-row" style="margin-top:6px;">
+            <div class="toggle-text">
+              <span class="toggle-title">Incluir días conmemorativos</span>
+              <span class="toggle-desc">Semana Santa, 5 mayo, 10 mayo, 2 nov, 12 dic</span>
+            </div>
+            <input type="checkbox" class="switch-input" id="chk-hol-commem" />
+          </div>
+        </div>
+
+        <div class="cm-card android-card">
+          <div class="cm-card-title"><span>🇲🇽 Calendario de Festivos y tu Turno Asignado</span></div>
+          <div class="holiday-list" id="holidays-full-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: COMPARTIR Y AJUSTES -->
+      <section class="view-panel" id="view-share" data-tab="share">
+        <div class="cm-card android-card">
+          <div class="cm-card-title"><span>📤 Compartir y Exportar Calendario</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="btn-full cyan" id="btn-export-png">🖼️ Exportar / Compartir imagen PNG del mes</button>
+            <button type="button" class="btn-full" id="btn-print-pdf">📑 Imprimir / Guardar como PDF</button>
+            <div class="btn-row">
+              <button type="button" class="btn-full" id="btn-export-json">💾 Respaldo (.json)</button>
+              <button type="button" class="btn-full" id="btn-import-json">📂 Cargar respaldo</button>
+            </div>
+            <input type="file" id="file-import-json" accept=".json" hidden />
+          </div>
+        </div>
+
+        <div class="cm-card android-card">
+          <div class="cm-card-title"><span>🛠️ Preferencias del Calendario</span></div>
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Mostrar horas en celdas (7a–7p / 7p–7a)</span>
+              <span class="toggle-desc">Muestra el horario compacto debajo del distintivo</span>
+            </div>
+            <input type="checkbox" class="switch-input" id="chk-set-hours" />
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Mostrar festivos conmemorativos MX</span>
+              <span class="toggle-desc">Además de los oficiales obligatorios por LFT</span>
+            </div>
+            <input type="checkbox" class="switch-input" id="chk-set-commem" />
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Inicio de semana</span>
+              <span class="toggle-desc">Elige si la columna izquierda inicia en lunes o domingo</span>
+            </div>
+            <select id="sel-week-start" class="cm-select" style="width:auto;">
+              <option value="1">Lunes</option>
+              <option value="0">Domingo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cm-card android-card">
+          <div class="cm-card-title"><span>📲 Instalación en Celular (Android)</span></div>
+          <div id="platform-install-guide"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION (Material 3) -->
+    <nav class="bottom-nav android-bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" data-tab="calendar">
+        <span class="nav-icon-wrap">📅</span>
+        <span>Calendario</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="routine">
+        <span class="nav-icon-wrap">⚙️</span>
+        <span>Rutina</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="holidays">
+        <span class="nav-icon-wrap">🇲🇽</span>
+        <span>Festivos MX</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="share">
+        <span class="nav-icon-wrap">📤</span>
+        <span>Compartir</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- BOTTOM SHEET: EDITOR DEL DÍA -->
+  <div class="sheet-backdrop hidden" id="day-sheet-backdrop">
+    <div class="sheet-panel android-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title" id="sheet-day-title">Día</div>
+          <div class="sheet-sub" id="sheet-day-sub">Rutina</div>
+        </div>
+        <button type="button" class="icon-btn" id="btn-sheet-close">✕</button>
+      </div>
+
+      <div class="holiday-alert-box hidden" id="sheet-day-holiday"></div>
+
+      <div class="sheet-shift-grid" id="sheet-shift-options"></div>
+
+      <div class="field-group">
+        <label class="field-label" for="sheet-day-note">Nota del día (opcional)</label>
+        <textarea id="sheet-day-note" class="cm-textarea" rows="2" placeholder="Ej. Cambio de guardia, relevo, capacitación..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-full" id="btn-sheet-reset">↺ Volver a rutina</button>
+        <button type="button" class="btn-full copper" id="btn-sheet-save-note">💾 Guardar nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SELECTOR MES / AÑO -->
+  <div class="sheet-backdrop hidden" id="month-picker-backdrop">
+    <div class="sheet-panel android-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="cal-month-row">
+        <div class="cal-nav-group">
+          <button type="button" class="icon-btn" id="btn-picker-prev-yr">‹</button>
+          <span class="month-title-btn" id="picker-year-val">2026</span>
+          <button type="button" class="icon-btn" id="btn-picker-next-yr">›</button>
+        </div>
+        <button type="button" class="icon-btn" id="btn-picker-close">Cerrar ✕</button>
+      </div>
+      <div class="picker-grid" id="picker-months-grid"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="app-toast"></div>
+
+  <script src="./assets/holidays-mx.js"></script>
+  <script src="./assets/shift-engine.js"></script>
+  <script src="./assets/calendar-app.js"></script>
+</body>
+</html>

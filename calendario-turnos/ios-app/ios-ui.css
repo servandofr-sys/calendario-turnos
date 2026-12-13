@@ -1,0 +1,48 @@
+/* Estilo nativo iOS (Apple HIG) sobre paleta CIRCUITMINE */
+body[data-platform="ios"] {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', sans-serif;
+}
+
+.ios-navbar {
+  padding-top: max(10px, env(safe-area-inset-top));
+  background: rgba(29, 36, 46, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 0.5px solid rgba(164, 178, 196, 0.25);
+}
+
+.ios-card {
+  border-radius: 14px;
+  border-width: 0.5px;
+  border-color: rgba(164, 178, 196, 0.26);
+  background: rgba(40, 48, 60, 0.92);
+}
+
+.ios-tabbar {
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  background: rgba(23, 28, 36, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 0.5px solid rgba(164, 178, 196, 0.25);
+}
+
+.ios-tabbar .nav-icon-wrap {
+  width: 34px;
+  height: 24px;
+  background: transparent !important;
+}
+
+.ios-tabbar .nav-item.active {
+  color: var(--brand-copper-light);
+}
+
+.ios-sheet {
+  border-radius: 20px 20px 0 0;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  border-top: 0.5px solid rgba(164, 178, 196, 0.3);
+}
+
+.ios-install-callout {
+  background: linear-gradient(135deg, rgba(217, 138, 95, 0.20), rgba(46, 174, 230, 0.14));
+  border: 0.5px solid rgba(235, 182, 147, 0.55);
+}

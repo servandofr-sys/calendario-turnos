@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d232c" />
+  <title>CIRCUITMINE — Calendario de Turnos (Android e iOS)</title>
+  <link rel="icon" type="image/png" href="./shared/icons/icon-192.png" />
+  <link rel="stylesheet" href="./shared/theme-circuitmine.css" />
+  <style>
+    body { overflow-y: auto; }
+    .portal-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .portal-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #28303c 0%, #171c24 100%);
+      border: 1px solid rgba(217, 138, 95, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .portal-hero img {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+    .app-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .app-cards { grid-template-columns: 1fr; }
+    }
+    .app-choice {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+    .app-choice.recommended {
+      border-color: var(--brand-copper);
+      box-shadow: 0 0 0 1px rgba(217, 138, 95, 0.4), 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    .choice-link {
+      text-decoration: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-wrap">
+    <div class="portal-hero">
+      <img src="./shared/icons/icon-192.png" alt="CIRCUITMINE Turnos MX" />
+      <div>
+        <div class="brand-wordmark" style="font-size:14px;">CIRCUITMINE</div>
+        <h1 style="font-size:19px;margin:2px 0 4px;">Calendario de Turnos A, B, C (7⇄7)</h1>
+        <p style="font-size:12.5px;color:var(--text-muted);">
+          Vista mensual completa sincronizada con días festivos de México (LFT), rutinas 5×2, 4×3, 4×2, 7×7 y horario Día/Noche 7 a 7.
+        </p>
+      </div>
+    </div>
+
+    <div id="detected-banner" class="cm-card hidden" style="border-color:var(--accent);"></div>
+
+    <div class="app-cards">
+      <div class="app-choice" id="card-android">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:17px;font-weight:800;color:var(--shift-a-text);">🤖 App Android</span>
+          <span class="tag-pill official" style="background:rgba(46,174,230,0.16);border-color:rgba(46,174,230,0.5);color:#7dd3fc;">Material 3 + PWA</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);line-height:1.45;">
+          Diseñada para celulares Android. Se instala desde Chrome con ícono propio en tu pantalla, funciona sin internet y trae config lista para compilar <code>.apk</code>.
+        </p>
+        <a class="btn-full cyan choice-link" href="./android-app/index.html">Abrir App Android</a>
+        <a class="btn-full choice-link" href="./android-app/CalendarioTurnos-Android.html" download="CalendarioTurnos-Android.html">📥 Descargar versión portable (.html)</a>
+      </div>
+
+      <div class="app-choice" id="card-ios">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:17px;font-weight:800;color:var(--brand-copper-light);">🍎 App iOS (iPhone)</span>
+          <span class="tag-pill official" style="background:rgba(217,138,95,0.18);border-color:rgba(217,138,95,0.5);color:#f3c6a5;">iOS Safari + PWA</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);line-height:1.45;">
+          Diseñada para iPhone e iPad (Apple no usa .apk). Abre en Safari → <strong>Compartir → Agregar a pantalla de inicio</strong> para usarla como app nativa offline.
+        </p>
+        <a class="btn-full copper choice-link" href="./ios-app/index.html">Abrir App iOS</a>
+        <a class="btn-full choice-link" href="./ios-app/CalendarioTurnos-iOS.html" download="CalendarioTurnos-iOS.html">📥 Descargar versión portable (.html)</a>
+      </div>
+    </div>
+
+    <div class="cm-card">
+      <div class="cm-card-title"><span>📋 Cómo compartirla con tu unidad de trabajo</span></div>
+      <ul style="padding-left:18px;font-size:12.5px;color:var(--text-muted);line-height:1.6;">
+        <li><strong>En la misma red Wi-Fi:</strong> Ejecuta <code>INICIAR-CALENDARIO-RED.bat</code> en esta PC y abre la dirección IP desde cualquier Android o iPhone.</li>
+        <li><strong>Por internet (para instalar como App con ícono en Android y iPhone):</strong> Sube la carpeta <code>android-app</code> o <code>ios-app</code> (o toda la carpeta <code>calendario-turnos</code>) gratis en Netlify Drop o GitHub Pages.</li>
+        <li><strong>Por WhatsApp sin servidor:</strong> Envía <code>CalendarioTurnos-Android.html</code> o <code>CalendarioTurnos-iOS.html</code>; funcionan abriéndolos directo en el celular.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+      var isAndroid = /Android/i.test(ua);
+      var banner = document.getElementById('detected-banner');
+      if (isAndroid) {
+        document.getElementById('card-android').classList.add('recommended');
+        banner.classList.remove('hidden');
+        banner.innerHTML = '<strong>🤖 Dispositivo Android detectado:</strong> Toca <a href="./android-app/index.html" style="color:#7dd3fc;font-weight:700;">Abrir App Android</a> para iniciar.';
+      } else if (isIOS) {
+        document.getElementById('card-ios').classList.add('recommended');
+        banner.classList.remove('hidden');
+        banner.innerHTML = '<strong>🍎 Dispositivo iPhone / iPad detectado:</strong> Toca <a href="./ios-app/index.html" style="color:#ebb693;font-weight:700;">Abrir App iOS</a> desde Safari.';
+      }
+    })();
+  </script>
+</body>
+</html>

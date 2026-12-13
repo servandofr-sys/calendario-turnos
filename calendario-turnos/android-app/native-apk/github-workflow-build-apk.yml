@@ -1,0 +1,48 @@
+name: Compilar APK Android (CIRCUITMINE Turnos MX)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare web assets
+        run: |
+          cd calendario-turnos/android-app/native-apk
+          rm -rf www
+          mkdir -p www
+          cp ../index.html ../android-ui.css ../manifest.webmanifest ../sw.js www/
+          cp -r ../assets www/assets
+
+      - name: Install Capacitor & Generate Android project
+        run: |
+          cd calendario-turnos/android-app/native-apk
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd calendario-turnos/android-app/native-apk/android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CIRCUITMINE-Turnos-Android-APK
+          path: calendario-turnos/android-app/native-apk/android/app/build/outputs/apk/debug/app-debug.apk

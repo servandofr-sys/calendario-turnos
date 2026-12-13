@@ -1,0 +1,17 @@
+{
+  "name": "circuitmine-calendario-turnos-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Empaquetado Capacitor para compilar el APK nativo de Android de CIRCUITMINE Calendario de Turnos",
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

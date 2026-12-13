@@ -1,0 +1,29 @@
+{
+  "name": "CIRCUITMINE Turnos MX — iOS",
+  "short_name": "Turnos MX",
+  "description": "Calendario de turnos A, B y C (7am-7pm / 7pm-7am), rutinas 5x2, 4x3, 4x2 y festivos oficiales de México para iPhone y iPad.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d232c",
+  "theme_color": "#1d232c",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
